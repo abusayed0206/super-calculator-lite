@@ -766,10 +766,40 @@ impl SuperCalculator {
             .or_else(|| self.faces.get(index).cloned().flatten())
     }
 
-    /// Source-only builds have no face images.
+    /// Source builds load skins from skins/<id>.png if available.
     #[cfg(not(feature = "bundled"))]
-    fn full_face(&mut self, _: &egui::Context, _: usize) -> Option<TextureHandle> {
-        None
+    fn full_face(&mut self, ctx: &egui::Context, index: usize) -> Option<TextureHandle> {
+        let model = &MODELS[index];
+        let shown = self.full_face.as_ref().map(|(i, _)| *i);
+        if shown.is_none_or(|i| !self.same_face(i, index)) {
+            let slot = FullFace::default();
+            self.full_face = Some((index, slot.clone()));
+            let model = model.clone();
+            let ctx = ctx.clone();
+            std::thread::spawn(move || {
+                let paths = [
+                    PathBuf::from(format!("skins/{}.png", model.id)),
+                    PathBuf::from(format!("{}/skins/{}.png", env::current_dir().map(|d| d.to_string_lossy().to_string()).unwrap_or_default(), model.id)),
+                ];
+                for path in paths {
+                    if let Ok(bytes) = fs::read(&path) {
+                        if let Ok(mut image) = eframe::icon_data::from_png_bytes(&bytes) {
+                            let panel_size = model.size().map(|n| n as usize);
+                            if [image.width as usize, image.height as usize] == panel_size {
+                                clear_corners(&mut image);
+                                let _ = slot.set(load_face(&ctx, "Calculator face", image));
+                                ctx.request_repaint();
+                                return;
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        self.full_face
+            .as_ref()
+            .and_then(|(_, face)| face.get().cloned())
+            .or_else(|| self.faces.get(index).cloned().flatten())
     }
 
     /// Open a model where it was left, without making the window wait for a slow one.
