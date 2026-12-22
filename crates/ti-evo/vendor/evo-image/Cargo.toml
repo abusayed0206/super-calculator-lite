@@ -1,0 +1,14 @@
+[package]
+name = "evo-image"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[features]
+# Synthetic bundle builders (`evo_image::testutil`) for other crates' tests. Never enabled by
+# shipped binaries.
+testutil = []
+
+[dependencies]
+thiserror = "2"
+zip = { version = "9", default-features = false, features = ["deflate"] }

@@ -1,0 +1,31 @@
+[workspace]
+resolver = "2"
+members = ["app", "crates/*"]
+
+# Emulated guests run millions of instructions per frame, so the machine crates
+# are optimised in dev and test builds too.
+[profile.dev.package]
+classpad = { opt-level = 3 }
+color-machine = { opt-level = 3 }
+ex-machine = { opt-level = 3 }
+mono-lcd = { opt-level = 3 }
+plus-machine = { opt-level = 3 }
+saturn-machine = { opt-level = 3 }
+sh-cpu = { opt-level = 3 }
+ti-68k-machine = { opt-level = 3 }
+ti-evo-machine = { opt-level = 3 }
+armv8m = { opt-level = 3 }
+evo-core = { opt-level = 3 }
+evo-hw = { opt-level = 3 }
+sha2 = { opt-level = 3 }
+ti-z80-machine = { opt-level = 3 }
+u8-cpu = { opt-level = 3 }
+vintage-machine = { opt-level = 3 }
+
+# The TI-84 Evo executes the most code. One unit makes it a sixth faster.
+[profile.release.package.armv8m]
+codegen-units = 1
+[profile.release.package.evo-core]
+codegen-units = 1
+[profile.release.package.evo-hw]
+codegen-units = 1

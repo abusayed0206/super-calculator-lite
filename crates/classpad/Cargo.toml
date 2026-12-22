@@ -1,0 +1,12 @@
+[package]
+name = "classpad"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "entry.rs"
+
+[dependencies]
+state = { path = "../state" }
+sh-cpu = { path = "../sh-cpu" }
+sha2 = "0.10"

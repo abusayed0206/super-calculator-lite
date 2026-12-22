@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: 0
+  # Any compiler warning fails the build.
+  RUSTFLAGS: -D warnings
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Refuse calculator software
+        run: |
+          extra=$(git ls-files roms | grep -vx roms/README.md || true)
+          images=$(git ls-files | grep -iE '\.(bin|rom|guest|8xu|89u|9xu|v2u|73u|84b2)$' || true)
+          if [ -n "$extra$images" ]; then echo "Not allowed: $extra $images"; exit 1; fi
+      - name: Install Linux packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev \
+            libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev
+      # mono-lcd needs Unicorn and libclang.
+      - run: cargo clippy --locked --workspace --exclude mono-lcd
+      - run: cargo build --locked --release -p super-calculator
+      # The other tests need images.
+      - run: cargo test --locked -p state -p ex-panel -p armv8m -p evo-core -p evo-hw -p evo-image

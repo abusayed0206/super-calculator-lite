@@ -1,0 +1,14 @@
+[package]
+name = "color-machine"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+path = "boot.rs"
+
+[dependencies]
+state = { path = "../state" }
+sh-cpu = { path = "../sh-cpu" }
+
+[lints.rust]
+unsafe_code = "forbid"

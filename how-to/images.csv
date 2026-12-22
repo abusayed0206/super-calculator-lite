@@ -1,0 +1,341 @@
+id,name,maker,version,path,bytes,sha256
+fx-991ex,fx-991EX,Casio,CY-234F,roms/fx-991ex/guest.bin,262144,a3b97e625feb4ad72d1923a80bf7918de9c2588300e1c77c6dbcc5dbcdc7eb8c
+fx-570ex,fx-570EX,Casio,CY-234F,roms/fx-570ex/guest.bin,262144,a3b97e625feb4ad72d1923a80bf7918de9c2588300e1c77c6dbcc5dbcdc7eb8c
+fx-82ex,fx-82EX,Casio,CY-230A,roms/fx-82ex/guest.bin,262144,1e851d5bf5052a2efe29643bca8a50f55ce12a56f52685cf30d19a88dcddf0cc
+fx-85ex,fx-85EX,Casio,CY-230A,roms/fx-85ex/guest.bin,262144,1e851d5bf5052a2efe29643bca8a50f55ce12a56f52685cf30d19a88dcddf0cc
+fx-350ex,fx-350EX,Casio,CY-230A,roms/fx-350ex/guest.bin,262144,1e851d5bf5052a2efe29643bca8a50f55ce12a56f52685cf30d19a88dcddf0cc
+fx-82cnx,fx-82CN X,Casio,CY-236B,roms/fx-82cnx/guest.bin,262144,bbf3c5f8b6239f9d920ea6f9cf0da8c69e604822f5f34b45762cde2a185e0cda
+fx-350cnx,fx-350CN X,Casio,CY-236B,roms/fx-350cnx/guest.bin,262144,bbf3c5f8b6239f9d920ea6f9cf0da8c69e604822f5f34b45762cde2a185e0cda
+fx-991cnx,fx-991CN X,Casio,CY-239C,roms/fx-991cnx/guest.bin,262144,7b413d4449761d498a0e67e207f5f6f4cb233809196cbb166f120d48f942194c
+fx-991cnx-c,fx-991CN X,Casio,CY-239C,roms/fx-991cnx-c/guest.bin,262144,8b6b6430f96858a8b3e765796e2d6f340bc7073ac9b0aa464775f15e53a10788
+fx-991cnx-f,fx-991CN X,Casio,CY-239F,roms/fx-991cnx-f/guest.bin,262144,444ff0c4d60dbb509b4682bbe32dc82d64d3b6311c2915e5b96409f91addeede
+fx-580vnx,fx-580VN X,Casio,CY-298A,roms/fx-580vnx/guest.bin,262144,7a164c650d6e6bc89e220caf8ac8349724adc2021e59649d428adae6b509e267
+fx-92-plus-speciale-college,fx-92+ Spéciale Collège,Casio,CY-295A,roms/fx-92-plus-speciale-college/guest.bin,262144,4852d91d7f6ec013dec543293304d7a83fbf344373c59111d559dcaf31da8724
+fx-991lax,fx-991LA X,Casio,CY-273F,roms/fx-991lax/guest.bin,262144,5361a19a7f717805ce7447898088c4d7640436960d519f72524c362a0f70846a
+fx-82lax,fx-82LA X,Casio,CY-270A,roms/fx-82lax/guest.bin,262144,e0a511901f3b53d63b8370cdb9bfb955b4401f90751bbaee3b4c4c783c5b8247
+fx-350lax,fx-350LA X,Casio,CY-270A,roms/fx-350lax/guest.bin,262144,e0a511901f3b53d63b8370cdb9bfb955b4401f90751bbaee3b4c4c783c5b8247
+fx-570lax,fx-570LA X,Casio,CY-273F,roms/fx-570lax/guest.bin,262144,c82f5c8d973ea08020631f46feef519b21a9d208fc602dd3fe46447859498911
+fx-82dex,fx-82DE X,Casio,CY-215A,roms/fx-82dex/guest.bin,262144,26b15c1c9365675d6e0a45f0c91563c61aee9a27332a519f18e7b9f7aba61410
+fx-85dex,fx-85DE X,Casio,CY-215A,roms/fx-85dex/guest.bin,262144,26b15c1c9365675d6e0a45f0c91563c61aee9a27332a519f18e7b9f7aba61410
+fx-87dex,fx-87DE X,Casio,CY-250F,roms/fx-87dex/guest.bin,262144,83a1cd82d308a3fd288b0fb352626f826b3f1c73255de412afa06066676765bd
+fx-92-speciale-college,fx-92 Spéciale Collège,Casio,CY-246A,roms/fx-92-speciale-college/guest.bin,262144,d9cabc97e4803b218a247358ee9c53dc10dd6b90b15e10dc62dfe8593654de97
+fx-92b-speciale-college,fx-92B Spéciale Collège,Casio,CY-247A,roms/fx-92b-speciale-college/guest.bin,262144,9da934fe11025a42382d3f7aee1fdeb82626005c87cf51578fd3485375131479
+fx-95arx,fx-95AR X,Casio,CY-257A,roms/fx-95arx/guest.bin,262144,d888cfa681915906d42fa84a00df8afbf1ecfc74f192614e76e9d4663fd4676e
+fx-570arx,fx-570AR X,Casio,CY-258A,roms/fx-570arx/guest.bin,262144,eab627f56b2c4d5829242b937e05617f6403c1f2af5be1ccd040da0074b71477
+fx-991arx,fx-991AR X,Casio,CY-258A,roms/fx-991arx/guest.bin,262144,eab627f56b2c4d5829242b937e05617f6403c1f2af5be1ccd040da0074b71477
+fx-85cex,fx-85CE X,Casio,CY-291A,roms/fx-85cex/guest.bin,262144,0e7cca6812c5c2e4e6c9cf93299246dffb7cb1fc1d4bdb9e08cb1d6410f444fe
+fx-350cex,fx-350CE X,Casio,CY-291A,roms/fx-350cex/guest.bin,262144,0e7cca6812c5c2e4e6c9cf93299246dffb7cb1fc1d4bdb9e08cb1d6410f444fe
+fx-991rsx,fx-991RS X,Casio,CY-217A,roms/fx-991rsx/guest.bin,262144,bba3de54cb5bba22eafa802454d52286364b8ab91c0c067afcf199f268632808
+fx-82spx,fx-82SP X,Casio,CY-266A,roms/fx-82spx/guest.bin,262144,67285e1436e0b151e5b09d584189a57d59d4b4c34a85dd2c0d1b6118001119c4
+fx-82spx-2,fx-82SP X II,Casio,CY-266A,roms/fx-82spx-2/guest.bin,262144,67285e1436e0b151e5b09d584189a57d59d4b4c34a85dd2c0d1b6118001119c4
+fx-85spx-2,fx-85SP X II,Casio,CY-266A,roms/fx-85spx-2/guest.bin,262144,67285e1436e0b151e5b09d584189a57d59d4b4c34a85dd2c0d1b6118001119c4
+fx-350spx,fx-350SP X,Casio,CY-266A,roms/fx-350spx/guest.bin,262144,67285e1436e0b151e5b09d584189a57d59d4b4c34a85dd2c0d1b6118001119c4
+fx-350spx-2,fx-350SP X II,Casio,CY-266A,roms/fx-350spx-2/guest.bin,262144,67285e1436e0b151e5b09d584189a57d59d4b4c34a85dd2c0d1b6118001119c4
+fx-570spx,fx-570SP X,Casio,CY-269F,roms/fx-570spx/guest.bin,262144,1726fdac6ad885c9604cfa7612a03f636684b1bc5f93e0d73d1b3a959055613d
+fx-570spx-2,fx-570SP X II,Casio,CY-269F,roms/fx-570spx-2/guest.bin,262144,1726fdac6ad885c9604cfa7612a03f636684b1bc5f93e0d73d1b3a959055613d
+fx-991spx,fx-991SP X,Casio,CY-269F,roms/fx-991spx/guest.bin,262144,1726fdac6ad885c9604cfa7612a03f636684b1bc5f93e0d73d1b3a959055613d
+fx-991spx-2,fx-991SP X II,Casio,CY-269F,roms/fx-991spx-2/guest.bin,262144,1726fdac6ad885c9604cfa7612a03f636684b1bc5f93e0d73d1b3a959055613d
+fx-991cw,fx-991CW,Casio,,roms/fx-991cw/guest.bin,524288,b8ee84312a11e5d8c54dca90ec9593e15900613d837b8b01e934dd1d18e90ea0
+fx-991cw-ey005a,fx-991CW,Casio,,roms/fx-991cw-ey005a/guest.bin,524288,4da20976835f5984e2aed66d4c6a7ab27f7654cb3fda4a8d5f58c95cc69352bb
+fx-991cncw,fx-991CN CW,Casio,,roms/fx-991cncw/guest.bin,1048576,4ab4791609cc8686fc6b4d1be34b3e6d19b3eb700abe8c9e3edd91ff2813471f
+fx-82decw,fx-82DE CW,Casio,,roms/fx-82decw/guest.bin,524288,f56d1cb6ee96cc86eb3aa5152ac1edaf08e917838cfd992b9a173155c262f533
+fx-8200au,fx-8200 AU,Casio,,roms/fx-8200au/guest.bin,524288,0cb877460b04d76dba3cca70fa6b20323d6c501b37f1d464b798a499e04c78e9
+fx-9910cw,fx-9910CW,Casio,,roms/fx-9910cw/guest.bin,524288,bfe5f0e7a60db6114af75e45a43670fe7b374d0d3f1d61f8c55b561e91f49f37
+fx-jp700cw,fx-JP700CW,Casio,,roms/fx-jp700cw/guest.bin,524288,ef12c0ff04de264ef86b86172c1f88750fdefd8abcaab2f13a9226e4cce9cd05
+fx-880btg,fx-880BTG,Casio,,roms/fx-880btg/guest.bin,1048576,2fa677a40336a769413e8de22ef957e95bc01ce2d065f81aaf54ee67070ac7c7
+fx-92b-secondaire,fx-92B Secondaire,Casio,,roms/fx-92b-secondaire/guest.bin,1048576,3c5b26a5518326db72882d2f7cb9c394f33b3ee5b9a23b9aff71a33112b20e06
+fx-999cncw,fx-999CN CW,Casio,,roms/fx-999cncw/guest.bin,1048576,752618873b6a9b0f01f0433812d96f7f6de8cc26c791344b46a8b37e8db2dba0
+fx-810de-cw,fx-810DE CW,Casio,,roms/fx-810de-cw/guest.bin,524288,b56da7559271138015eb41ace978700c1ccc912685d1f87b92b9da9cfddb331f
+graph-light,Graph Light,Casio,,roms/graph-light/guest.bin,524288,48230bfcd6432521e7020e97874d5efc304199753517253c6cdcc6ba656d8197
+fx-570vnplus,fx-570VN PLUS,Casio,,roms/fx-570vnplus/guest.bin,131072,35ed75a055edef40af2210ed0bed59b34608b4870d4a78d38fb7adab48c3e836
+fx-82la-350la-plus-2,fx-82LA PLUS,Casio,,roms/fx-82la-350la-plus-2/guest.bin,131072,9449653895033b2e37cdeff45afa90d9e0b9ecb02698cec9bac09e819b4f0a2c
+fx-82la-350la-plus-2,fx-350LA PLUS,Casio,,roms/fx-82la-350la-plus-2/guest.bin,131072,9449653895033b2e37cdeff45afa90d9e0b9ecb02698cec9bac09e819b4f0a2c
+fx-570la-991la-plus-2,fx-570LA PLUS,Casio,,roms/fx-570la-991la-plus-2/guest.bin,131072,50a69214e13b63c0d474450ffc730cac556013f463088d08e7dae47ddc1c8313
+fx-570la-991la-plus-2,fx-991LA PLUS,Casio,,roms/fx-570la-991la-plus-2/guest.bin,131072,50a69214e13b63c0d474450ffc730cac556013f463088d08e7dae47ddc1c8313
+fx-87deplus-2,fx-87DE PLUS,Casio,,roms/fx-87deplus-2/guest.bin,131072,c8feea0930f7a0faa5b30978b2f7eaad253144a4eb567561555af24708d9c887
+fx-991idplus-2,fx-991ID PLUS,Casio,,roms/fx-991idplus-2/guest.bin,131072,1db46807ec9635e1b6b437eb0c1cfbf24783382fb5cafe262a45a9f9b505a1e0
+fx-82zaplus-2,fx-82ZA PLUS II,Casio,,roms/fx-82zaplus-2/guest.bin,131072,d4bcfeec1025334bc9a57feddb90c948b8ab3a7fed9bd2c33e0f7ce79b9f0d7f
+fx-991zaplus-2,fx-991ZA PLUS II,Casio,,roms/fx-991zaplus-2/guest.bin,131072,e28e87441047c8e6f2ffb092ccf689c06ff64637b5f319df9233780600cffdfa
+fx-82arx,fx-82AR X,Casio,CY-256A,roms/fx-82arx/guest.bin,262144,f921562f52fafa6cc8fa346af2430a26fb9703ed62e9cb3d4178e1280d9923f7
+fx-82cex,fx-82CE X,Casio,CY-291E,roms/fx-82cex/guest.bin,262144,b39443de80d957a6d0a75533d024882258f8c1882089fbd1549e3022f9939549
+fx-83gtx,fx-83GT X,Casio,CY-213A,roms/fx-83gtx/guest.bin,262144,be0312bf368637718cfdc1aa57910562c960eee3ada3588fbd04498369a58003
+fx-85gtx,fx-85GT X,Casio,CY-214A,roms/fx-85gtx/guest.bin,262144,c1bf1bdb2689f4dbcba8468332df30de851067af26d70d7091d022356ed1b1e5
+fx-97sgx,fx-97SG X,Casio,CY-297E,roms/fx-97sgx/guest.bin,262144,c25e97394c7138959ec46f8a1d4bc70b98b3457fadd5a4d71ef5bcc4ac830320
+fx-991cex,fx-991CE X,Casio,CY-294F,roms/fx-991cex/guest.bin,262144,d277fcf41c31008609d55f686d528aeb80e90f5ab7b40d4fc67b5a54b957d363
+fx-991dex,fx-991DE X,Casio,CY-251A,roms/fx-991dex/guest.bin,262144,0d32e34941841a3faf4a91a984a2032384e26091fc86cfef2005eabc942e6cbd
+fx-82ex-cy230e,fx-82EX,Casio,CY-230E,roms/fx-82ex-cy230e/guest.bin,262144,4b5aa8bec4efed5be34cc4e9bd64d90c676317cbc0720b3e3ea8fff40d5b5430
+fx-991dex-cy251f,fx-991DE X,Casio,CY-251F,roms/fx-991dex-cy251f/guest.bin,262144,0cc5b12c01f0fb02b99839094b6e8e49f6e2cedf5c036434d677519551376fce
+fx-991ex-hardware,fx-991EX,Casio,CY-235F,roms/fx-991ex-hardware/guest.bin,262144,fb6848532c04a4f200b13df05ad55f43ee37018c7139fb08c28e39b8b67f2c63
+fx-jp700,fx-JP700,Casio,CY-242A,roms/fx-jp700/guest.bin,262144,2d6bf7867d2bfe66af5b1d571a3a83ba09bcf46c66f8947eb956c502920e220f
+fx-jp900,fx-JP900,Casio,CY-243F,roms/fx-jp900/guest.bin,262144,f8990442c26e49a18386d8a97fe3b136430c40a381de389266c4bd9e1b8be84d
+fx-530az,fx-530AZ,Casio,CY-240A,roms/fx-530az/guest.bin,262144,35ee817afc7472d7a39ba42a3110932c2884419a1fe032b66082bc71884eb5d8
+fx-5800p,fx-5800P,Casio,,roms/fx-5800p/guest.bin,655360,5798307bcb1ec693c284fd822dd375c2efc0945348c72819189a5c847ed40c4a
+fx-570esplus,fx-570ES PLUS,Casio,,roms/fx-570esplus/guest.bin,131072,1a1b575f130b3fa4c79a598881181f5a137edb45e398cd9b78ae5baf9b071071
+fx-82esplusa,fx-82ES PLUS A,Casio,,roms/fx-82esplusa/guest.bin,131072,ab58e84c8ea265b81fb9eda9a590ee0e3c35f62e3f07b35c7431fd0ad03bf384
+fx-580vnx-desktop,fx-580VN X,Casio,CY-298A,roms/fx-580vnx-desktop/guest.bin,262144,02beb74ecc1dd70f838b3ed5a84cc8bd2672bdef86c7a691e82f6df14ff6fdbf
+fx-991esplusc,fx-991ES PLUS C,Casio,,roms/fx-991esplusc/guest.bin,131072,28b5c3907a67426a1601dbf82ebf62b850333e889fcc958d698786d3e5f5fb7d
+fx-55plus,fx-55 PLUS,Casio,,roms/fx-55plus/guest.bin,131072,984dcac0300cbf776e70a51bd3f5f20bc2a41889989a2da53f5da05110843584
+fx-82esplus,fx-82ES PLUS,Casio,,roms/fx-82esplus/guest.bin,131072,a1458a72fbdd9452b31cd791605e087c3a52191a4b9955d1a34c2c71aaeae35d
+fx-82es-85es-350esplus-2,fx-82ES PLUS,Casio,,roms/fx-82es-85es-350esplus-2/guest.bin,131072,2da816f9f9d0f32a2bece847fcca724234e01945cbd18fbe457dc8e98b2a959c
+fx-82es-85es-350esplus-2,fx-85ES PLUS,Casio,,roms/fx-82es-85es-350esplus-2/guest.bin,131072,2da816f9f9d0f32a2bece847fcca724234e01945cbd18fbe457dc8e98b2a959c
+fx-82es-85es-350esplus-2,fx-350ES PLUS,Casio,,roms/fx-82es-85es-350esplus-2/guest.bin,131072,2da816f9f9d0f32a2bece847fcca724234e01945cbd18fbe457dc8e98b2a959c
+fx-570es-991esplus-2,fx-570ES PLUS,Casio,,roms/fx-570es-991esplus-2/guest.bin,131072,0be881416ec6113c8d0a90a5dcff5a1df5930d337ea1e2db8e620cadc30d254f
+fx-570es-991esplus-2,fx-991ES PLUS,Casio,,roms/fx-570es-991esplus-2/guest.bin,131072,0be881416ec6113c8d0a90a5dcff5a1df5930d337ea1e2db8e620cadc30d254f
+fx-300esplus-2,fx-300ES PLUS,Casio,,roms/fx-300esplus-2/guest.bin,131072,32007d67483ce63c85a9191d4abd534712502442dfc45046ce1b4808a99c4a42
+fx-115esplus-2,fx-115ES PLUS,Casio,,roms/fx-115esplus-2/guest.bin,131072,b3f6d55fa8af06b9a39779259a4d1da5de377ba79785d3c18f9f0704484d9a3a
+fx-991esplusc-2,fx-991ES PLUS C,Casio,,roms/fx-991esplusc-2/guest.bin,131072,b3f6d55fa8af06b9a39779259a4d1da5de377ba79785d3c18f9f0704484d9a3a
+fx-82auplusii,fx-82AU PLUS II,Casio,,roms/fx-82auplusii/guest.bin,131072,2a36ca868043566a307fe93e9a8aebd04788a337dbb254a57235cf6daf4ed8c2
+fx-100auplus,fx-100AU PLUS,Casio,,roms/fx-100auplus/guest.bin,131072,7a7caf74f0612930ae2e2ae2e074dc634f2d577cb91175077c71d3234785dc52
+fx-82auplusii-2,fx-82AU PLUS II,Casio,,roms/fx-82auplusii-2/guest.bin,131072,701a43be1e56cc7b2a1bed089bcb928632c683f41201771707389eae3e87943a
+fx-100auplus-2,fx-100AU PLUS,Casio,,roms/fx-100auplus-2/guest.bin,131072,895b850b502313f55eb4205bce775f1de7b48114bf0d7f4d6d9f6a60032db4c2
+fx-82esplus-black-330,fx-82/85/350ES PLUS,Casio,GY-450A,roms/fx-82esplus-black-330/guest.bin,131072,33e017162d8fca847ef06270edd485c757879f2d7895b35b71a4c306b67739ab
+fx-82esplus-white-330,fx-82/85/350ES PLUS,Casio,GY-450A,roms/fx-82esplus-white-330/guest.bin,131072,33e017162d8fca847ef06270edd485c757879f2d7895b35b71a4c306b67739ab
+fx-95sgplus-330,fx-95SG PLUS,Casio,GY-458A,roms/fx-95sgplus-330/guest.bin,131072,10c6c0bb1dcd8952c52884132aec4020b78a609bdb4f07c561b046e3a1c82c4f
+fx-82auplus-330,fx-82AU PLUS,Casio,GY-459A,roms/fx-82auplus-330/guest.bin,131072,087272a8de174fdf55989e0cdf1e4a5dc09f4de13691e4db4b0e83170cc9be01
+fx-500vnplus-330,fx-500VN PLUS,Casio,GY-460B,roms/fx-500vnplus-330/guest.bin,131072,d9b56f6db268a87ff275bef71939162582c72792e444cc8a21fb140f9fb1984d
+fx-86deplus-330,fx-86DE PLUS,Casio,GY-462B,roms/fx-86deplus-330/guest.bin,131072,677d1a02d2606382fe67810e9d44993736ba4d858425c8b70e21ccd67316b766
+fx-92-2dplus-330,fx-92 Collège 2D+,Casio,GY-463B,roms/fx-92-2dplus-330/guest.bin,131072,e57486905198e5d4022da1e83af904bad583a4b9554c6763ad6bdc312060cd36
+fx-570es,fx-570ES,Casio,,roms/fx-570es/guest.bin,131072,05d0babf1b3d2e560ecf3471df7d1717557028144d6cf71e64e6427111af8f3c
+fx-82es,fx-82ES,Casio,,roms/fx-82es/guest.bin,131072,05d0babf1b3d2e560ecf3471df7d1717557028144d6cf71e64e6427111af8f3c
+fx-570vnplus-2,fx-570VN PLUS,Casio,,roms/fx-570vnplus-2/guest.bin,131072,35f5553ba6067b432d1545c34a0aa83a9a5c7be11901bb570dbc971830b2f1c7
+fx-82deplus,fx-82DE PLUS,Casio,,roms/fx-82deplus/guest.bin,131072,935cfbdc61a495296b81a893f67c114b1bd2336c74548a8612d7bc889dde001f
+fx-82zaplus,fx-82ZA PLUS,Casio,,roms/fx-82zaplus/guest.bin,131072,e9d2ce939ed8dbf7ded792bb89493263e9eaa4005bafb7f8a04155cbf3147322
+fx-83gtplus,fx-83GT PLUS,Casio,,roms/fx-83gtplus/guest.bin,131072,21733f8732e02488fef23b52869b572b0ca01641ce5027cd18bcdb236eb94dd8
+fx-86deplus,fx-86DE PLUS,Casio,,roms/fx-86deplus/guest.bin,131072,43ab3b5b79f52ddc64c07f1d825af8de5cbfd48434c8a2cbd5266e60c9195606
+fx-92-2dplus,fx-92 Collège 2D+,Casio,,roms/fx-92-2dplus/guest.bin,131072,0f6d450cf0dcb99104a296ddd163f0b523078fe30f58baa7c522d35a22ad735e
+fx-991esplus,fx-991ES PLUS,Casio,,roms/fx-991esplus/guest.bin,131072,b52fd2da538cd4579d95184752b1bbd3518dda2902d5e3962706c013def3147c
+graph85,GRAPH85,Casio,,roms/mono/graph85.guest,1949696,dd3f66b4c96467afc3f13f763d958a1b4b80954a15f78bd9f20af6ff66969ba5
+9860,fx-9860G SD,Casio,,roms/mono/9860.guest,1953792,7618cb68ff194ac479965626ba94f81a5f6ab3370f53b1765bb0a46997fa9e0d
+fx-cg100-220,fx-CG100,Casio,"OS 02.20.0000, board 875",roms/fx-cg100-220/guest.bin,11927552,1413bb39864b9590c80c3ba761b7a1791d5701b9f4fb3fc25c6d7bd9e89d95e7
+fx-cg100-210,fx-CG100,Casio,"OS 02.10.0000, board 875",roms/fx-cg100-210/guest.bin,11927552,815bcebdb50c300e9a7dd10819232c6b235ea078a7c3b3ba4326415c220594ce
+fx-cg100-200,fx-CG100,Casio,"OS 02.00.0000, board 875",roms/fx-cg100-200/guest.bin,11927552,c0429c0aabe0bbbfe921d8ed541d698d1cf45f0167d80968bcb42ef814d35dbe
+graph-math-plus-220,GRAPH MATH+,Casio,"OS 02.20.0000, board 875",roms/graph-math-plus-220/guest.bin,11927552,1413bb39864b9590c80c3ba761b7a1791d5701b9f4fb3fc25c6d7bd9e89d95e7
+graph-math-plus-210,GRAPH MATH+,Casio,"OS 02.10.0000, board 875",roms/graph-math-plus-210/guest.bin,11927552,815bcebdb50c300e9a7dd10819232c6b235ea078a7c3b3ba4326415c220594ce
+graph-math-plus-200,GRAPH MATH+,Casio,"OS 02.00.0000, board 875",roms/graph-math-plus-200/guest.bin,11927552,c0429c0aabe0bbbfe921d8ed541d698d1cf45f0167d80968bcb42ef814d35dbe
+fx-1au-graph-220,fx-1AU GRAPH,Casio,"OS 02.20.0000, board 875",roms/fx-1au-graph-220/guest.bin,11927552,1413bb39864b9590c80c3ba761b7a1791d5701b9f4fb3fc25c6d7bd9e89d95e7
+fx-1au-graph-210,fx-1AU GRAPH,Casio,"OS 02.10.0000, board 875",roms/fx-1au-graph-210/guest.bin,11927552,815bcebdb50c300e9a7dd10819232c6b235ea078a7c3b3ba4326415c220594ce
+fx-1au-graph-200,fx-1AU GRAPH,Casio,"OS 02.00.0000, board 875",roms/fx-1au-graph-200/guest.bin,11927552,c0429c0aabe0bbbfe921d8ed541d698d1cf45f0167d80968bcb42ef814d35dbe
+fx-cg50,fx-CG50,Casio,"OS 03.80.0010, board 810A",roms/fx-cg50/guest.bin,11927552,9804a6f69b7446ad854558173691a53ce01783240c4bb2d43f5e5594c4bd1571
+graph90e,GRAPH 90+E,Casio,"OS 03.80.0010, board 810A",roms/graph90e/guest.bin,11927552,9804a6f69b7446ad854558173691a53ce01783240c4bb2d43f5e5594c4bd1571
+cg-810f-380,fx-CG50 series,Casio,"OS 03.80.0010, board 810F",roms/cg-810f-380/guest.bin,11927552,0dd40738efe11bc61cf1011bcdd532dfdba2793ccde13b62f205d425be05b29d
+fx-cg50-370,fx-CG50,Casio,"OS 03.70.0000, board 810A",roms/fx-cg50-370/guest.bin,11927552,598d729ecaa8fc42dc4df9b85b7ec5ad9b454a18a87e6ca613d915cbd2b87859
+graph90e-370,GRAPH 90+E,Casio,"OS 03.70.0000, board 810A",roms/graph90e-370/guest.bin,11927552,598d729ecaa8fc42dc4df9b85b7ec5ad9b454a18a87e6ca613d915cbd2b87859
+cg-810f-370,fx-CG50 series,Casio,"OS 03.70.0000, board 810F",roms/cg-810f-370/guest.bin,11927552,872f6472f1991e217b72c34edf96971e93706326340431f9b99a37a8e1c57147
+fx-cg50-360,fx-CG50,Casio,"OS 03.60.0000, board 810A",roms/fx-cg50-360/guest.bin,11927552,2edd0d3d5d7ae76565502f657b949f8f86ed51607edaab6b272785f721eec15c
+graph90e-360,GRAPH 90+E,Casio,"OS 03.60.0000, board 810A",roms/graph90e-360/guest.bin,11927552,2edd0d3d5d7ae76565502f657b949f8f86ed51607edaab6b272785f721eec15c
+cg-810f-360,fx-CG50 series,Casio,"OS 03.60.0000, board 810F",roms/cg-810f-360/guest.bin,11927552,5bf18bb38600884bb20fe4e87cba7566e5ab6c09c84d2158a8168e7e36493a3a
+fx-cg50-350,fx-CG50,Casio,"OS 03.50.0000, board 810A",roms/fx-cg50-350/guest.bin,11927552,06e37a1ecd1c461afb96f6f5abc282fda903cd8e61bd28741cf770f1adf1f927
+graph90e-350,GRAPH 90+E,Casio,"OS 03.50.0000, board 810A",roms/graph90e-350/guest.bin,11927552,06e37a1ecd1c461afb96f6f5abc282fda903cd8e61bd28741cf770f1adf1f927
+cg-810f-350,fx-CG50 series,Casio,"OS 03.50.0000, board 810F",roms/cg-810f-350/guest.bin,11927552,54d3379b914706934bbe73bf6e554083d73851fa0e4f5a1c1dea06faa6366100
+fx-cg50-340,fx-CG50,Casio,"OS 03.40.0000, board 810A",roms/fx-cg50-340/guest.bin,11927552,7d51b9ecb72bcde562b66cb5e5c9b6464ec51f6301d4c98b62f9fd0824b071e0
+graph90e-340,GRAPH 90+E,Casio,"OS 03.40.0000, board 810A",roms/graph90e-340/guest.bin,11927552,7d51b9ecb72bcde562b66cb5e5c9b6464ec51f6301d4c98b62f9fd0824b071e0
+cg-810f-340,fx-CG50 series,Casio,"OS 03.40.0000, board 810F",roms/cg-810f-340/guest.bin,11927552,199d4ee8cd48829ad16f7d6f8441e2c1bcf04078f59916623aab725d4f731a27
+fx-cg50-330,fx-CG50,Casio,"OS 03.30.0000, board 810A",roms/fx-cg50-330/guest.bin,11927552,cbeaab4918beb957c6c8cc88997a9514f6f33b83ace8644933bbcdf9e4ab4606
+graph90e-330,GRAPH 90+E,Casio,"OS 03.30.0000, board 810A",roms/graph90e-330/guest.bin,11927552,cbeaab4918beb957c6c8cc88997a9514f6f33b83ace8644933bbcdf9e4ab4606
+cg-810f-330,fx-CG50 series,Casio,"OS 03.30.0000, board 810F",roms/cg-810f-330/guest.bin,11927552,6f538f09801c5ca46f9183b31a31ba7e1874e9bb3898e9f7b0575efece8c598b
+fx-cg50-320,fx-CG50,Casio,"OS 03.20.0000, board 810A",roms/fx-cg50-320/guest.bin,11927552,64d2fe06d2ac6659b5641de69ae10d8ee895b7fc9b1a0907170b5f191acd171c
+graph90e-320,GRAPH 90+E,Casio,"OS 03.20.0000, board 810A",roms/graph90e-320/guest.bin,11927552,64d2fe06d2ac6659b5641de69ae10d8ee895b7fc9b1a0907170b5f191acd171c
+cg-810f-320,fx-CG50 series,Casio,"OS 03.20.0000, board 810F",roms/cg-810f-320/guest.bin,11927552,712bd54e1abad74c852465ad2080d86a8849629bf2231d1da762f00e08535445
+cg-755a-312,fx-CG10/20,Casio,"OS 03.12.0000, board 755A",roms/cg-755a-312/guest.bin,11927552,6bdb6432a89f3410e8080da4da5f5322364cd56523de8e991e1db9beba0b8ab4
+cg-755f-312,fx-CG10/20,Casio,"OS 03.12.0000, board 755F",roms/cg-755f-312/guest.bin,11927552,f02a4a4df6ace9d3bed17330e839c41f4a08e01f48db11989422dc58cbf574d7
+cg-755a-311,fx-CG10/20,Casio,"OS 03.11.0000, board 755A",roms/cg-755a-311/guest.bin,11927552,85520512fce486b47939c9560913423b6312a143373dc36eb4512e64cfb10d3e
+cg-755f-311,fx-CG10/20,Casio,"OS 03.11.0000, board 755F",roms/cg-755f-311/guest.bin,11927552,69e75d747daf2c8813b270dd46038e061cfef9211e0aaab4628ad6b1767229be
+cg-755d-310,fx-CG10/20,Casio,"OS 03.10.0000, board 755D",roms/cg-755d-310/guest.bin,11927552,0a7039c47d5300de6803f398711c36fee5f1773eb3b537e1a0a47d473c119e0a
+cg-755f-310,fx-CG10/20,Casio,"OS 03.10.0000, board 755F",roms/cg-755f-310/guest.bin,11927552,3e8ecdd59ad87fee48e322d84da6bc347370907820af4440b270b15a47f53a43
+cg-755d-200,fx-CG10/20,Casio,"OS 02.00.0000, board 755D",roms/cg-755d-200/guest.bin,11927552,869fd5a5ef78ae7f06d7df75a33de673adf749a2f822f1c7cdafcfea2ce73090
+cg-755d-104,fx-CG10/20,Casio,"OS 01.04.0000, board 755D",roms/cg-755d-104/guest.bin,11927552,fd8cf728e9794aa9b1a344f1a723f6b724c819f5640d7cae8c10af2d56f008b3
+cg-755d-103,fx-CG10/20,Casio,"OS 01.03.0000, board 755D",roms/cg-755d-103/guest.bin,11927552,3b883daa37316d7ad63cd041bff08f9f9d86f2337844882d3ce1326904610f32
+cg-755a-102,fx-CG10/20,Casio,"OS 01.02.0000, board 755A",roms/cg-755a-102/guest.bin,11927552,af10cc99b00313234fc42218ffe14972f14b2f4f55f7683f9717a37c77545ac1
+fx-9860gii-sd,fx-9860GII SD,Casio,"OS 02.11.0000, board 497A",roms/fx-9860gii-sd/guest.bin,2555904,d071f63653f8ea84fe9fd847ac27946f541b4c1efa9b29be65231d832c037f05
+fx-9860gii-sd-204,fx-9860GII SD,Casio,"OS 02.04.0000, board 497A",roms/fx-9860gii-sd-204/guest.bin,4194304,2b9a3d9184e5c16ad6cb6dcff81b0d7aec81ead69bbc36f203899c2f0201d394
+fx-9860gii-sd-493a,fx-9860GII SD,Casio,"OS 02.08.0000, board 493A",roms/fx-9860gii-sd-493a/guest.bin,2555904,43a9d716136b46201098e505df12e352acffd654631f929d25e0620a4f659440
+fx-9860gii-sd-493a-204,fx-9860GII SD,Casio,"OS 02.04.0000, board 493A",roms/fx-9860gii-sd-493a-204/guest.bin,4194304,066743f91ab9bfed8fbb933dfdc402db9bbcd202c0b6d81bd9f4fcc5edcebc32
+fx-9860gii,fx-9860GII,Casio,"OS 02.11.0000, board 499A",roms/fx-9860gii/guest.bin,2555904,71dce8c9265405e70b27c29ee5aced47988bee21d32e8e68b6588cdbaf7d6c57
+fx-9860gii-204,fx-9860GII,Casio,"OS 02.04.0000, board 499A",roms/fx-9860gii-204/guest.bin,4194304,11ab044e758d960254a8bd713763a850c0ad01e6b1689e47bf8e85923efd6313
+fx-9860gii-495a,fx-9860GII,Casio,"OS 02.08.0000, board 495A",roms/fx-9860gii-495a/guest.bin,2555904,e47074dbf48bd8df39b968e3a3fc23edcb3583a44d98d6ba7899c8c8ad149c6d
+fx-9860gii-495a-204,fx-9860GII,Casio,"OS 02.04.0000, board 495A",roms/fx-9860gii-495a-204/guest.bin,4194304,676c761a81b38690a88636251d43cac7e432da4d31c86db3ae3e659c4718ee80
+fx-9860giis,fx-9860GIIs,Casio,"OS 02.09.0000, board 498A",roms/fx-9860giis/guest.bin,2555904,6c5cf89b110d5a6516504b0d837488183c8b6c815970d94543b2bc659fae20b9
+fx-9860giis-204,fx-9860GIIs,Casio,"OS 02.04.0000, board 498A",roms/fx-9860giis-204/guest.bin,4194304,f3f2c717cd53dd9a23a5f17008013d420347bdec2ac78f650619306f409d0387
+fx-9860gau-plus,fx-9860G AU+,Casio,"OS 02.09.0000, board 499E",roms/fx-9860gau-plus/guest.bin,2555904,8ff8d1ec118673889a5e6dfdf2f6772af33e0537ae56e14c4abf0438474a8667
+fx-9860gau-plus-204,fx-9860G AU+,Casio,"OS 02.04.0000, board 499E",roms/fx-9860gau-plus-204/guest.bin,4194304,ad502783fd936c71f1d2fc852193b9fb774dd23ad9551730b54c0d165cdc46dc
+fx-9860gau,fx-9860G AU,Casio,"OS 02.08.0000, board 495E",roms/fx-9860gau/guest.bin,2555904,3d46dd8061f8071088608afbce5d04b2ccf575bf4a3a82ceef195921e0b2b957
+fx-9860gau-204,fx-9860G AU,Casio,"OS 02.04.0000, board 495E",roms/fx-9860gau-204/guest.bin,4194304,a9a926160686bf27f0c52b20d8eb8f76cf3962d7b1a63c5829df59de0c2165dd
+fx-9860g,fx-9860G,Casio,"OS 02.01.0000, board 80005D7C",roms/fx-9860g/guest.bin,2555904,486ec9188faee152c464393664e6001346ece8cf75e714f4067037d7c89e5a06
+graph85-sd,GRAPH 85 SD,Casio,"OS 02.01.0000, board 365E",roms/graph85-sd/guest.bin,2555904,365dea74b9bba5e9e1e6814f9b356eca25d6e758e6a6f43049ac55cd93b7f81c
+graph75-plus-e,GRAPH 75+E,Casio,"OS 02.09.0000, board 802A",roms/graph75-plus-e/guest.bin,2555904,217598669bb2864b40494b0b1256ed525c212b7cc84c859c51c0edf6224c680a
+graph75-plus,GRAPH 75+,Casio,"OS 02.09.0000, board 499B",roms/graph75-plus/guest.bin,2555904,9bfcc68d6d81dbc56f17bde63ea3fd4b855d38ca7a5adc09cf1060a115505956
+graph75-plus-204,GRAPH 75+,Casio,"OS 02.04.0000, board 499B",roms/graph75-plus-204/guest.bin,4194304,076a9b3f257aefa0cf8e80acac7ac601d5c02ecfdb993c28e75b584b6896a6d7
+graph75,GRAPH 75,Casio,"OS 02.08.0000, board 495B",roms/graph75/guest.bin,2555904,3900cb452538336468eb9e90d5dbf301f31b5f4b49b2e78259e6b15642894979
+graph75-204,GRAPH 75,Casio,"OS 02.04.0000, board 495B",roms/graph75-204/guest.bin,4194304,deb3770099b07b8786818c6caac39d38f2bf4d2bcfcb24255091c32beb2dd459
+graph95,GRAPH 95,Casio,"OS 02.09.0000, board 497B",roms/graph95/guest.bin,2555904,5548313853d307c3c25a2839c75d8bd3b908ddbabf1aeb3e1eb6b14ed4eebf4f
+graph95-204,GRAPH 95,Casio,"OS 02.04.0000, board 497B",roms/graph95-204/guest.bin,4194304,939795b11ce5fb3d02e894c22ed345452bd93b416aaf37f241e22f11c71ae5fb
+graph95-493b,GRAPH 95,Casio,"OS 02.08.0000, board 493B",roms/graph95-493b/guest.bin,2555904,fd51e43ce0d2481054e739d4513f1d652db0c2df6f9cba3bae1d08e64473d745
+graph95-493b-204,GRAPH 95,Casio,"OS 02.04.0000, board 493B",roms/graph95-493b-204/guest.bin,4194304,d8902fb6f4de4b7df94597868233e5f205448503da2d11f9d7cd580d272a00c3
+fx-9860giii,fx-9860GIII,Casio,"OS 03.71.0000, board 835A",roms/fx-9860giii/guest.bin,3866624,d65d6667ee437a0b45b709224488a4b98b9ea3b7b284215aab9d19fa06b82552
+fx-9860giii-837a-371,fx-9860GIII,Casio,"OS 03.71.0000, board 837A",roms/fx-9860giii-837a-371/guest.bin,3866624,af66d764cdfecf16822040a08f5ae537c9614004342117be2d2737ad6a02624c
+fx-9860giii-838a-371,fx-9860GIII,Casio,"OS 03.71.0000, board 838A",roms/fx-9860giii-838a-371/guest.bin,3866624,c1823c9984f153ee29c6d4fdb14070948b4fb6b065b7a4dec888e184508eaf19
+fx-9860giii-835a-370,fx-9860GIII,Casio,"OS 03.70.0000, board 835A",roms/fx-9860giii-835a-370/guest.bin,3866624,7b632f3ac4b2652b4936bb9cd580a0ead1a3969bc978111ff8c5381a56ba8a2f
+fx-9860giii-837a-370,fx-9860GIII,Casio,"OS 03.70.0000, board 837A",roms/fx-9860giii-837a-370/guest.bin,3866624,709a81a5261ddcbec3eb9fa5c7497ab0f56ae64be3a707a8786f3572ebd389a1
+fx-9860giii-838a-370,fx-9860GIII,Casio,"OS 03.70.0000, board 838A",roms/fx-9860giii-838a-370/guest.bin,3866624,a462612ea6b1b21d9c130fdfc024a23122c719e8a38ef845937a0a45f25c5b4a
+fx-9860giii-835a-360,fx-9860GIII,Casio,"OS 03.60.0000, board 835A",roms/fx-9860giii-835a-360/guest.bin,3866624,eea4735911b14a531667a311c34257518ef036896d30381183d9dd1f773ca1b7
+fx-9860giii-837a-360,fx-9860GIII,Casio,"OS 03.60.0000, board 837A",roms/fx-9860giii-837a-360/guest.bin,3866624,c6c35c89e4b912ac563f4d040f9806bfb3b687f7804a7e598c73458fb2d53c8d
+fx-9860giii-838a-360,fx-9860GIII,Casio,"OS 03.60.0000, board 838A",roms/fx-9860giii-838a-360/guest.bin,3866624,53bf29fa29e5a20b639439376f0f040fa130058bccbfc68227f8789debb799ec
+fx-9860giii-835a-350,fx-9860GIII,Casio,"OS 03.50.0000, board 835A",roms/fx-9860giii-835a-350/guest.bin,3866624,fa321f7f53c34f929d11504911b6cd9f774aada74b72c15d141e6cfd0dc82893
+fx-9860giii-837a-350,fx-9860GIII,Casio,"OS 03.50.0000, board 837A",roms/fx-9860giii-837a-350/guest.bin,3866624,04770f1b8236de74123ceafa468f5cdc60f79936e806d4e50f66bc16d43d0fbb
+fx-9860giii-838a-350,fx-9860GIII,Casio,"OS 03.50.0000, board 838A",roms/fx-9860giii-838a-350/guest.bin,3866624,b6cbf893c3b15d4e00386db0adc058e9eb7a7f36e497e3a4c16f35a7659adf6a
+fx-9860giii-835a-340,fx-9860GIII,Casio,"OS 03.40.0000, board 835A",roms/fx-9860giii-835a-340/guest.bin,3866624,2e75e8b00dd6cf0f32f866269793d63b0c90e95473b7fff301ed0bfb6f47f56c
+fx-9860giii-837a-340,fx-9860GIII,Casio,"OS 03.40.0000, board 837A",roms/fx-9860giii-837a-340/guest.bin,3866624,890b420c23f13fee862a996b08080f5a980720187f730fb15573a33ffe697197
+fx-9860giii-838a-340,fx-9860GIII,Casio,"OS 03.40.0000, board 838A",roms/fx-9860giii-838a-340/guest.bin,3866624,4b4d049cdd32826e522ece35ca31e62c795d2b3dffc2a308e0d28763ce4d3b4d
+fx-9750giii,fx-9750GIII,Casio,"OS 03.71.0000, board 835A",roms/fx-9750giii/guest.bin,3866624,d65d6667ee437a0b45b709224488a4b98b9ea3b7b284215aab9d19fa06b82552
+graph35e2,GRAPH 35+E II,Casio,"OS 03.71.0000, board 835A",roms/graph35e2/guest.bin,3866624,d65d6667ee437a0b45b709224488a4b98b9ea3b7b284215aab9d19fa06b82552
+graph35e2-310,GRAPH 35+E II,Casio,"OS 03.10.0000, board 835A",roms/graph35e2-310/guest.bin,3866624,32123c02dbf0e71908ee3337abe0e3c9355aef482b321728f69ed4355e832234
+fx-82esplus-black-30d,fx-82/85/350ES PLUS,Casio,GY-450B,roms/fx-82esplus-black-30d/guest.bin,131072,1173a84957cda9ff192e554db50b10dddbc35381da583b21886a533ceb2bc24c
+fx-82esplus-white-30d,fx-82/85/350ES PLUS,Casio,GY-450B,roms/fx-82esplus-white-30d/guest.bin,131072,1173a84957cda9ff192e554db50b10dddbc35381da583b21886a533ceb2bc24c
+fx-95sgplus-30d,fx-95SG PLUS,Casio,GY-458B,roms/fx-95sgplus-30d/guest.bin,131072,3a275d4a45e1a3e83079782ac676bedfb7c16fc15eb041a1d8393037127cb35a
+fx-82auplus-30d,fx-82AU PLUS,Casio,GY-459B,roms/fx-82auplus-30d/guest.bin,131072,23f0a5b6eef49434c71c536ffbd2bbd88acacfa741199a91c50d5b953a45b189
+fx-500vnplus-30d,fx-500VN PLUS,Casio,GY-460C,roms/fx-500vnplus-30d/guest.bin,131072,a0e3532c6d18adc038348fd92b50224de606129d5a260e79fc59bc241cf2b037
+fx-92b-2dplus-30d,fx-92B Collège 2D+,Casio,GY-461B,roms/fx-92b-2dplus-30d/guest.bin,131072,9ad054b3eb43ec977b68cf2a4ae6d33aa89babe5c6f57e9ad27ea832af180771
+fx-86deplus-30d,fx-86DE PLUS,Casio,GY-462C,roms/fx-86deplus-30d/guest.bin,131072,b33632076153ea648692eaf314e2805b6fba5eb56fd3558511067c7fd2f3a69b
+fx-92-2dplus-30d,fx-92 Collège 2D+,Casio,GY-468A,roms/fx-92-2dplus-30d/guest.bin,131072,4a22d10a808ce7c2cf05b09c1444b254269eb5ea7a69bac8f6b39dfbebfbf6de
+classpad-02.01.7003.0000,fx-CP400,Casio,OS 02.01.7003.0000,roms/classpad-02.01.7003.0000/guest.bin,23134208,4ee5bfcfa2afe4392175f256de04415c96c551cd2cbbeb98506ccd16d7f1fea7
+classpad-02.01.7001.0000,ClassPad II,Casio,OS 02.01.7001.0000,roms/classpad-02.01.7001.0000/guest.bin,23134208,002ce5a5b60ca56b2b9c4a4ed4178eaba1bffd91113a1c92739a56924647c0b1
+classpad-02.01.7002.0000,ClassPad II,Casio,OS 02.01.7002.0000,roms/classpad-02.01.7002.0000/guest.bin,23134208,372b6506e51e7a5b81f1690f41fb5751ee10c773927ab5297009a3c90096f550
+classpad-02.01.6000.0000,ClassPad II,Casio,OS 02.01.6000.0000,roms/classpad-02.01.6000.0000/guest.bin,23134208,bbeaa6a93ba03870137740198f1fb22cfc2d522c3df8cbf859d27541cd61ec6e
+classpad-02.01.5000.0000,ClassPad II,Casio,OS 02.01.5000.0000,roms/classpad-02.01.5000.0000/guest.bin,23134208,2cbf9d4f7ce908f2b1f0261290dd983393261bfe8ee3615275c21cc3ad656970
+classpad-02.01.2000.0000,ClassPad II,Casio,OS 02.01.2000.0000,roms/classpad-02.01.2000.0000/guest.bin,23134208,8769ba168c27b132670d1f5c2a5118b9dbb49398fb6366ad2cae893dc7d92534
+classpad-02.01.1000.0000,ClassPad II,Casio,OS 02.01.1000.0000,roms/classpad-02.01.1000.0000/guest.bin,23134208,ad515d435caa1ef205d18f94b812e964cf84aec2618f36494e3c78bd35be0327
+classpad-3102,ClassPad 330 PLUS,Casio,OS 03.10.2000,roms/classpad-3102/guest.bin,23461888,c27febc9fb341e440a25c0a306a849e5ca9c4c0e5abc7694231de91680689f8b
+classpad-3103,ClassPad 330 PLUS,Casio,OS 03.10.3000,roms/classpad-3103/guest.bin,23461888,1b324d89b80ce3b6bea9fc8b407bc088dba267c71d9e97bacf1ac42c81022365
+ti-30x-plus-mathprint,TI-30X Plus MathPrint,Texas Instruments,,roms/ti-30x-plus-mathprint/guest.bin,262144,624db68726ac514080b4e74f13c868ae6699e36ef0681a6630a42623f0aa7ad8
+ti-30x-prio-mathprint,TI-30X Prio MathPrint,Texas Instruments,,roms/ti-30x-prio-mathprint/guest.bin,262144,583ba767cc505013444de7786bcf4b036992ec8b7d7e6e30d71c1c7b771a2c4c
+ti-30x-pro-mathprint,TI-30X Pro MathPrint,Texas Instruments,,roms/ti-30x-pro-mathprint/guest.bin,262144,cf3ddebd755206e648c87506331444db629914769832e786b6f578af5f423d20
+hp-35,HP-35,HP,,roms/hp-35/guest.bin,8192,8fe8bced1ad1a96f117e4958f7a2b12d8bbef9c9f5db073681375d40b4650d53
+hp-35-early,HP-35,HP,,roms/hp-35-early/guest.bin,8192,b9192112038512142bdc4e0ae7b379e63ba9d285faa7255eeb37b1d490e33b02
+hp-45,HP-45,HP,,roms/hp-45/guest.bin,8192,946b327aeaf1d6efff36eeeb0d37a8353fbdff49f9b2e88605260c5d6a0e30e2
+hp-45-early,HP-45,HP,,roms/hp-45-early/guest.bin,8192,fcf758a868beb6b57fb51ea8ab242a464b3ecd7ce76e2a02137a73b72c13f5c9
+hp-55,HP-55,HP,,roms/hp-55/guest.bin,8192,0580879add8d547f3e0124339d1783d683c5ce1f35f452bfabb1bffe383a5e31
+hp-70,HP-70,HP,,roms/hp-70/guest.bin,8192,cdc66efa7b919c0e45770934aad3830322e3f5dc291cb8715f407f1c041c20dd
+hp-80,HP-80,HP,,roms/hp-80/guest.bin,8192,aefca29fdf453cf3b9fc212ff0d5a671f49d9e48fddc6f98d6eaff181da90362
+hp-21,HP-21,HP,,roms/hp-21/guest.bin,8192,ed7b4d33e284e074500b909e1cd584cbae95264426a0aec40d5f3e581f182f45
+hp-22,HP-22,HP,,roms/hp-22/guest.bin,8192,ba0ee3a34dee67e11c27b1fe3bd9ccacf49ee43f944982f67d604487b578a08b
+hp-25,HP-25,HP,,roms/hp-25/guest.bin,8192,bc53133e950f33ff6eece1b67c72386c149f3641e6a1ab49c383db7d228a9ed0
+hp-27,HP-27,HP,,roms/hp-27/guest.bin,8192,56e8839141c824f2bd1dd19fc8b934703f04a1429a789dda71678344cd106753
+hp-29c,HP-29C,HP,,roms/hp-29c/guest.bin,8192,3cba042bc4d6a07949bbd37f5b636a3a8e05c33af3b98235b160daf947d305aa
+hp-31e,HP-31E,HP,,roms/hp-31e/guest.bin,8192,55e27af1b2bdd26a67b83ad15481457362d9f14fe29d70f5587ef2aa8ec0ce8d
+hp-32e,HP-32E,HP,,roms/hp-32e/guest.bin,8192,fa37b5bef72e8853e7f86a1627d53d0eebc3b17a8f3c8a23d21c13aec44a4044
+hp-33e,HP-33E,HP,,roms/hp-33e/guest.bin,8192,3f6293e6d9a6834435a8cbc1392b3cce1280ebe6f3eb32a1fecb7b4bf3bd5e72
+hp-33c,HP-33C,HP,,roms/hp-33c/guest.bin,8192,0fc30431bef27303c1140774ee4f0a17bff26dda56b9f5188a5229248f794a10
+hp-34c,HP-34C,HP,,roms/hp-34c/guest.bin,16384,46a96530d267ea6bad10a582f831f570a4fa0646deb96764ea829f9cb0d99990
+hp-37e,HP-37E,HP,,roms/hp-37e/guest.bin,8192,9c50dc3db6e97f06a4bd351a0d37ee515c1117a89c7cbc713b1298004abe9366
+hp-38e,HP-38E,HP,,roms/hp-38e/guest.bin,16384,195d8b508d94c0480bfe58bc19e7e2c2970fba33991721b513d5019eecafb0b3
+hp-38c,HP-38C,HP,,roms/hp-38c/guest.bin,16384,59cf01f94397479ba5ad47a4a708dfcec7484075804697732d1d6217540754e6
+hp-10c,HP-10C,HP,,roms/hp-10c/guest.bin,8192,0c1ee86a2c9758682435081dfdc7f23a8a8b0fe728aa50e2c4e40db2fb78a5fb
+hp-11c,HP-11C,HP,,roms/hp-11c/guest.bin,16384,513cf6f3287aa0f82bf62209c071f3907bf5beeea227608e33e5311b8cf588e4
+hp-12c,HP-12C,HP,,roms/hp-12c/guest.bin,16384,e72f838f06e279790819f740c6d2ec3ae2c32213e9fa05a3245f66f33dc6d176
+hp-15c,HP-15C,HP,,roms/hp-15c/guest.bin,32768,9790d7e8ffb66a48a2b75f1cdbb06919e96ba6a413df4a9c753cad99d7fbae86
+hp-16c,HP-16C,HP,,roms/hp-16c/guest.bin,16384,c18bff70a1289020a20b8fa1eec3547a85ed046f7a5c596ea7cb12fcca0b5ef3
+hp-41c,HP-41C,HP,,roms/hp-41c/guest.bin,24576,c87f68607e7d52fe4155409b833e1a1ea98f0727644fab9c2fb89b60da7ce3e0
+hp-41cv,HP-41CV,HP,,roms/hp-41cv/guest.bin,24576,c87f68607e7d52fe4155409b833e1a1ea98f0727644fab9c2fb89b60da7ce3e0
+hp-41cx,HP-41CX,HP,,roms/hp-41cx/guest.bin,57344,e194e939cc10a976f865ed2c78e91ccfdd14187610507efe594ed98921ccc1b6
+sr-50,SR-50,Texas Instruments,,roms/sr-50/guest.bin,12808,8429348544f64614782c2eee764330a0ed297703a0c504b3ce37fd7855c3ddfb
+sr-50-early,SR-50,Texas Instruments,,roms/sr-50-early/guest.bin,12808,31e3585ea882e109827c85e2fc7fd0cd8ae2ba258892f83c62ec1318396c0eff
+sr-50a,SR-50A,Texas Instruments,,roms/sr-50a/guest.bin,12808,439d3d55ed4b25ff0ac0404de1137633547c1acaceccb732be8d0a3d0fefe865
+sr-51,SR-51,Texas Instruments,,roms/sr-51/guest.bin,12808,6ec826de6b0e57dd4fa72175c1120cdfbcff6701bd2b65126a74eadd35d19bc6
+sr-51a,SR-51A,Texas Instruments,,roms/sr-51a/guest.bin,12808,03f479c87273911810c2fc717ce4e5e6023cde36817a664d86f360957d14724b
+sr-51-ii,SR-51-II,Texas Instruments,,roms/sr-51-ii/guest.bin,12808,0f5996aa6e119dd501a54be5b1678adbc794fbf35553cd256409119fa6f1b0b6
+sr-52,SR-52,Texas Instruments,,roms/sr-52/guest.bin,12808,30faf92b2e9a2c247140f59ef098cac1e629716a3796476bf7d8bb0927e83ed1
+sr-56,SR-56,Texas Instruments,,roms/sr-56/guest.bin,12808,a7ae5999c5b081447ecc99472e72b86b16e452288fd7d946f74c6a7a747d972e
+ti-42,TI-42 MBA,Texas Instruments,,roms/ti-42/guest.bin,4096,def64f53d0d1a3c32e030c08947ee30f0c93da1c8317672049298e40a1cc26e5
+ti-55,TI-55,Texas Instruments,,roms/ti-55/guest.bin,4096,6e873973275de350b0efac1b40a41a9de032fd3c40fcd00652e1e0061fed19a1
+ti-57,TI-57,Texas Instruments,,roms/ti-57/guest.bin,4096,091a1fc76e0856adece9ca301f11b89c5825aa2e75665dc2e98a221c1fb91a76
+ti-58,TI-58,Texas Instruments,,roms/ti-58/guest.bin,17808,10ec9302723b4aa1888f22f883a01b25bb7ab950fa36a34f33540ac23a17369c
+ti-58c,TI-58C,Texas Instruments,,roms/ti-58c/guest.bin,17808,701df2e162ae5a279f011fdf9725ee1139784c2102ab28fd75f7a76233235dda
+ti-59,TI-59,Texas Instruments,,roms/ti-59/guest.bin,17808,10ec9302723b4aa1888f22f883a01b25bb7ab950fa36a34f33540ac23a17369c
+ti-datamath,TI Datamath,Texas Instruments,,roms/ti-datamath/guest.bin,636,a43c6c1f74860c723d37ca5d9d7aa5594ba7ee00805f6e85be5c5319b238e5b5
+sinclair-scientific,Sinclair Scientific,Sinclair,,roms/sinclair-scientific/guest.bin,640,6d2295ca7a99c374dd1faadf6f05ef1edc37edb4de731d3c5dd4ceb51c1b430d
+hp-48s,HP 48S,HP,ROM E,roms/hp-48s/guest.bin,262144,1b82c950e6afcd485851b0488b1e337c6afb94242b93b8704ce9c325dd5bae9e
+hp-48s-j,HP 48S,HP,ROM J,roms/hp-48s-j/guest.bin,262144,e5eb3af020e4910f35a7580a705cf0a46f3ba9d7ba5516582d98010c93af7c74
+hp-48sx,HP 48SX,HP,ROM E,roms/hp-48sx/guest.bin,262144,1b82c950e6afcd485851b0488b1e337c6afb94242b93b8704ce9c325dd5bae9e
+hp-48sx-j,HP 48SX,HP,ROM J,roms/hp-48sx-j/guest.bin,262144,e5eb3af020e4910f35a7580a705cf0a46f3ba9d7ba5516582d98010c93af7c74
+hp-48sx-d,HP 48SX,HP,ROM D,roms/hp-48sx-d/guest.bin,262144,c4886faddedc3278afd111348bdae021e78917a9f28c7f9984018cc3bdb4ace2
+hp-48sx-c,HP 48SX,HP,ROM C,roms/hp-48sx-c/guest.bin,262144,56030fe4a9c718a6a464411db6f40c92384be7b070ca14478e756b2ce8d4e98e
+hp-48sx-b,HP 48SX,HP,ROM B,roms/hp-48sx-b/guest.bin,262144,e2b1686199b62f6821a1ef4de59b6794b50f66b60c5c4df0540dc3d327b4dc16
+hp-48sx-a,HP 48SX,HP,ROM A,roms/hp-48sx-a/guest.bin,262144,ee70bcd434331af8ae90fa268edc38bd426865c0e94cdcf26a01ae66d876e1e3
+hp-48g,HP 48G,HP,ROM R,roms/hp-48g/guest.bin,524288,de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33
+hp-48g-plus,HP 48G+,HP,ROM R,roms/hp-48g-plus/guest.bin,524288,de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33
+hp-48gx,HP 48GX,HP,ROM R,roms/hp-48gx/guest.bin,524288,de3a5a07b0f00640f4ba3599ea4092e9473113aad75c04bd03d3e37c059b5b33
+hp-48gx-p,HP 48GX,HP,ROM P,roms/hp-48gx-p/guest.bin,524288,c8771f37bfb849e23d71b9d84cb013cd69586ef7bd8e72f7e024dcd1555d1aaa
+hp-48gx-m,HP 48GX,HP,ROM M,roms/hp-48gx-m/guest.bin,524288,3bbaaf6ffca61185fbd98df41e48308fcb937b84b1e2305e074d2dc33bcb8731
+hp-48gx-l,HP 48GX,HP,ROM L,roms/hp-48gx-l/guest.bin,524288,cc68f67a0febf11e27682831179a3f1d2cc521dae14b65847b964177d370af8a
+hp-48gx-k,HP 48GX,HP,ROM K,roms/hp-48gx-k/guest.bin,524288,254a3fbc0450c7d53f12f44e746ed12b93c61da00392d1c8bdc359897781fd7d
+hp-38g,HP 38G,HP,,roms/hp-38g/guest.bin,524288,3c9f747f637757d3adc414ed14d7f3636033f34f0a72e6e453ee197987f16be7
+hp-39g,HP 39G,HP,,roms/hp-39g/guest.bin,1048576,f7d8495bbce3d512bf7b72e5a6bd5bf0f4287b357df76cacd941a579791b074d
+hp-40g,HP 40G,HP,,roms/hp-40g/guest.bin,1048576,f7d8495bbce3d512bf7b72e5a6bd5bf0f4287b357df76cacd941a579791b074d
+hp-49g,HP 49G,HP,,roms/hp-49g/guest.bin,2097152,58c3de6b7fc75a0ba65fca7437c4d49d8f26ca9e334a57e4d3bc4f8fb2dc8c11
+ti-73,TI-73 Explorer,Texas Instruments,OS 1.91,roms/ti-73/guest.bin,524288,cd64475c614dbc087091c8c7260d8e6002957555ad323918deb4a395b8616a61
+ti-73-190,TI-73 Explorer,Texas Instruments,OS 1.90,roms/ti-73-190/guest.bin,524288,9275627e066a03fcc44d8d69c00670e7f2cbfeda80a903f6b493047001cef4f3
+ti-73-185,TI-73 Explorer,Texas Instruments,OS 1.85,roms/ti-73-185/guest.bin,524288,59544faf227c4f40b66be9716c64f176f6b819f10e34f3e4abfe0d2b21914ee5
+ti-73-180,TI-73 Explorer,Texas Instruments,OS 1.80,roms/ti-73-180/guest.bin,524288,9146f66620f270559140ea2b4b2e354c08119dfe521b11b74d0eee9425e6fe59
+ti-73-160,TI-73 Explorer,Texas Instruments,OS 1.60,roms/ti-73-160/guest.bin,524288,ca75bd183f0102cbfe45f002a241e59e4d6a26a8ec2266d852be4925fe15cad2
+ti-73-150,TI-73 Explorer,Texas Instruments,OS 1.50,roms/ti-73-150/guest.bin,524288,79ee9cad8fc6700851dbda8df70c55583cb6d030ac7c141bcdf9b24dd0ae983e
+ti-73-140,TI-73 Explorer,Texas Instruments,OS 1.40,roms/ti-73-140/guest.bin,524288,b4d870cfff44ab177b07a8ba1b80830bfa7d1931318a4ddb3146e579925714e8
+ti-73-13007,TI-73 Explorer,Texas Instruments,OS 1.3007,roms/ti-73-13007/guest.bin,524288,db3754f4bb405bab5513716826ac36cec0fcdd309f52937cde0265ccfe44a431
+ti-73-13004,TI-73 Explorer,Texas Instruments,OS 1.3004,roms/ti-73-13004/guest.bin,524288,f2f9cd08d7c112d468a1e0df003c9bd84d99a837c947bdf7470407e5fcb50e88
+ti-73-12017,TI-73 Explorer,Texas Instruments,OS 1.2017,roms/ti-73-12017/guest.bin,524288,c888f8371c6d8a30d2fc6ba0c141af1cde1ab6143998a2ab4911b9853e63e72c
+ti-83-plus,TI-83 Plus,Texas Instruments,OS 1.19,roms/ti-83-plus/guest.bin,524288,08ecc3c0abcf1fc033602c84dd083b22b3d04239ee252033ac9fcb69051f4ef3
+ti-83-plus-118,TI-83 Plus,Texas Instruments,OS 1.18,roms/ti-83-plus-118/guest.bin,524288,9a05cd08671b7d034f32965e59d1d46eaacac77c1a0901556d6d989e4f0c2709
+ti-83-plus-117,TI-83 Plus,Texas Instruments,OS 1.17,roms/ti-83-plus-117/guest.bin,524288,13719461d7228bb0c50ef60704eeff00bf30c8635d790e694d255d08025f2fc6
+ti-83-plus-116,TI-83 Plus,Texas Instruments,OS 1.16,roms/ti-83-plus-116/guest.bin,524288,86c06f501030badcdc7b0e62b41289e97ea12b369ee449c0e05c0ce70f92387b
+ti-83-plus-115,TI-83 Plus,Texas Instruments,OS 1.15,roms/ti-83-plus-115/guest.bin,524288,43cfae04a838b4a4f0a525800077749c88297fbe9c6a3e5aee8fdd59839bf611
+ti-83-plus-114,TI-83 Plus,Texas Instruments,OS 1.14,roms/ti-83-plus-114/guest.bin,524288,1a72dff73725346f07cdd3376e79eef13f9511df83940134b4bd27e737588c54
+ti-83-plus-113,TI-83 Plus,Texas Instruments,OS 1.13,roms/ti-83-plus-113/guest.bin,524288,0c5ce910b83b4a9f75fc3f9cff2a0fbd116109ed5995170a2fafa481613fb746
+ti-83-plus-112,TI-83 Plus,Texas Instruments,OS 1.12,roms/ti-83-plus-112/guest.bin,524288,a203754272e056234fcd129b503ab80eb36eaef5c8e02eb4152257b804a1a665
+ti-83-plus-110,TI-83 Plus,Texas Instruments,OS 1.10,roms/ti-83-plus-110/guest.bin,524288,79c0b4ff93d446ebb8630df2a90121e092dad1074cd0ea31dcb8b1dc9c5885bd
+ti-83-plus-103,TI-83 Plus,Texas Instruments,OS 1.03,roms/ti-83-plus-103/guest.bin,524288,2375b58e5fcb89f316bf9125ad852d6d50c4c56028c65cbdbf8f9608fe7d8160
+ti-83-plus-se,TI-83 Plus Silver Edition,Texas Instruments,OS 1.19,roms/ti-83-plus-se/guest.bin,2097152,a457c1e4d524ed94dd6290a37d0ba2f0ad0f6cf61b80ff54d49fab955ac5b818
+ti-84-evo,TI-84 Evo,Texas Instruments,OS 7.1.0,roms/ti-84-evo/guest.bin,6769756,211b4b9081315ed53dc65786d1d4fca3487f1e8e7f3a5d67daefc8b2807c1a20
+ti-84-plus,TI-84 Plus,Texas Instruments,OS 2.55MP,roms/ti-84-plus/guest.bin,1048576,b8f85ea0cd286667d8a7c709dd4fc3bc49fdf650af99f78ac1801631664d1693
+ti-84-plus-253mp,TI-84 Plus,Texas Instruments,OS 2.53MP,roms/ti-84-plus-253mp/guest.bin,1048576,917ead3d1a74fbd450fba18df422751bd9c4635f20469606b3af3c3805eafc93
+ti-84-plus-243,TI-84 Plus,Texas Instruments,OS 2.43,roms/ti-84-plus-243/guest.bin,1048576,53f1762b5c24e8e5aade8c82ac9fa024f66177268d2c0ac01fa19c9af2e5b676
+ti-84-plus-241,TI-84 Plus,Texas Instruments,OS 2.41,roms/ti-84-plus-241/guest.bin,1048576,9b75328f271be2fd8cb8ff55f53b584f1641df3d19ea4f237cf1f06117e65e95
+ti-84-plus-240,TI-84 Plus,Texas Instruments,OS 2.40,roms/ti-84-plus-240/guest.bin,1048576,20a5acf9b76a9acd35d944bcae136f7b891b56be688ba2959443c159caab9ef0
+ti-84-plus-230,TI-84 Plus,Texas Instruments,OS 2.30,roms/ti-84-plus-230/guest.bin,1048576,6bc0a9f6fbb09ef8a4e1ee390669441f4575912943066e68306dbd5f8f3cb6dd
+ti-84-plus-222,TI-84 Plus,Texas Instruments,OS 2.22,roms/ti-84-plus-222/guest.bin,1048576,6c549999f8e763b32c4b65869a18435ff60e361ad281268b133cf37e7b62fe55
+ti-84-plus-221,TI-84 Plus,Texas Instruments,OS 2.21,roms/ti-84-plus-221/guest.bin,1048576,7c7b0929ae83b6c9e2d91c4294dd9354cc5cb9fa1cdc8b0f284eccd1e90d7f5e
+ti-84-plus-046,TI-84 Plus,Texas Instruments,OS 0.46,roms/ti-84-plus-046/guest.bin,1048576,54545ab36562e7a03b7c1e68badfbb4394800486b01e55f44b9fe226ab086ba7
+ti-84-plus-001,TI-84 Plus,Texas Instruments,OS 0.01,roms/ti-84-plus-001/guest.bin,1048576,4187b66e4ff8dac1815965ae32b9eec16975d5ea0a85cc2eb52f64595b75d132
+ti-84-plus-se,TI-84 Plus Silver Edition,Texas Instruments,OS 2.55MP,roms/ti-84-plus-se/guest.bin,2097152,7a70f9cc72292346b9ae95472798f42db7027397018523ae7cc6cfc376471b22
+ti-85,TI-85,Texas Instruments,ROM 10.0,roms/ti-85/guest.bin,131072,687e6c9b57da0b663f96f545624a220b31ea067f83d6ed128e3b2bab2acc71b4
+ti-85-90,TI-85,Texas Instruments,ROM 9.0,roms/ti-85-90/guest.bin,131072,9522c3a5378448a8a716c036ff09574d961ff9dc68ca1497781d2b3e629e6b78
+ti-85-80,TI-85,Texas Instruments,ROM 8.0,roms/ti-85-80/guest.bin,131072,8cac73adbd25e33c053c6211474d27e05a4af2f353003b498f2e69211c8147a9
+ti-85-60,TI-85,Texas Instruments,ROM 6.0,roms/ti-85-60/guest.bin,131072,aa027f44e954c2fe8d819bbeb1925ea7761696c8a959a1a621e9efd228014a7a
+ti-85-50,TI-85,Texas Instruments,ROM 5.0,roms/ti-85-50/guest.bin,131072,c12ac54d6e00deb74450988e5fbd126199cdc4221487bded12bf3c4431e28770
+ti-85-40,TI-85,Texas Instruments,ROM 4.0,roms/ti-85-40/guest.bin,131072,a328a92fe7b9292ce8de900a5c46543e5fc6b33910726a3de0f997a1ff634fd6
+ti-85-30a,TI-85,Texas Instruments,ROM 3.0A,roms/ti-85-30a/guest.bin,131072,d2d639ed1704abaf13fc6677bbad0c42e5d5e3d00cf156bf425c24e11a0bf46e
+ti-86,TI-86,Texas Instruments,,roms/ti-86/guest.bin,262144,948dd974089987b2b96291d589c0d5ad46276a0988a2acbd1dcfd4c15d566854
+ti-86-14,TI-86,Texas Instruments,,roms/ti-86-14/guest.bin,262144,151ade0dc15e1d79b65cd0cc74c74d9c16946ab2deb2fad5ef748b1346b7b1a0
+ti-86-13,TI-86,Texas Instruments,,roms/ti-86-13/guest.bin,262144,87345370fd68e3e246337a11fbbe453bca83833f1c0bc596666b7037a71dab59
+ti-86-12,TI-86,Texas Instruments,,roms/ti-86-12/guest.bin,262144,f3c7690184f597ef53625d30ea76f04d36c129488b75e1059c89e266f9be9729
+ti-89,TI-89,Texas Instruments,OS 2.09,roms/ti-89/guest.bin,2097152,aafa689518e7d4ef8620d23f93acdf4afab4be627eeedcdfd7a3cfc1fb82e73b
+ti-89-208,TI-89,Texas Instruments,OS 2.08,roms/ti-89-208/guest.bin,2097152,56ae0533b8140c2e2eb279ff83bb6afd8c7cf562d9b71a8ef5afdcf4fc116fb3
+ti-89-205200008,TI-89,Texas Instruments,OS 2.05 2000-08,roms/ti-89-205200008/guest.bin,2097152,7138446c3489239520522d1224bce0c0d32675a541d4fa6aa44973d0972d2498
+ti-89-205200007,TI-89,Texas Instruments,OS 2.05 2000-07,roms/ti-89-205200007/guest.bin,2097152,4285b654cfef88288b97817d5136e73e1f9dfa45145b9f683f34554d2afffa1c
+ti-89-203,TI-89,Texas Instruments,OS 2.03,roms/ti-89-203/guest.bin,2097152,dcd8bc8807332e69ca6acf2b30313bfc1a2b418d7231b5fcafa1098050a31620
+ti-89-201,TI-89,Texas Instruments,OS 2.01,roms/ti-89-201/guest.bin,2097152,a0dffa0a502d05ad7d02e45c94f508af40ed6b6c0c35a8af9207f429dc1d0077
+ti-89-105,TI-89,Texas Instruments,OS 1.05,roms/ti-89-105/guest.bin,2097152,d2e7c5342b55d59b55d9ddb3a0472a9dfc8475ff45a369016debdd41efbecdd7
+ti-89-100,TI-89,Texas Instruments,OS 1.00,roms/ti-89-100/guest.bin,2097152,9e866697515142c164e7c59a1d5ec834803c3e56a6988c5d98ee9dea96ff7079
+ti-89-titanium,TI-89 Titanium,Texas Instruments,OS 3.10,roms/ti-89-titanium/guest.bin,4194304,c88b453b9aa3df4d897bd9e0e410e277e9d6bbdaa34cd361f76064a53e5bd13f
+ti-89-titanium-301,TI-89 Titanium,Texas Instruments,OS 3.01,roms/ti-89-titanium-301/guest.bin,4194304,cb027752e89665e7f91f88fbed4dc2ea04bf5287558905fbaf3eceee97c9cdc1
+ti-89-titanium-300,TI-89 Titanium,Texas Instruments,OS 3.00,roms/ti-89-titanium-300/guest.bin,4194304,abe3ddbcb0421c58134615926aee5f14d7faedc06ea29038c3b9df41fdc59707
+ti-92-plus,TI-92 Plus,Texas Instruments,OS 2.09,roms/ti-92-plus/guest.bin,2097152,69bb328a23c4455b3caa941d0cc942257efcdbdbac9a9152a9d74e8ed50b9a1d
+ti-92-plus-208,TI-92 Plus,Texas Instruments,OS 2.08,roms/ti-92-plus-208/guest.bin,2097152,ac646fe76d73b82f2f5730562597ca9a623e817c03383cdf394d3bca15ca1012
+ti-92-plus-205200008,TI-92 Plus,Texas Instruments,OS 2.05 2000-08,roms/ti-92-plus-205200008/guest.bin,2097152,f23bb27239b2ef16a10533ecb41e43d41d55a7d155eff9a68b754b6723e8ac92
+ti-92-plus-205200007,TI-92 Plus,Texas Instruments,OS 2.05 2000-07,roms/ti-92-plus-205200007/guest.bin,2097152,1bbed40380c6f074b505015cc48b6eb2f6852c76607a704ea567e09b5e8444e3
+ti-92-plus-203,TI-92 Plus,Texas Instruments,OS 2.03,roms/ti-92-plus-203/guest.bin,2097152,8389c540c9c26615bdcb2b126a6a4279bd511c3190ea22f3846d00cbe0238201
+ti-92-plus-105,TI-92 Plus,Texas Instruments,OS 1.05,roms/ti-92-plus-105/guest.bin,2097152,b4cc38c5e100c0bf14263fa9d8fdb61b7524f45282e7df5407aa08541f008ed7
+ti-92-plus-100,TI-92 Plus,Texas Instruments,OS 1.00,roms/ti-92-plus-100/guest.bin,2097152,3e1ef7f49729911e0aea476b6909e0786f0fe1f7581558fba8c6827d827e3b80
+ti-voyage-200,Voyage 200,Texas Instruments,OS 3.10,roms/ti-voyage-200/guest.bin,4194304,62de39da4823702295e162a7a51e04e86b99ece37a5224ad2047c019aa605580
+ti-voyage-200-301,Voyage 200,Texas Instruments,OS 3.01,roms/ti-voyage-200-301/guest.bin,4194304,de86758749fb61f01b2e0b63914f5a5a0f03b9101adfa8b0dfd76acd6d2bf256
+ti-voyage-200-209,Voyage 200,Texas Instruments,OS 2.09,roms/ti-voyage-200-209/guest.bin,4194304,ec5a4722f3f9bdfb4d9c955d87151220d52ad7f58042cb914bd0d62f64a3cd67
+ti-voyage-200-208,Voyage 200,Texas Instruments,OS 2.08,roms/ti-voyage-200-208/guest.bin,4194304,3c745bd4acbd75695687a75a84a27b8dfc5f97b4ad6d99d7eaa840b06c80d228
+ti-voyage-200-207,Voyage 200,Texas Instruments,OS 2.07,roms/ti-voyage-200-207/guest.bin,4194304,ff002164b3ca0b6240e62f044a7ceddd43f64fd6f531b611f73892d23210b656

@@ -1,0 +1,11 @@
+[package]
+name = "ti-evo-machine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+evo-core = { path = "vendor/evo-core" }
+evo-image = { path = "vendor/evo-image" }
+sha2 = "0.10"
+state = { path = "../state" }

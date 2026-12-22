@@ -1,0 +1,8 @@
+[package]
+name = "ex-machine"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+state = { path = "../state" }
+u8-cpu = { path = "../u8-cpu" }

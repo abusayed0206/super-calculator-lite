@@ -1,0 +1,10 @@
+[package]
+name = "sh-cpu"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+state = { path = "../state" }
+
+[lints.rust]
+unsafe_code = "forbid"

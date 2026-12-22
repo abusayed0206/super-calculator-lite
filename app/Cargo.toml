@@ -1,0 +1,39 @@
+[package]
+name = "super-calculator"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+bundled = []
+mono = ["dep:mono-lcd", "dep:mono-panel", "mono-lcd/unicorn-engine"]
+
+[dependencies]
+classpad = { path = "../crates/classpad" }
+eframe = { version = "0.31", default-features = false, features = ["accesskit", "default_fonts", "persistence"] }
+image = { version = "0.25", default-features = false }
+ex-machine = { path = "../crates/ex-machine" }
+ex-panel = { path = "../crates/ex-panel" }
+vintage-machine = { path = "../crates/vintage" }
+ti-z80-machine = { path = "../crates/ti-z80" }
+saturn-machine = { path = "../crates/saturn" }
+ti-68k-machine = { path = "../crates/ti-68k" }
+ti-evo-machine = { path = "../crates/ti-evo" }
+plus-machine = { path = "../crates/plus" }
+mono-panel = { path = "../crates/mono-panel", optional = true }
+color-machine = { path = "../crates/color" }
+state = { path = "../crates/state" }
+mono-lcd = { path = "../crates/mono", optional = true }
+
+# Direct3D 12 is the native renderer on Windows; Linux uses OpenGL.
+[target.'cfg(windows)'.dependencies]
+eframe = { version = "0.31", default-features = false, features = ["wgpu"] }
+wgpu = { version = "24", default-features = false, features = ["dx12"] }
+
+[target.'cfg(not(windows))'.dependencies]
+eframe = { version = "0.31", default-features = false, features = ["glow", "x11", "wayland"] }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+[build-dependencies]
+winresource = "0.1"

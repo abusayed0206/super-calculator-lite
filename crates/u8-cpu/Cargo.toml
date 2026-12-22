@@ -1,0 +1,14 @@
+[package]
+name = "u8-cpu"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "u8_cpu"
+path = "src/lib.rs"
+
+[dependencies]
+state = { path = "../state" }
+
+[lints.rust]
+unsafe_code = "forbid"
