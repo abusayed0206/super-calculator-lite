@@ -38,7 +38,7 @@ Known limits:
 | `crates/` | Processor, machine and panel crates |
 | `how-to/` | [Where images come from](how-to/SOURCES.md), [instructions for AI agents](how-to/AGENTS.md) and [accepted files](how-to/images.csv) |
 | `roms/` | Empty. Put your own images here, see [roms/README.md](roms/README.md) |
-| `skins/` | Plain skins drawn for this project |
+| `skins/` | Skins for all 24 models (loaded at runtime in source builds) |
 | `docs/` | [Calculator tests](docs/verification.md) and [memory use](docs/memory.md) |
 | `.github/workflows/` | Checks |
 
@@ -52,8 +52,9 @@ Known limits:
 cargo run --release
 ```
 
-A calculator without an image shows an error that names the missing file. This
-version draws plain keys. It does not show the pictures in `skins/` yet.
+A calculator without an image shows an error that names the missing file. For
+bundled builds, the app shows pictures and original skins. For source builds, it
+loads skins from `skins/<model-id>.png` at runtime; if not found, it draws plain keys.
 
 To open one image directly:
 
