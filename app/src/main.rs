@@ -769,12 +769,11 @@ impl SuperCalculator {
     /// Source builds load skins from skins/<id>.png if available.
     #[cfg(not(feature = "bundled"))]
     fn full_face(&mut self, ctx: &egui::Context, index: usize) -> Option<TextureHandle> {
-        let model = &MODELS[index];
+        let model = MODELS[index];
         let shown = self.full_face.as_ref().map(|(i, _)| *i);
         if shown.is_none_or(|i| !self.same_face(i, index)) {
             let slot = FullFace::default();
             self.full_face = Some((index, slot.clone()));
-            let model = model.clone();
             let ctx = ctx.clone();
             std::thread::spawn(move || {
                 let paths = [
