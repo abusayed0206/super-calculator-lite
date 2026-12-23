@@ -85,8 +85,9 @@ WebAssembly, so the calculators run on your own computer and not on a server.
 - **Progress.** Slow calculators show how far they are and about how long it still takes.
 - **Remembers everything.** The memory of each calculator stays in that browser.
 
-**My own copy is online and in use.** It holds the ROMs, so it is private: it runs on
-Cloudflare behind a Cloudflare Access login that only lets me in.
+**My own copy is online and in use** at
+[calculators.sayed.app](https://calculators.sayed.app). It holds the ROMs, so it is
+private: it runs on Cloudflare behind a Cloudflare Access login that only lets me in.
 
 **You can run your own web version too**, with your own images.
 [docs/web.md](docs/web.md) explains how. Keep a copy that holds images behind a login,
