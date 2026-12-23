@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Super Calculator: Casio, TI, HP and Sinclair emulator</title>
 <meta name="description" content="Run 338 classic and modern calculators from Casio, Texas Instruments, HP and Sinclair with their original software. Free, open source, for desktop and browser.">
-<link rel="canonical" href="https://supercalculator.sayed.app/">
+<link rel="canonical" href="https://super-calculator.sayed.app/">
 <meta name="theme-color" content="#c3d0b0">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
@@ -15,12 +15,12 @@
 <meta property="og:site_name" content="Super Calculator">
 <meta property="og:title" content="Super Calculator: 338 calculators, one app">
 <meta property="og:description" content="Casio, Texas Instruments, HP and Sinclair calculators from the 1970s to today, running their original software.">
-<meta property="og:url" content="https://supercalculator.sayed.app/">
-<meta property="og:image" content="https://supercalculator.sayed.app/og.png">
+<meta property="og:url" content="https://super-calculator.sayed.app/">
+<meta property="og:image" content="https://super-calculator.sayed.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Super Calculator, with five calculators from its catalog">
-<meta property="og:video" content="https://supercalculator.sayed.app/video/promo-landscape.mp4">
+<meta property="og:video" content="https://super-calculator.sayed.app/video/promo-landscape.mp4">
 <meta property="og:video:type" content="video/mp4">
 <meta property="og:video:width" content="1920">
 <meta property="og:video:height" content="1080">
@@ -35,18 +35,18 @@
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://supercalculator.sayed.app/#site",
-      "url": "https://supercalculator.sayed.app/",
+      "@id": "https://super-calculator.sayed.app/#site",
+      "url": "https://super-calculator.sayed.app/",
       "name": "Super Calculator",
       "inLanguage": "en"
     },
     {
       "@type": ["SoftwareApplication", "SoftwareSourceCode"],
-      "@id": "https://supercalculator.sayed.app/#app",
+      "@id": "https://super-calculator.sayed.app/#app",
       "name": "Super Calculator",
       "description": "Emulator for 338 calculators and versions from Casio, Texas Instruments, HP and Sinclair. It runs their original software. Contains no ROMs.",
-      "url": "https://supercalculator.sayed.app/",
-      "image": "https://supercalculator.sayed.app/og.png",
+      "url": "https://super-calculator.sayed.app/",
+      "image": "https://super-calculator.sayed.app/og.png",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows, Linux",
       "programmingLanguage": "Rust",
@@ -60,8 +60,8 @@
       "@type": "VideoObject",
       "name": "Super Calculator in 57 seconds",
       "description": "How one Casio fx-82 led to an app with 338 calculators. With English and Bangla captions.",
-      "thumbnailUrl": "https://supercalculator.sayed.app/video/promo-landscape.jpg",
-      "contentUrl": "https://supercalculator.sayed.app/video/promo-landscape.mp4",
+      "thumbnailUrl": "https://super-calculator.sayed.app/video/promo-landscape.jpg",
+      "contentUrl": "https://super-calculator.sayed.app/video/promo-landscape.mp4",
       "uploadDate": "2026-12-23T20:00:00+01:00",
       "duration": "PT57S",
       "inLanguage": "en"
@@ -111,12 +111,16 @@
 </section>
 
 <section class="film" id="film">
-  <h2>The film</h2>
+  <h2>The story in 57 seconds</h2>
+  <p>With sound, and captions in English and Bangla.</p>
+  <div class="frame">
   <video id="promo" controls playsinline preload="none" poster="/video/promo-landscape.webp" aria-label="Super Calculator promo film, 57 seconds, with English and Bangla captions">
     <source media="(orientation: portrait)" src="/video/promo-portrait.mp4" type="video/mp4">
     <source src="/video/promo-landscape.mp4" type="video/mp4">
     <a href="/video/promo-landscape.mp4">Download the film (MP4)</a>
   </video>
+  <button type="button" class="key yellow" id="play" hidden>Play the film</button>
+  </div>
   <details>
     <summary>Read the text of the film</summary>
     <p>Around 2010, I had one calculator. A Casio fx-82. Then came the fx-991ES, the EX, and the CW. And now, in Germany, the DE CW. What I really wanted was a graphing one. And there were always more than I could buy. So I built Super Calculator. 338 calculators and versions, from the 1970s to today. These are not look-alikes. Each one runs its original software. A TI-84 plots a sine wave. A Casio solves an integral. And a TI-89 does algebra. On your desktop, open several at once. Or use them in a browser, with nothing to install. Close the tab, come back, and it picks up where you left off. It's open source. You bring the ROMs. Hundreds of calculators, in one place.</p>
@@ -148,8 +152,8 @@
 
 <section class="years" aria-labelledby="years-title">
   <h2 id="years-title" class="vh">From 1974 to today</h2>
-  <div class="then"><p class="led">1974</p><video data-lazy src="/video/sr-50.mp4" poster="/video/sr-50.webp" width="480" height="878" muted loop playsinline preload="none" aria-label="TI SR-50 showing the square root of 2 in red LED digits"></video><p>The TI SR-50 with its red LED digits.</p></div>
-  <div class="now"><p class="led">TODAY</p><video data-lazy src="/video/ti-84-evo.mp4" poster="/video/ti-84-evo.webp" width="480" height="974" muted loop playsinline preload="none" aria-label="TI-84 Evo drawing a sine wave in colour"></video><p>The TI-84 Evo with its colour screen.</p></div>
+  <div class="then"><p class="led red">1974</p><video data-lazy src="/video/sr-50.mp4" poster="/video/sr-50.webp" width="480" height="878" muted loop playsinline preload="none" aria-label="TI SR-50 showing the square root of 2 in red LED digits"></video><p>The TI SR-50 with its red LED digits.</p></div>
+  <div class="now"><p class="led green">TODAY</p><video data-lazy src="/video/ti-84-evo.mp4" poster="/video/ti-84-evo.webp" width="480" height="974" muted loop playsinline preload="none" aria-label="TI-84 Evo drawing a sine wave in colour"></video><p>The TI-84 Evo with its colour screen.</p></div>
 </section>
 
 <section class="story">
@@ -163,6 +167,7 @@
     <li><img src="/video/fx-991es-plus.webp" width="480" height="992" loading="lazy" alt="Casio fx-991ES PLUS">fx-991ES PLUS</li>
     <li><img class="m-ex" src="/video/fx-991ex.webp" width="480" height="1010" loading="lazy" alt="Casio fx-991EX">fx-991EX</li>
     <li><img class="m-cw" src="/video/fx-991cw.webp" width="480" height="1012" loading="lazy" alt="Casio fx-991CW">fx-991CW</li>
+    <li><span class="card" aria-hidden="true">fx-991DE CW</span>In Germany<span class="vh">: Casio fx-991DE CW</span></li>
   </ul>
 </section>
 
@@ -183,7 +188,10 @@
       <a class="key" href="https://calculators.sayed.app" rel="nofollow">calculators.sayed.app (login)</a>
     </p>
   </div>
+  <div class="shots">
   <a class="shot" href="/img/web-catalog.webp"><img src="/img/web-catalog-960.webp" srcset="/img/web-catalog-960.webp 960w, /img/web-catalog.webp 1600w" sizes="(min-width: 900px) 56vw, 94vw" width="1600" height="860" loading="lazy" alt="The calculator catalog in a browser, with a switch between tab and window"></a>
+  <img class="over" src="/img/web-ti-84-evo.webp" width="560" height="835" loading="lazy" alt="TI-84 Evo in its own browser tab, showing a sine graph">
+  </div>
 </section>
 
 <section class="start" id="start">
@@ -199,7 +207,7 @@
   </div>
   <div class="faq">
     <h2>Questions</h2>
-    <details><summary>Why are there no ROMs?</summary><p>The software inside a calculator belongs to its maker. The project tells you which files it accepts and how to check them, but it does not include them or link to unofficial copies.</p></details>
+    <details open><summary>Why are there no ROMs?</summary><p>The software inside a calculator belongs to its maker. The project tells you which files it accepts and how to check them, but it does not include them or link to unofficial copies.</p></details>
     <details><summary>Will my copy look like the pictures?</summary><p>Not yet. The pictures and films show the full version of the app. Lite draws plain keys instead of the photo skins. The displays and the results are the same.</p></details>
     <details><summary>Is there a ready-made download?</summary><p>No. You build it from the code with one command, on Windows or Linux.</p></details>
     <details><summary>Does it save my work?</summary><p>Yes. Closing a calculator saves its memory, and opening it again continues from there.</p></details>

@@ -33,6 +33,10 @@ document.querySelectorAll('[data-count]').forEach((key) => key.addEventListener(
 
 // The film has a portrait and a landscape cut. The browser picks once, so pick again when the screen turns.
 const promo = $('promo');
+const play = $('play');
+play.hidden = false;
+play.addEventListener('click', () => { promo.play(); promo.focus(); });
+promo.addEventListener('play', () => { play.hidden = true; });
 const upright = matchMedia('(orientation: portrait)');
 const cut = () => {
   promo.poster = `/video/promo-${upright.matches ? 'portrait' : 'landscape'}.webp`;

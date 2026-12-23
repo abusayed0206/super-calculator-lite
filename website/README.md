@@ -1,6 +1,6 @@
 # Website
 
-The page at [supercalculator.sayed.app](https://supercalculator.sayed.app). Plain HTML, CSS
+The page at [super-calculator.sayed.app](https://super-calculator.sayed.app). Plain HTML, CSS
 and JavaScript in `public/`, with no build step.
 
 ```sh

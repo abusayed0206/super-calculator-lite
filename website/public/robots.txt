@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://supercalculator.sayed.app/sitemap.xml
+Sitemap: https://super-calculator.sayed.app/sitemap.xml
