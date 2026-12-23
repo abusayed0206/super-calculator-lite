@@ -1484,6 +1484,12 @@ impl eframe::App for SuperCalculator {
         }
     }
 
+    /// Lets the page save the app when its tab is hidden.
+    #[cfg(web)]
+    fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> {
+        Some(self)
+    }
+
     #[cfg(web)]
     fn save(&mut self, _: &mut dyn eframe::Storage) {
         self.save_all();
