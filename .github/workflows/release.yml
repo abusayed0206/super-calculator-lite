@@ -83,10 +83,12 @@ jobs:
             ~/.cargo/git/db
             target
           key: release-${{ matrix.os }}-${{ steps.rust.outputs.version }}-${{ hashFiles('Cargo.lock') }}
+      # No bundled build: it needs the calculator images, which this repository
+      # does not hold. The app ships without them.
       - name: Build
         run: |
           rustup target add "$TARGET"
-          cargo build --locked --release -p super-calculator --features bundled --target "$TARGET"
+          cargo build --locked --release -p super-calculator --target "$TARGET"
       - name: Smoke test outside the checkout
         run: |
           mkdir "$RUNNER_TEMP/package"
