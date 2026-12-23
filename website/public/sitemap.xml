@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://supercalculator.sayed.app/</loc>
+    <loc>https://super-calculator.sayed.app/</loc>
     <lastmod>2026-12-23</lastmod>
-    <image:image><image:loc>https://supercalculator.sayed.app/img/catalog.webp</image:loc></image:image>
-    <image:image><image:loc>https://supercalculator.sayed.app/img/web-catalog.webp</image:loc></image:image>
+    <image:image><image:loc>https://super-calculator.sayed.app/img/catalog.webp</image:loc></image:image>
+    <image:image><image:loc>https://super-calculator.sayed.app/img/web-catalog.webp</image:loc></image:image>
     <video:video>
-      <video:thumbnail_loc>https://supercalculator.sayed.app/video/promo-landscape.jpg</video:thumbnail_loc>
+      <video:thumbnail_loc>https://super-calculator.sayed.app/video/promo-landscape.jpg</video:thumbnail_loc>
       <video:title>Super Calculator in 57 seconds</video:title>
       <video:description>How one Casio fx-82 led to an app with 338 calculators. With English and Bangla captions.</video:description>
-      <video:content_loc>https://supercalculator.sayed.app/video/promo-landscape.mp4</video:content_loc>
+      <video:content_loc>https://super-calculator.sayed.app/video/promo-landscape.mp4</video:content_loc>
       <video:duration>57</video:duration>
     </video:video>
   </url>

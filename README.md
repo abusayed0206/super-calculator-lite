@@ -9,7 +9,7 @@
 [![CI](https://github.com/abusayed0206/super-calculator-lite/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/abusayed0206/super-calculator-lite/actions/workflows/ci.yml)
 [![Licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue)](LICENSE)
 
-**[Website and film: supercalculator.sayed.app](https://supercalculator.sayed.app)**
+**[Website and film: super-calculator.sayed.app](https://super-calculator.sayed.app)**
 
 [My story](#my-story) · [Screenshots](#screenshots) · [In a browser](#in-a-browser) · [Run it](#run-it) · [ROMs](#about-the-roms) · [Calculators](#supported-calculators) · [Credits](#credits)
 
@@ -200,7 +200,7 @@ models behind the `mono` feature; the default catalog has 338.
 | `roms/` | Face pictures for every model, and the place for your own images |
 | `skins/` | Plain skins drawn for this project |
 | `docs/` | [Browser version](docs/web.md), [calculator tests](docs/verification.md), [memory use](docs/memory.md) and the pictures on this page |
-| `website/` | The page at [supercalculator.sayed.app](https://supercalculator.sayed.app) |
+| `website/` | The page at [super-calculator.sayed.app](https://super-calculator.sayed.app) |
 | `llms.txt` | Short index for AI agents |
 
 The checks on GitHub cover the code that needs no image. The calculator tests in
