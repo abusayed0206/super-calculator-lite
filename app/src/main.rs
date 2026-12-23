@@ -1,6 +1,6 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
 // A page has no arguments, windows or guest files of its own.
-#![cfg_attr(web, allow(dead_code, unused_imports))]
+#![cfg_attr(web, allow(dead_code, unused_imports, unused_variables))]
 
 //! Desktop catalog for in-process calculator guests.
 
@@ -675,6 +675,9 @@ struct SuperCalculator {
     real_size: bool,
     /// Something was pressed since it was last saved.
     used: bool,
+    /// The calculator of this browser tab. The catalog has none.
+    #[cfg(web)]
+    only: Option<usize>,
 }
 
 fn open_guest(index: usize) -> Result<Session, String> {
@@ -1237,14 +1240,14 @@ impl SuperCalculator {
         let body = Rect::from_min_size(origin, Vec2::from(model.size()) * scale);
         // Register the exact panel rect for hit-testing/clipping;
         // press/release itself is tracked from raw pointer state below.
-        let response = ui.interact(
+        let _ = ui.interact(
             body,
             ui.id().with("calculator-panel"),
             Sense::click_and_drag(),
         );
 
         // A press belongs to the place where it began, even if the hand slips a little.
-        let (mut primary_active, mut pointer_pos, mut pressed_at) = ui.ctx().input(|i| {
+        let (primary_active, pointer_pos, pressed_at) = ui.ctx().input(|i| {
             let pos = i.pointer.interact_pos();
             (
                 i.pointer.primary_down() || i.pointer.primary_clicked(),
@@ -1252,12 +1255,6 @@ impl SuperCalculator {
                 i.pointer.press_origin().or(pos),
             )
         });
-        if cfg!(web) {
-            // Windows in a page can cover each other.
-            primary_active &= response.is_pointer_button_down_on() || response.clicked();
-            pressed_at = pressed_at.filter(|_| primary_active);
-            pointer_pos = pointer_pos.filter(|_| primary_active || response.contains_pointer());
-        }
         let key_at = |pos: Option<Pos2>| {
             pos.filter(|&pos| body.contains(pos) && avail.contains(pos))
                 .and_then(|pos| hit_key(model, pos, origin, scale))
@@ -1286,11 +1283,7 @@ impl SuperCalculator {
         let mouse = key_at(pressed_at)
             .filter(|_| primary_active)
             .map(|key| key.code);
-        if cfg!(web) && ui.ctx().top_layer_id() != Some(ui.layer_id()) {
-            self.kbd_keys.clear();
-        } else {
-            self.update_keyboard(ui.ctx(), mouse);
-        }
+        self.update_keyboard(ui.ctx(), mouse);
         let mut desired = self.kbd_keys.clone();
         desired.extend(mouse);
         self.apply_key_diff(&desired);
@@ -1450,6 +1443,10 @@ impl SuperCalculator {
 
 impl eframe::App for SuperCalculator {
     fn update(&mut self, ctx: &egui::Context, _: &mut eframe::Frame) {
+        #[cfg(web)]
+        if let Some(index) = self.only {
+            return self.tab(ctx, index);
+        }
         let p = theme::palette(&ctx.style().visuals);
         egui::CentralPanel::default()
             .frame(egui::Frame::NONE.fill(p.base))
@@ -1458,12 +1455,7 @@ impl eframe::App for SuperCalculator {
                 self.catalog(ui);
             });
         #[cfg(web)]
-        self.open_loaded(ctx);
-        #[cfg(web)]
-        {
-            let shown = self.windows.iter().map(|w| w.selected);
-            web::keep_faces(shown.chain(self.chooser.pending()));
-        }
+        web::keep_faces(self.chooser.pending());
         // Closing the catalog closes and saves every calculator.
         let quit = ctx.input(|i| i.viewport().close_requested());
         let mut windows = std::mem::take(&mut self.windows);
@@ -1471,8 +1463,6 @@ impl eframe::App for SuperCalculator {
             let open = !quit && calculator.window(ctx);
             if !open {
                 self.saving.extend(calculator.finish());
-                #[cfg(web)]
-                web::forget(calculator.selected);
             }
             open
         });
@@ -1501,7 +1491,7 @@ impl eframe::App for SuperCalculator {
 
     #[cfg(web)]
     fn auto_save_interval(&self) -> Duration {
-        Duration::from_secs(10)
+        Duration::from_secs(5)
     }
 }
 
@@ -1555,10 +1545,10 @@ impl SuperCalculator {
 
     /// Open a model in its own window, or bring that window to the front.
     fn open_window(&mut self, ctx: &egui::Context, index: usize) {
+        // In a browser a calculator has its own tab.
         #[cfg(web)]
-        match self.windows.iter().find(|w| w.selected == index) {
-            Some(open) => ctx.move_to_top(egui::LayerId::new(egui::Order::Middle, open.area_id())),
-            None => web::load(ctx, index),
+        {
+            self.error = web::open_tab(index).err();
         }
         #[cfg(not(web))]
         {
@@ -1657,54 +1647,33 @@ impl SuperCalculator {
             )
         });
         let pixels = pixels.map_or(ctx.pixels_per_point(), |p| p * ctx.zoom_factor());
-        #[cfg(web)]
-        let monitor = monitor.or(Some(ctx.screen_rect().size()));
         let points_per_mm = points_per_mm(ctx, pixels);
         let real = Vec2::new(w, h) * (model.height_mm() * points_per_mm / h);
         // Leave space for the title bar and the taskbar.
         let room = monitor.unwrap_or(Vec2::new(1200., 820.)) - Vec2::new(40., 90. + BAR);
         let size = |real_size| window_size(real, room, real_size) + Vec2::new(0., BAR);
         let title = [chooser::title(model), &chooser::label(model)].join(" ");
-        #[cfg(web)]
-        {
-            let mut open = true;
-            let shown = egui::Window::new(title.trim())
-                .id(self.area_id())
-                .open(&mut open)
-                .default_pos(self.position.unwrap_or_default())
-                .default_size(size(self.real_size))
-                .min_size([240., 200.])
-                .max_size(ctx.screen_rect().size() - Vec2::new(8., 48.))
-                .frame(egui::Frame::window(&ctx.style()).inner_margin(0))
+        let window = egui::ViewportBuilder::default()
+            .with_title(title.trim())
+            .with_app_id("super-calculator")
+            .with_icon(app_icon())
+            .with_min_inner_size([240., 200.])
+            .with_inner_size(size(self.real_size));
+        let window = match self.position {
+            Some(position) => window.with_position(position),
+            None => window,
+        };
+        ctx.show_viewport_immediate(id, window, |ctx, _| {
+            let was = self.real_size;
+            egui::CentralPanel::default()
+                .frame(egui::Frame::NONE)
                 .show(ctx, |ui| self.contents(ui, real, points_per_mm));
-            // Another size opens at the same place.
-            self.position = shown.map(|s| s.response.rect.min).or(self.position);
-            open
-        }
-        #[cfg(not(web))]
-        {
-            let window = egui::ViewportBuilder::default()
-                .with_title(title.trim())
-                .with_app_id("super-calculator")
-                .with_icon(app_icon())
-                .with_min_inner_size([240., 200.])
-                .with_inner_size(size(self.real_size));
-            let window = match self.position {
-                Some(position) => window.with_position(position),
-                None => window,
-            };
-            ctx.show_viewport_immediate(id, window, |ctx, _| {
-                let was = self.real_size;
-                egui::CentralPanel::default()
-                    .frame(egui::Frame::NONE)
-                    .show(ctx, |ui| self.contents(ui, real, points_per_mm));
-                if was != self.real_size {
-                    let size = size(self.real_size);
-                    ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(size));
-                }
-                !ctx.input(|i| i.viewport().close_requested())
-            })
-        }
+            if was != self.real_size {
+                let size = size(self.real_size);
+                ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(size));
+            }
+            !ctx.input(|i| i.viewport().close_requested())
+        })
     }
 
     /// Everything in a calculator's window.
@@ -1788,51 +1757,48 @@ impl SuperCalculator {
 
 #[cfg(web)]
 impl SuperCalculator {
-    /// The window in the page. Its size belongs to the id, so real size has its own.
-    fn area_id(&self) -> egui::Id {
-        egui::Id::new(("calculator", self.selected, self.real_size))
-    }
-
-    /// Open the calculators whose files have arrived.
-    fn open_loaded(&mut self, ctx: &egui::Context) {
-        for (index, result) in web::ready() {
+    /// The whole page of a tab with one calculator.
+    fn tab(&mut self, ctx: &egui::Context, index: usize) {
+        if let Some(result) = web::ready() {
             match result {
-                Ok(()) => {
-                    self.add_window(ctx, |calculator| calculator.launch(ctx, index));
-                    let top = self.windows.iter().find(|w| w.selected == index);
-                    if let Some(id) = top.map(Self::area_id) {
-                        ctx.move_to_top(egui::LayerId::new(egui::Order::Middle, id));
-                    }
-                }
+                Ok(()) => self.launch(ctx, index),
                 Err(error) => self.error = Some(error),
             }
         }
-        if let Some(names) = web::loading() {
-            egui::Area::new(egui::Id::new("loading"))
-                .order(egui::Order::Foreground)
-                .anchor(Align2::CENTER_BOTTOM, [0., -24.])
-                .show(ctx, |ui| {
-                    egui::Frame::popup(ui.style()).show(ui, |ui| {
-                        ui.horizontal(|ui| {
-                            ui.spinner();
-                            ui.label(format!("Opening {names}…"));
-                        });
+        web::keep_faces(Some(index));
+        let p = theme::palette(&ctx.style().visuals);
+        let model = &MODELS[index];
+        let points_per_mm = points_per_mm(ctx, ctx.pixels_per_point());
+        let [w, h] = model.size();
+        let real = Vec2::new(w, h) * (model.height_mm() * points_per_mm / h);
+        egui::CentralPanel::default()
+            .frame(egui::Frame::NONE.fill(p.base))
+            .show(ctx, |ui| {
+                if self.machine.is_some() {
+                    self.contents(ui, real, points_per_mm);
+                    return;
+                }
+                self.show_error(ui, "Could not open the calculator.");
+                if self.error.is_none() {
+                    ui.centered_and_justified(|ui| {
+                        ui.label(format!("Opening {}…", chooser::title(model)))
                     });
-                });
+                }
+            });
+        if let Some(wake) = self.wake {
+            ctx.request_repaint_after(wake);
         }
     }
 
     /// Save what was used since the last time. A closed tab gives no other chance.
     pub fn save_all(&mut self) {
-        for calculator in &mut self.windows {
-            if !std::mem::take(&mut calculator.used) || calculator.error.is_some() {
-                continue;
-            }
-            match (&mut calculator.machine, &calculator.keep) {
-                (Some(Session::Live(live)), _) => live.send(Input::Save),
-                (Some(session), Some(keep)) => keep.save(session),
-                _ => {}
-            }
+        if !std::mem::take(&mut self.used) || self.error.is_some() {
+            return;
+        }
+        match (&mut self.machine, &self.keep) {
+            (Some(Session::Live(live)), _) => live.send(Input::Save),
+            (Some(session), Some(keep)) => keep.save(session),
+            _ => {}
         }
     }
 }

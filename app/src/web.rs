@@ -20,6 +20,8 @@ extern "C" {
     #[wasm_bindgen(catch)]
     async fn download(path: &str) -> Result<JsValue, JsValue>;
     fn leaving(save: &JsValue);
+    fn show_tab(address: &str) -> bool;
+    fn this_tab() -> String;
 
     type Calculator;
     #[wasm_bindgen(constructor, catch)]
@@ -51,8 +53,8 @@ thread_local! {
     /// Files of the open calculators, and the settings.
     static DISK: RefCell<HashMap<String, Vec<u8>>> = RefCell::default();
     static WORKER: Cell<bool> = const { Cell::new(false) };
-    static LOADING: RefCell<Vec<usize>> = RefCell::default();
-    static READY: RefCell<Vec<(usize, Result<(), String>)>> = RefCell::default();
+    /// Whether the files of this tab arrived.
+    static READY: RefCell<Option<Result<(), String>>> = RefCell::default();
     /// Pictures by path, or None while one is loading.
     static PICTURES: RefCell<HashMap<String, Option<TextureHandle>>> = RefCell::default();
 }
@@ -134,12 +136,8 @@ fn state_path(index: usize) -> String {
         .into_owned()
 }
 
-/// Fetch the image and the saved memory of a model. It appears in `ready` afterwards.
-pub fn load(ctx: &egui::Context, index: usize) {
-    if LOADING.with_borrow(|l| l.contains(&index)) {
-        return;
-    }
-    LOADING.with_borrow_mut(|l| l.push(index));
+/// Fetch the image and the saved memory of a model. The result appears in `ready`.
+fn load(ctx: &egui::Context, index: usize) {
     let ctx = ctx.clone();
     wasm_bindgen_futures::spawn_local(async move {
         let result = async {
@@ -155,28 +153,29 @@ pub fn load(ctx: &egui::Context, index: usize) {
             Ok(())
         }
         .await;
-        LOADING.with_borrow_mut(|l| l.retain(|&i| i != index));
-        READY.with_borrow_mut(|r| r.push((index, result)));
+        READY.set(Some(result));
         ctx.request_repaint();
     });
 }
 
-pub fn ready() -> Vec<(usize, Result<(), String>)> {
+pub fn ready() -> Option<Result<(), String>> {
     READY.take()
 }
 
-/// Names of the models being loaded.
-pub fn loading() -> Option<String> {
-    let names = LOADING.with_borrow(|l| l.iter().map(|&i| MODELS[i].name).collect::<Vec<_>>());
-    (!names.is_empty()).then(|| names.join(", "))
+/// Models with the same id differ in name, so later ones also have a number.
+fn address(index: usize) -> String {
+    let id = MODELS[index].id;
+    match MODELS[..index].iter().filter(|m| m.id == id).count() {
+        0 => format!("/?open={id}"),
+        n => format!("/?open={id}&n={n}"),
+    }
 }
 
-/// A closed calculator needs its files no longer.
-pub fn forget(index: usize) {
-    DISK.with_borrow_mut(|d| {
-        d.remove(&guest_path(index));
-        d.remove(&state_path(index));
-    });
+/// Open a model in its own tab, or go to that tab.
+pub fn open_tab(index: usize) -> Result<(), String> {
+    show_tab(&address(index))
+        .then_some(())
+        .ok_or_else(|| "The browser blocked the new tab. Allow pop-ups for this page.".into())
 }
 
 /// A picture from the server, once it is there.
@@ -212,9 +211,10 @@ pub fn face_path(index: usize) -> String {
 }
 
 /// Drop the full-size pictures of all other models.
-pub fn keep_faces(models: impl Iterator<Item = usize>) {
-    let used: Vec<_> = models.map(face_path).collect();
-    PICTURES.with_borrow_mut(|p| p.retain(|k, _| !k.starts_with("roms/") || used.contains(k)));
+pub fn keep_faces(model: Option<usize>) {
+    let used = model.map(face_path);
+    PICTURES
+        .with_borrow_mut(|p| p.retain(|k, _| !k.starts_with("roms/") || Some(k) == used.as_ref()));
 }
 
 /// A calculator in a worker, with the same interface as one on its own thread.
@@ -451,8 +451,16 @@ pub async fn start() -> Result<(), JsValue> {
             }
         }
     });
-    let canvas = web_sys::window()
-        .and_then(|w| w.document())
+    let document = web_sys::window().and_then(|w| w.document());
+    if let Some(index) = (0..MODELS.len()).find(|&i| address(i) == this_tab()) {
+        let name = [
+            chooser::title(&MODELS[index]),
+            &chooser::label(&MODELS[index]),
+        ]
+        .join(" ");
+        document.as_ref().inspect(|d| d.set_title(name.trim()));
+    }
+    let canvas = document
         .and_then(|d| d.get_element_by_id("app"))
         .and_then(|c| c.dyn_into::<web_sys::HtmlCanvasElement>().ok())
         .ok_or("The page has no canvas")?;
@@ -462,8 +470,20 @@ pub async fn start() -> Result<(), JsValue> {
             canvas,
             eframe::WebOptions::default(),
             Box::new(|cc| {
-                theme::install(&cc.egui_ctx);
-                Ok(Box::new(SuperCalculator::default()))
+                let ctx = &cc.egui_ctx;
+                theme::install(ctx);
+                let mut app = SuperCalculator::default();
+                app.only = (0..MODELS.len()).find(|&i| address(i) == this_tab());
+                if let Some(index) = app.only {
+                    app.selected = index;
+                    app.lcd_texture = Some(ctx.load_texture(
+                        "Calculator LCD",
+                        ColorImage::new([LCD_W, LCD_H], LCD_BG),
+                        TextureOptions::NEAREST,
+                    ));
+                    load(ctx, index);
+                }
+                Ok(Box::new(app))
             }),
         )
         .await?;

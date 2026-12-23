@@ -446,14 +446,11 @@ impl SuperCalculator {
             .clone();
         // Keys act on the page unless Tab has moved to a control.
         let free = ui.memory(|m| m.focused().is_none());
-        // In a browser an open calculator shares the page and gets the keys.
-        let own = cfg!(not(web)) || self.windows.is_empty();
-        let free = free && own;
         let (mut back, mut open, step) = ui.input(|input| {
             let pressed = |key| free && input.key_pressed(key);
             let step = i32::from(pressed(EKey::ArrowDown)) - i32::from(pressed(EKey::ArrowUp));
             (
-                own && input.key_pressed(EKey::Escape),
+                input.key_pressed(EKey::Escape),
                 pressed(EKey::Enter),
                 step as isize,
             )

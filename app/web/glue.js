@@ -4,7 +4,7 @@ const CLOSE = 4 << 28;
 const RING = 4096;
 
 let database;
-function open() {
+function files() {
   database ??= new Promise((done, fail) => {
     const request = indexedDB.open('super-calculator', 1);
     request.onupgradeneeded = () => request.result.createObjectStore('files');
@@ -15,9 +15,9 @@ function open() {
 }
 
 async function run(mode, action) {
-  const files = (await open()).transaction('files', mode).objectStore('files');
+  const table = (await files()).transaction('files', mode).objectStore('files');
   return new Promise((done, fail) => {
-    const request = action(files);
+    const request = action(table);
     request.onsuccess = () => done(request.result);
     request.onerror = () => fail(request.error);
   });
@@ -67,6 +67,19 @@ export async function download(path) {
   }
   if (!response.ok) throw `Could not load ${path} (${response.status}).`;
   return new Uint8Array(await response.arrayBuffer());
+}
+
+/** One tab per calculator: the name finds a tab that is already open. */
+export function show_tab(address) {
+  // Without an address, an open tab is found but not loaded again.
+  const tab = window.open('', address);
+  if (tab?.location.href === 'about:blank') tab.location = address;
+  tab?.focus();
+  return !!tab;
+}
+
+export function this_tab() {
+  return location.pathname + location.search;
 }
 
 /** Calls back when the page may be about to go away. */
