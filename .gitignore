@@ -1,1 +1,11 @@
 /target/
+# Calculator software never belongs in this repository.
+*.bin
+*.rom
+*.guest
+*.8xu
+*.73u
+*.89u
+*.9xu
+*.v2u
+*.84b2
