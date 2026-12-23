@@ -36,21 +36,36 @@ Known limits:
 |---|---|
 | `app/` | Desktop app, catalog and panels |
 | `crates/` | Processor, machine and panel crates |
-| `how-to/` | [Where images come from](how-to/SOURCES.md), [instructions for AI agents](how-to/AGENTS.md) and [accepted files](how-to/images.csv) |
+| `how-to/` | [Start here](how-to/GET-STARTED.md), [where images come from](how-to/SOURCES.md), [instructions for AI agents](how-to/AGENTS.md), [accepted files](how-to/images.csv) and [image formats](how-to/FORMATS.md) |
 | `roms/` | Face pictures for every model, and the empty place for your own images, see [roms/README.md](roms/README.md) |
 | `skins/` | Face images for 24 models, used by the bundled builds |
 | `docs/` | [Calculator tests](docs/verification.md), [memory use](docs/memory.md), the [Android plan](docs/android.md) and the [packaging plan](docs/packaging.md) |
 | `.github/workflows/` | Checks |
+| `llms.txt` | Short index for AI agents |
 
 ## Run
 
-1. Put an image at the path that `how-to/images.csv` gives for it, such as
-   `roms/ti-84-plus/guest.bin`.
-2. Start the app from the repository folder and choose that calculator:
+[how-to/GET-STARTED.md](how-to/GET-STARTED.md) is the short path. These are the
+four commands:
 
 ```sh
-cargo run --release
+# 1. Find the row for your model, and note bytes, sha256, sha1, md5.
+awk -F, '$1=="fx-991ex"' how-to/images.csv
+
+# 2. Check the file you have. It prints the model, the hashes and the path.
+bash how-to/check-image.sh /path/to/your/file
+
+# 3. Copy it to that path.
+bash how-to/check-image.sh /path/to/your/file --install
+
+# 4. Build once, then start the app.
+cargo build --release -p super-calculator
+./target/release/super-calculator
 ```
+
+`cargo run --release -p super-calculator` also works, and rebuilds what changed.
+Build the app only: `--workspace`, `--features mono` and `--features bundled` are
+slower or need files that are not here.
 
 A calculator without an image shows an error that names the missing file. For
 bundled builds, the app shows pictures and original skins. Source builds have no
@@ -59,8 +74,12 @@ face images and draw plain keys.
 To open one image directly:
 
 ```sh
-cargo run --release -- --firmware <path to the image>
+./target/release/super-calculator --firmware roms/fx-991ex/guest.bin
 ```
+
+Any path works: the app names the model from the file itself, so you can try a
+file before you know which model it is. A wrong file gives `Incorrect guest for
+…` instead of a crash.
 
 On Linux, install the Wayland and X11 development packages listed in
 [ci.yml](.github/workflows/ci.yml).

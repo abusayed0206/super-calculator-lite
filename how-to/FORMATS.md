@@ -1,190 +1,100 @@
-# Calculator File Formats and Layouts
+# Image formats
 
-This document describes the file formats, image layouts, and identification markers for each calculator family supported by Super Calculator.
+What each family's file looks like, and what the app checks. This page is for
+building a file from one you already have. It lists no place that holds copies.
 
-## HP Calculators (HP-35 through HP-48)
+Sizes and hashes of every accepted file are in [images.csv](images.csv).
 
-HP calculators use ROM images extracted from hardware or emulators. ROMs are identified by size and content hashes.
+## What the app checks
 
-**Common sizes:**
-- HP Classic series (11C, 15C, 16C, 25, 35, 45, 55, 67, 97): ~4 KB
-- HP Spice series (11C, 12C, 15C): ~4–8 KB  
-- HP Woodstock series (21, 22, 25): ~1 KB
+- **Size**, in bytes, exactly.
+- **SHA-256 of the whole file**, for most families. `how-to/check-image.sh`
+  prints all three hashes and says whether the table knows the file.
+- **Board name and OS version**, for Casio colour models. The board name sits at
+  offset `300h` of the payload.
+- **The machine it belongs to**, at start: the app identifies a file by its
+  content, so a wrong file gives `Incorrect guest for …`, not a crash.
 
-**Sources:**
-- Nonpareil emulator (open source): includes documented ROM extracts for HP-21, 22, 25, 27, 29C, 32E, 33C, 34C, 35, 37E, 38C, 45, 55, 80
-- Museum of HP Calculators (David Hicks): permission-based access to hardware images
+A file with the right size and a different hash is refused. Do not patch the app
+to take it.
 
-## Sinclair Calculators (SR-50 through SR-56)
+## Casio scientific: ClassWiz and ES PLUS
 
-Sinclair calculators use Z-80 CPU emulation with ROM-based firmware.
+- The image is the calculator program that sits inside the maker's PC emulator.
+- It is 262144 bytes for most models. The bytes are the program, not a package.
+- One file can serve several models. For example `fx-991ex` and `fx-570ex` share
+  one program.
+- Some models ship the program as `RCDATA` in a Windows executable. `7z l` on the
+  installer shows the parts. The image is the largest part of 262144 bytes.
 
-**ROM identification:**
-- File size: typically 2–4 KB
-- CPU: Z-80 (Zilog)
-- Architecture: Sinclair Scientific (SR-50/51) → Sinclair 100-series (SR-52/56)
+## Casio graphing: fx-9860G, fx-CG, GRAPH
 
-**Extraction sources:**
-- Nonpareil emulator: contains Sinclair Scientific ROM dumps
-- Hardware ROM extraction: via ROM programmer or emulator dumps
+- The image is the whole OS update payload, from the boot block on. Use it as
+  your updater gives it. Do not cut off the boot block.
+- The board name is the text at offset `300h`, for example `810A`.
+- The OS version follows the board name. The app compares both with the row.
+- Payload sizes differ: the app knows the valid sizes for each series, and
+  rejects a file of an unknown size.
 
-## TI Calculators (TI-57 through TI-Voyage 200)
+## Casio ClassPad
 
-TI calculators span multiple architectures and ROM formats.
+- The image is the OS update, including the start of its storage area.
+- The app takes the staged size or the colour size, and finds the model from the
+  content.
+- A ClassPad restarts to its last saved state. That is normal, not a bad image.
 
-### Z80 Models (TI-73, TI-83, TI-83 Plus, TI-84 Plus series)
+## TI-73, TI-83, TI-83 Plus, TI-84 Plus
 
-**ROM structure:**
-- TI OS + application firmware
-- Size: 32 KB–512 KB depending on model
-- Format: Intel HEX (.hex) or binary (.bin/.rom)
-- File extension: `.83u`, `.84u`, `.89u` (for TiEmu/Wabbitemu)
+The image is the whole flash memory, as one file.
 
-**Identification markers:**
-- TI-73: 32 KB ROM, specific boot signature
-- TI-83: 32 KB ROM, calculator ID 0x73
-- TI-83 Plus: 128 KB ROM, calculator ID 0x73+
-- TI-84 Plus: 512 KB ROM, calculator ID 0x04
-- TI-84 Plus SE: 2 MB ROM, calculator ID 0x04 + SE flag
+1. 32, 64 or 128 pages of 16 KB, so the size is one of those three totals.
+2. OS pages below page `10h` stay at their place. Pages at `10h` and above go to
+   the top of the flash.
+3. The last page is the BootFree boot page, from the Wabbitemu project (MIT
+   licence). TI's own boot page does not work here.
+4. The certificate page is blank, except `00h` at offset 0 and `FEh` at `1FE0h`.
+5. Offset `56h` holds `5Ah` then `A5h`.
 
-**File locations:**
-- Official TI site: `/softlib/` (for older models; now at education.ti.com)
-- TiEmu emulator packages: bundled ROM downloads
-- Wabbitemu: community ROM archive
+The OS itself comes from TI. Keep any file you make for your own use.
 
-### 68000 Models (TI-89, TI-92 Plus, TI-Voyage 200)
+## TI-89, TI-92 Plus, Voyage 200
 
-**ROM structure:**
-- Motorola 68000 (68K) CPU firmware
-- Size: 256 KB–2 MB
-- Format: `.89k`, `.v2k`, `.v20` (for TiEmu)
+1. The OS goes to `12000h`.
+2. The first 256 bytes of the image are bytes `88h` to `187h` of the OS.
+3. A hardware parameter block follows at `100h`, as TiEmu writes it.
 
-**Identification:**
-- TI-89: 256 KB ROM, calculator type 0x9C
-- TI-89 Titanium: 256 KB ROM, calculator type 0x9C + Titanium variant
-- TI-92 Plus: 256 KB ROM, specific boot header
-- TI-Voyage 200: 256 KB ROM, variant of TI-92 Plus
+## TI-84 Evo
 
-### TI-84 Evo (ARM-based)
+- The maker gives an OS bundle, `.84b2`. The image is not that bundle.
+- This repository has the tool that prepares the image, and it does once what the
+  factory does:
 
-**ROM structure:**
-- ARM Cortex-M4 CPU firmware (STM32L476)
-- Size: ~2 MB
-- Format: binary bootable image
-- File extension: `.hex` or `.bin`
+  ```sh
+  cargo run --release -p ti-evo-machine --example prepare -- <bundle.84b2> roms/ti-84-evo/guest.bin
+  ```
 
-**Identification:**
-- Distinct ARM boot signature (not Z80 or 68K)
-- Support added 2026
+- A ready image is about 2 MB.
 
-## Casio Scientific and Graphing Models
+## HP 38G to 49G, TI-85 and TI-86
 
-Casio models use a variety of CPU cores and storage layouts.
+- The image is the whole ROM of the calculator.
+- Names and hashes are in [images.csv](images.csv). Some models share a ROM, so
+  the folder name decides which model opens.
+- No maker offers these ROMs for download. Read out a calculator you own.
 
-### ClassWiz Series (FX-991EX, FX-570EX, etc.)
+## Every model from 1972 to 1983
 
-**CPU:** ARM Cortex-M4 (Renesas RL78 or modern ARM)
-**ROM identification:**
-- ELF binary or combined firmware package
-- Embedded within manager application or update executable
-- File format: PE executable (.exe) containing RCDATA sections
-- Extraction: unpack from manager or OS update installer
+- These images are ROM words, stored as the machine crate holds them, not as a
+  flash file.
+- The app identifies them by SHA-256 alone.
+- The `.bin` file for these models is the same bytes that the crate keeps. Do not
+  reorder or pad them.
 
-**Sources:**
-- Casio Education website: official manager applications
-- Official OS update files: `fx-CG*_Series_OS_Ver.X.XX_Update.exe`
+## After you build a file
 
-### FX-9860GII / GII / GIII (Graphing calculators)
+```sh
+bash how-to/check-image.sh your-file
+```
 
-**ROM structure:**
-- SH-3 CPU (SuperH architecture)
-- Size: typically 2–4 MB
-- Format: system ROM + graphing library bundled
-- File format: `.g1a` or `.g2a` applications; system ROM in emulator packages
-
-**OS version detection:**
-- OS version location: firmware header, offset varies by model
-- Recognized versions: v1.x, v2.x, v3.x (for GII)
-
-**Extraction sources:**
-- Official Casio emulators: bundled system ROM
-- Hardware extraction: via special tools (less common)
-
-### FX-CG Series (Color Graphing)
-
-**ROM structure:**
-- SH-4 CPU (Hitachi SuperH-4A)
-- Size: 4–32 MB depending on model
-- RAM: 32 MB (CG-20) to 2 GB (CG-50)
-- Storage: SD card (CG-50)
-
-**OS and firmware:**
-- Main OS: `main.bin` or combined ROM
-- Application library: separate image
-- Manager application: Windows/macOS `.exe` or `.app`
-
-**Identification:**
-- File size and board type determine model
-- CG-20 system ROM: ~16 MB
-- CG-50 system ROM: ~32 MB
-- Hardware revision: board code in EEPROM
-
-**OS update packages:**
-- File format: `fx-CG_Manager_PLUS_Ver.X.XX.exe` or `.zip` archive
-- Extractable via unzip
-- Contains executable and resource files (RCDATA)
-
-**Sources:**
-- Casio Education (edu.casio.com): manager applications
-- Official support pages: OS updates for each region
-- Wayback Machine: archived versions
-
-## Verification and Hashing
-
-All ROM files are verified by SHA-256 hash before execution. Known good hashes are stored in the application and prevent accidental loading of corrupted or misidentified files.
-
-**Hash verification process:**
-1. Load ROM file
-2. Compute SHA-256 of entire file
-3. Compare against catalog of known models
-4. Reject if hash does not match any registered model
-
-**Sources of hashes:**
-- Official ROM extracts: Casio/TI updaters, vendor packages
-- Community archives: verified against hardware where possible
-- Nonpareil/TiEmu: documented in source code or README
-
-## Finding and Extracting ROMs
-
-### Official Sources
-
-- **TI**: education.ti.com (TI-73, TI-83+, TI-84 Plus)
-- **Casio**: edu.casio.com (ClassWiz, graphing models)
-- **HP**: hpcalc.org, Museum of HP Calculators
-
-### Emulator Packages
-
-- **TiEmu**: sourceforge.net/projects/tiemu/ (bundled TI ROMs)
-- **Wabbitemu**: wabbitemu.org (community ROM archive + user-supplied)
-- **Nonpareil**: sourceforge.net/projects/nonpareil/ (HP + Sinclair ROMs)
-- **Emu48**: sourceforge.net/projects/emu48/ (HP-48 ROMs)
-
-### Extraction from Hardware
-
-- Use a ROM programmer (EEPROM reader)
-- Dump system memory via debugger interface (varies by model)
-- Verify extracted file against known hashes
-
-## File Not Found? Check Your Search
-
-1. **Verify the model name:** Some models have regional variants (e.g., FX-991EX vs FX-570EX)
-2. **Check file size:** Different versions may be different sizes
-3. **Search by hash:** If you have a file, compute its SHA-256 and check whether it matches a known model
-4. **Look in emulator packages:** ROMs are often bundled as example files in emulator distributions
-
-## Limitations and Notes
-
-- Some older HP models (pre-1980) have ROMs not widely available outside hardware
-- Casio graphing models released after 2020 may require more recent firmware packages
-- TI OS updates are frequently released; check education.ti.com for the latest version
-- Regional variants exist: ClassWiz models differ by country (Asia, Europe, Americas)
+It names the model and the target path, or exits with 1 and lists the models of
+the same size. Never accept a wrong hash, and never edit the app to take one.

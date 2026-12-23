@@ -5,7 +5,10 @@ is not in this repository. You need your own copy.
 
 ## Is it allowed?
 
-This is not legal advice, and the answer depends on your country.
+This project does not ask where your copy came from, and it does not check. That
+is your decision, and the answer depends on your country.
+
+This is not legal advice.
 
 - **Old does not mean free.** Copyright lasts for decades, usually far longer than a product is
   sold. The oldest model here is from 1972. Some early ROMs may be out of protection in some
@@ -36,6 +39,16 @@ The links were checked on 23 December 2026. TI's old OS pages for these models g
 that day, although search engines still listed them. Search TI's site or ask TI.
 
 A page can move or change its terms. Read the terms before you download.
+
+## Check the file you have
+
+```sh
+bash how-to/check-image.sh <your file>
+```
+
+It prints the size, the SHA-256, SHA-1 and MD5, the model that matches, and the
+path where the app looks for the file. [images.csv](images.csv) holds the same
+hashes for every accepted file.
 
 ## Making the images
 

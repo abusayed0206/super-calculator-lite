@@ -1,0 +1,23 @@
+# Super Calculator Lite
+
+> Desktop emulator in Rust for 338 Casio, HP, Texas Instruments and Sinclair
+> calculators. This public repository holds the code, the docs and a face picture
+> for every model. It holds no calculator software: the user supplies one image
+> file per calculator.
+
+Read this before you help with an image.
+
+- [how-to/AGENTS.md](how-to/AGENTS.md): rules and steps for AI agents, with commands and an error table.
+- [how-to/GET-STARTED.md](how-to/GET-STARTED.md): the short path for a person, and the route for each family.
+- [how-to/images.csv](how-to/images.csv): every accepted file, with bytes, sha256, sha1 and md5. The source of truth.
+- [how-to/FORMATS.md](how-to/FORMATS.md): what each family's file looks like inside.
+- [how-to/SOURCES.md](how-to/SOURCES.md): where images come from, who owns them, and how to make some of them.
+- [roms/README.md](roms/README.md): the layout of the image folders.
+
+## Rules that matter most
+
+- Use only files the user already has. Never link to or fetch copies from
+  archives, mirrors, torrents or forums.
+- Never bypass a licence check, trial limit, sign-in or signature.
+- The app refuses a file whose SHA-256 differs from its row. Do not patch that.
+- `how-to/check-image.sh <file>` names a file and can place it with `--install`.
