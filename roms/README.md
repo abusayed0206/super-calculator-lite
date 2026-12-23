@@ -66,8 +66,9 @@ default catalog has 338.
 
 ## Ownership
 
-- The face pictures were drawn for this project. The original artwork of Casio,
-  HP and TI belongs to them and is not included.
+- The 24 pictures that are also in [skins/](../skins) were drawn for this project.
+  The other face pictures come from existing calculator software and photos. They
+  belong to their owners and are not covered by this project's licence.
 - The calculator software belongs to its maker. It is your own copy, and it stays
   out of this repository.
 - Do not commit an image. CI refuses any software file.
