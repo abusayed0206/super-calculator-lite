@@ -1,4 +1,4 @@
 * text=auto eol=lf
-*.png binary
-*.ico binary
-*.der binary
+/roms/** binary
+/roms/README.md -binary text
+/roms/SHA256SUMS -binary text

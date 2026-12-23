@@ -1,9 +1,1 @@
 /target/
-# Calculator software and pictures never belong in this repository.
-/roms/*
-!/roms/README.md
-*.bin
-*.rom
-*.guest
-*.8xu
-*.84b2

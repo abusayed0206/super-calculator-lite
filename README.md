@@ -37,9 +37,9 @@ Known limits:
 | `app/` | Desktop app, catalog and panels |
 | `crates/` | Processor, machine and panel crates |
 | `how-to/` | [Where images come from](how-to/SOURCES.md), [instructions for AI agents](how-to/AGENTS.md) and [accepted files](how-to/images.csv) |
-| `roms/` | Empty. Put your own images here, see [roms/README.md](roms/README.md) |
-| `skins/` | Skins for all 24 models (loaded at runtime in source builds) |
-| `docs/` | [Calculator tests](docs/verification.md) and [memory use](docs/memory.md) |
+| `roms/` | Face pictures for every model, and the empty place for your own images, see [roms/README.md](roms/README.md) |
+| `skins/` | Face images for 24 models, used by the bundled builds |
+| `docs/` | [Calculator tests](docs/verification.md), [memory use](docs/memory.md), the [Android plan](docs/android.md) and the [packaging plan](docs/packaging.md) |
 | `.github/workflows/` | Checks |
 
 ## Run
@@ -53,8 +53,8 @@ cargo run --release
 ```
 
 A calculator without an image shows an error that names the missing file. For
-bundled builds, the app shows pictures and original skins. For source builds, it
-loads skins from `skins/<model-id>.png` at runtime; if not found, it draws plain keys.
+bundled builds, the app shows pictures and original skins. Source builds have no
+face images and draw plain keys.
 
 To open one image directly:
 
@@ -89,9 +89,9 @@ default catalog has 338.
 
 ## Contributing
 
-Do not add ROMs, OS files, firmware or pictures taken from them, or links to
-unofficial copies of them. `.gitignore` leaves `roms/` out, and the checks on
-GitHub fail if a file appears there.
+Do not add ROMs, OS files, firmware or links to unofficial copies of them. The
+face pictures are here, but no calculator software is. Put your own images in
+`roms/` next to their face picture and do not commit them.
 
 ## Licence
 

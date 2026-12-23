@@ -1,0 +1,142 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  # Builds and uploads artifacts without publishing a release.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Any compiler warning fails the build.
+  RUSTFLAGS: -D warnings
+  # Silences the default branch hint of every checkout.
+  GIT_CONFIG_COUNT: 1
+  GIT_CONFIG_KEY_0: init.defaultBranch
+  GIT_CONFIG_VALUE_0: main
+
+jobs:
+  build:
+    name: build ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      matrix:
+        # No macOS: its runners cost 10x the minutes.
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            platform: windows-x86_64
+            binary: super-calculator.exe
+            archive: zip
+          - os: ubuntu-24.04 # The binary needs at least this system's glibc.
+            target: x86_64-unknown-linux-gnu
+            platform: linux-x86_64
+            binary: super-calculator
+            archive: tar.gz
+    env:
+      TARGET: ${{ matrix.target }}
+      PLATFORM: ${{ matrix.platform }}
+      BINARY: ${{ matrix.binary }}
+      ARCHIVE: ${{ matrix.archive }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check tag against app version
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"$/\1/p' app/Cargo.toml | head -n 1)
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            if [[ -z "$version" || "$GITHUB_REF_NAME" != "v$version" ]]; then
+              echo "::error::Tag $GITHUB_REF_NAME does not match app/Cargo.toml version '$version'"
+              exit 1
+            fi
+            label=$GITHUB_REF_NAME
+          else
+            label=dev-${GITHUB_SHA::7}
+          fi
+          echo "PACKAGE=super-calculator-$label-$PLATFORM.$ARCHIVE" >> "$GITHUB_ENV"
+      - name: Install Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev \
+            libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev
+      - name: Get Rust version for the cache key
+        id: rust
+        run: echo "version=$(rustc -V | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      # Tags reuse the cache saved by manual runs on main.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/git/db
+            target
+          key: release-${{ matrix.os }}-${{ steps.rust.outputs.version }}-${{ hashFiles('Cargo.lock') }}
+      - name: Build
+        run: |
+          rustup target add "$TARGET"
+          cargo build --locked --release -p super-calculator --features bundled --target "$TARGET"
+      - name: Smoke test outside the checkout
+        run: |
+          mkdir "$RUNNER_TEMP/package"
+          cp "target/$TARGET/release/$BINARY" "$RUNNER_TEMP/package/"
+          cd "$RUNNER_TEMP/package"
+          "./$BINARY" --help > ../help.txt
+          grep -- --firmware ../help.txt
+      - name: Package
+        run: |
+          cd "$RUNNER_TEMP/package"
+          if [[ "$ARCHIVE" == zip ]]; then
+            7z a "$PACKAGE" "$BINARY"
+          else
+            tar -czf "$PACKAGE" "$BINARY"
+          fi
+          size=$(stat -c %s "$PACKAGE")
+          if (( size >= 2147483648 )); then
+            echo "::error::$PACKAGE is $size bytes; release assets must be under 2 GiB"
+            exit 1
+          fi
+      - name: Drop the app binary from the cache
+        run: rm -f "target/$TARGET"/release/super[-_]calculator* "target/$TARGET"/release/deps/super[-_]calculator*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ matrix.platform }}
+          path: ${{ runner.temp }}/package/${{ env.PACKAGE }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+
+  publish:
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read # Download artifacts.
+      contents: write
+    steps:
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # The download action still uses a deprecated Node function.
+          gh run download "$GITHUB_RUN_ID" --dir parts
+          mkdir dist
+          mv parts/*/super-calculator-* dist/
+          cd dist
+          sha256sum super-calculator-* > SHA256SUMS
+          cat SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            --generate-notes super-calculator-* SHA256SUMS
