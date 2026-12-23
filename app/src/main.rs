@@ -18,7 +18,7 @@ mod theme;
 #[cfg(web)]
 mod web;
 use catalog::{Model, Profile, MODELS};
-#[cfg(all(not(web), any(faces, test)))]
+#[cfg(not(web))]
 use eframe::icon_data::from_png_bytes as decode_png;
 use ex_machine::Machine;
 use live::{Input, Live};
@@ -1803,11 +1803,10 @@ impl SuperCalculator {
     }
 }
 
-#[cfg(not(web))]
 fn app_icon() -> std::sync::Arc<egui::IconData> {
     static ICON: std::sync::OnceLock<std::sync::Arc<egui::IconData>> = std::sync::OnceLock::new();
     ICON.get_or_init(|| {
-        eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png"))
+        decode_png(include_bytes!("../assets/icon.png"))
             .expect("valid app icon")
             .into()
     })
