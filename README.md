@@ -9,7 +9,7 @@
 [![CI](https://github.com/abusayed0206/super-calculator-lite/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/abusayed0206/super-calculator-lite/actions/workflows/ci.yml)
 [![Licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue)](LICENSE)
 
-[My story](#my-story) · [Screenshots](#screenshots) · [Run it](#run-it) · [ROMs](#about-the-roms) · [Calculators](#supported-calculators) · [Credits](#credits)
+[My story](#my-story) · [Screenshots](#screenshots) · [In a browser](#in-a-browser) · [Run it](#run-it) · [ROMs](#about-the-roms) · [Calculators](#supported-calculators) · [Credits](#credits)
 
 <img src="docs/media/casio-demo.gif" width="620" alt="The Casio fx-991EX solves the integral of x squared from 0 to 1, and the fx-991CW adds two fractions and simplifies the square root of 8">
 
@@ -68,6 +68,29 @@ Lite version does not show skins yet and draws plain keys instead.
 <img src="docs/media/catalog-ti-graphing.png" alt="Catalog page with the Texas Instruments graphing calculators">
 
 </details>
+
+## In a browser
+
+The same app also runs in a web browser, with nothing to install. It is built for
+WebAssembly, so the calculators run on your own computer and not on a server.
+
+<img src="docs/media/web-catalog.png" alt="The catalog in a browser, with a switch between tab and window next to the search box">
+
+| TI-84 Evo | ClassPad | Starting an fx-CG50 |
+|:---:|:---:|:---:|
+| <img src="docs/media/web-ti-84-evo.png" width="250" alt="TI-84 Evo in a browser, showing a sine graph"> | <img src="docs/media/web-classpad.png" width="250" alt="ClassPad in a browser, showing its menu"> | <img src="docs/media/web-progress.png" width="250" alt="fx-CG50 in a browser, with a progress bar that shows 25 percent and the time left"> |
+
+- **Tab or window.** Each calculator opens in its own browser tab, or in a window of
+  its usual size.
+- **Progress.** Slow calculators show how far they are and about how long it still takes.
+- **Remembers everything.** The memory of each calculator stays in that browser.
+
+**My own copy is online and in use.** It holds the ROMs, so it is private: it runs on
+Cloudflare behind a Cloudflare Access login that only lets me in.
+
+**You can run your own web version too**, with your own images.
+[docs/web.md](docs/web.md) explains how. Keep a copy that holds images behind a login,
+because the software in them belongs to the calculator makers.
 
 ## Features
 
@@ -173,7 +196,7 @@ models behind the `mono` feature; the default catalog has 338.
 | `how-to/` | Guides, the check script and the list of accepted files |
 | `roms/` | Face pictures for every model, and the place for your own images |
 | `skins/` | Plain skins drawn for this project |
-| `docs/` | [Calculator tests](docs/verification.md), [memory use](docs/memory.md) and the pictures on this page |
+| `docs/` | [Browser version](docs/web.md), [calculator tests](docs/verification.md), [memory use](docs/memory.md) and the pictures on this page |
 | `llms.txt` | Short index for AI agents |
 
 The checks on GitHub cover the code that needs no image. The calculator tests in
