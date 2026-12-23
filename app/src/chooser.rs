@@ -194,6 +194,12 @@ impl Chooser {
         }
     }
 
+    /// The model whose versions are shown.
+    #[cfg(web)]
+    pub(super) fn pending(&self) -> Option<usize> {
+        self.pending
+    }
+
     fn remember(&mut self, i: usize) {
         let g = self
             .groups
@@ -592,8 +598,8 @@ impl SuperCalculator {
         let mut left = rect.left();
         if picture {
             let area = rect.with_max_x(left + 52.);
-            let thumb = self.faces.get(index).and_then(Option::as_ref);
-            paint_face(ui, thumb, m, area);
+            let thumb = self.thumb(ui.ctx(), index);
+            paint_face(ui, thumb.as_ref(), m, area);
             left = area.right() + 12.;
         }
         let right = rect.right() - if verified { 76. } else { 0. };
@@ -708,6 +714,8 @@ impl SuperCalculator {
                 ui.label(strong(heading, size));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     self.search_box(ui, 260.);
+                    #[cfg(web)]
+                    web::window_switch(ui);
                 });
             });
         } else {
@@ -726,8 +734,10 @@ impl SuperCalculator {
                     }
                 });
             self.search_box(ui, width);
+            #[cfg(web)]
+            ui.horizontal(web::window_switch);
         }
-        #[cfg(not(feature = "bundled"))]
+        #[cfg(not(faces))]
         ui.collapsing("Open guest file", |ui| {
             ui.horizontal(|ui| {
                 let path = ui.add(
@@ -855,8 +865,8 @@ impl SuperCalculator {
         focus_ring(ui, &response);
         let inner = rect.shrink(12.);
         let picture = inner.with_max_y(inner.top() + FACE_HEIGHT);
-        let face = self.faces.get(i).and_then(Option::as_ref);
-        paint_face(ui, face, m, picture);
+        let face = self.thumb(ui.ctx(), i);
+        paint_face(ui, face.as_ref(), m, picture);
         let mut y = picture.bottom() + 8.;
         if skin(m).is_some_and(|(tag, _)| tag.starts_with("Recreated")) {
             let font = FontId::proportional(11.);

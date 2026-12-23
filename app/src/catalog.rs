@@ -36,6 +36,19 @@ pub struct Model {
     pub image: &'static [u8],
     #[cfg(feature = "bundled")]
     pub face: &'static [u8],
+    #[cfg(any(web, test))]
+    face_name: &'static str,
+}
+
+#[cfg(any(web, test))]
+impl Model {
+    /// The folder of its face picture, which models can share.
+    pub fn face_id(&self) -> &'static str {
+        match self.face_name.split_once("roms/") {
+            Some((_, path)) => path.split('/').next().unwrap_or(path),
+            None => self.face_name.trim_matches('"'),
+        }
+    }
 }
 
 macro_rules! model {
@@ -54,6 +67,8 @@ macro_rules! model {
             image: include_bytes!(concat!("../../roms/", $id, "/guest.bin")),
             #[cfg(feature = "bundled")]
             face: include_bytes!(concat!("../../roms/", $face, "/face.png")),
+            #[cfg(any(web, test))]
+            face_name: stringify!($face),
         }
     };
 }
@@ -90,6 +105,8 @@ macro_rules! mono_model {
             image: include_bytes!(concat!("../../roms/mono/", $id, ".guest")),
             #[cfg(feature = "bundled")]
             face: include_bytes!(concat!("../../roms/mono-panel/", $face, "/face.png")),
+            #[cfg(any(web, test))]
+            face_name: stringify!($face),
         }
     };
 }
@@ -109,6 +126,8 @@ macro_rules! color {
             image: include_bytes!(concat!("../../roms/", $id, "/guest.bin")),
             #[cfg(feature = "bundled")]
             face: $face,
+            #[cfg(any(web, test))]
+            face_name: stringify!($face),
         }
     };
 }
@@ -123,6 +142,8 @@ macro_rules! classpad {
             image: include_bytes!(concat!("../../roms/", $id, "/guest.bin")),
             #[cfg(feature = "bundled")]
             face: $face,
+            #[cfg(any(web, test))]
+            face_name: stringify!($face),
         }
     };
 }

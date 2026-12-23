@@ -1,4 +1,6 @@
 #![cfg_attr(target_os = "windows", windows_subsystem = "windows")]
+// A page has no arguments, windows or guest files of its own.
+#![cfg_attr(web, allow(dead_code, unused_imports, unused_variables))]
 
 //! Desktop catalog for in-process calculator guests.
 
@@ -13,15 +15,23 @@ mod live;
 mod ruler;
 mod saves;
 mod theme;
+#[cfg(web)]
+mod web;
 use catalog::{Model, Profile, MODELS};
+#[cfg(not(web))]
+use eframe::icon_data::from_png_bytes as decode_png;
 use ex_machine::Machine;
 use live::{Input, Live};
+#[cfg(not(web))]
+use std::fs;
 use std::{
     collections::BTreeSet,
-    env, fs,
+    env,
     path::{Path, PathBuf},
-    time::{Duration, Instant},
 };
+#[cfg(web)]
+use web::{decode_png, fs};
+use web_time::{Duration, Instant};
 
 fn search_text(s: &str) -> String {
     s.to_lowercase()
@@ -47,10 +57,9 @@ const STEPS_PER_FRAME: usize = 20_000;
 #[cfg(any(test, not(feature = "bundled")))]
 const DEFAULT_FIRMWARE: &str = "roms/fx-991ex/guest.bin";
 
-#[cfg(feature = "bundled")]
-fn face_image(model: &Model) -> Result<ColorImage, String> {
-    let mut image = eframe::icon_data::from_png_bytes(model.face)
-        .map_err(|e| format!("Invalid {} face: {e}", model.name))?;
+#[cfg(any(faces, test))]
+fn face_image(model: &Model, png: &[u8]) -> Result<ColorImage, String> {
+    let mut image = decode_png(png).map_err(|e| format!("Invalid {} face: {e}", model.name))?;
     let panel_size = model.size().map(|n| n as usize);
     if matches!(
         (panel_size, image.width, image.height),
@@ -99,7 +108,7 @@ fn face_image(model: &Model) -> Result<ColorImage, String> {
 }
 
 /// Make the plain backdrop around a photographed face transparent.
-#[cfg(feature = "bundled")]
+#[cfg(any(faces, test))]
 fn clear_corners(image: &mut ColorImage) {
     let [w, h] = image.size;
     for corner in [0, w - 1, (h - 1) * w, h * w - 1] {
@@ -139,7 +148,7 @@ fn clear_corners(image: &mut ColorImage) {
 }
 
 /// A catalog-size copy, so the full faces need not all stay in memory.
-#[cfg(feature = "bundled")]
+#[cfg(any(feature = "bundled", test))]
 fn thumbnail(image: &ColorImage) -> ColorImage {
     const LONGEST_SIDE: f32 = 320.;
     let [w, h] = image.size;
@@ -151,7 +160,7 @@ fn thumbnail(image: &ColorImage) -> ColorImage {
     ColorImage::from_rgba_premultiplied(size.map(|n| n as usize), &small)
 }
 
-#[cfg(feature = "bundled")]
+#[cfg(faces)]
 fn load_face(ctx: &egui::Context, name: &str, image: ColorImage) -> TextureHandle {
     ctx.load_texture(
         name,
@@ -664,6 +673,14 @@ struct SuperCalculator {
     keep: Option<saves::Keep>,
     /// This calculator keeps its real size, instead of filling its window.
     real_size: bool,
+    /// Something was pressed since it was last saved.
+    used: bool,
+    /// What the progress bar shows, and since when.
+    #[cfg(web)]
+    step: Option<(String, Instant)>,
+    /// The calculator of this browser tab. The catalog has none.
+    #[cfg(web)]
+    only: Option<usize>,
 }
 
 fn open_guest(index: usize) -> Result<Session, String> {
@@ -677,7 +694,12 @@ fn open_fresh(index: usize) -> Result<Session, String> {
     let model = &MODELS[index];
     #[cfg(feature = "bundled")]
     return model.guest.open(model.image);
-    #[cfg(not(feature = "bundled"))]
+    #[cfg(web)]
+    {
+        let image = fs::read(web::guest_path(index)).map_err(|e| e.to_string())?;
+        model.guest.open(&image)
+    }
+    #[cfg(not(any(web, feature = "bundled")))]
     {
         let path = match model.guest {
             #[cfg(feature = "mono")]
@@ -714,7 +736,7 @@ impl SuperCalculator {
                     scope.spawn(move || {
                         part.iter()
                             .map(|&i| {
-                                let mut image = face_image(&MODELS[i])?;
+                                let mut image = face_image(&MODELS[i], MODELS[i].face)?;
                                 clear_corners(&mut image);
                                 Ok((i, thumbnail(&image)))
                             })
@@ -737,7 +759,30 @@ impl SuperCalculator {
             .collect())
     }
 
+    /// The catalog-size face.
+    #[cfg(not(web))]
+    fn thumb(&self, _: &egui::Context, index: usize) -> Option<TextureHandle> {
+        self.faces.get(index).cloned().flatten()
+    }
+
+    /// The catalog-size face, loaded when it is first shown.
+    #[cfg(web)]
+    fn thumb(&self, ctx: &egui::Context, index: usize) -> Option<TextureHandle> {
+        let path = format!("thumbs/{}.png", MODELS[index].face_id());
+        web::picture(ctx, path, |png| {
+            let image = web::decode_png(png).map_err(|e| e.to_string())?;
+            let size = [image.width as usize, image.height as usize];
+            Ok(ColorImage::from_rgba_unmultiplied(size, &image.rgba))
+        })
+    }
+
+    #[cfg(web)]
+    fn same_face(&self, a: usize, b: usize) -> bool {
+        MODELS[a].face_id() == MODELS[b].face_id()
+    }
+
     /// Models with the same picture share its texture.
+    #[cfg(not(web))]
     fn same_face(&self, a: usize, b: usize) -> bool {
         let id = |i: usize| self.faces.get(i)?.as_ref().map(TextureHandle::id);
         a == b || id(a) == id(b)
@@ -753,7 +798,7 @@ impl SuperCalculator {
             self.full_face = Some((index, slot.clone()));
             let ctx = ctx.clone();
             std::thread::spawn(move || {
-                if let Ok(mut image) = face_image(model) {
+                if let Ok(mut image) = face_image(model, model.face) {
                     clear_corners(&mut image);
                     let _ = slot.set(load_face(&ctx, "Calculator face", image));
                     ctx.request_repaint();
@@ -766,8 +811,21 @@ impl SuperCalculator {
             .or_else(|| self.faces.get(index).cloned().flatten())
     }
 
+    /// The full-size face, or the catalog-size one while the other is loading.
+    #[cfg(web)]
+    fn full_face(&mut self, ctx: &egui::Context, index: usize) -> Option<TextureHandle> {
+        let model = &MODELS[index];
+        let path = web::face_path(index);
+        web::picture(ctx, path, |png| {
+            let mut image = face_image(model, png)?;
+            clear_corners(&mut image);
+            Ok(image)
+        })
+        .or_else(|| self.thumb(ctx, index))
+    }
+
     /// Source-only builds have no face images.
-    #[cfg(not(feature = "bundled"))]
+    #[cfg(not(faces))]
     fn full_face(&mut self, _: &egui::Context, _: usize) -> Option<TextureHandle> {
         None
     }
@@ -782,8 +840,11 @@ impl SuperCalculator {
             Profile::Graph(id) => graph::threaded(id),
             _ => false,
         } {
-            let open = move || saves::open(index, path);
-            self.machine = Some(Session::Live(Live::open(ctx, window_id(index), open)));
+            #[cfg(web)]
+            let live = Live::open(ctx, index);
+            #[cfg(not(web))]
+            let live = Live::open(ctx, window_id(index), move || saves::open(index, path));
+            self.machine = Some(Session::Live(live));
             return;
         }
         match saves::open(index, path) {
@@ -903,6 +964,7 @@ impl SuperCalculator {
     /// held codes - to the machine, in code order.
     fn apply_key_diff(&mut self, desired: &BTreeSet<u16>) {
         let (downs, ups) = diff_keys(&self.sent_keys, desired);
+        self.used |= !downs.is_empty();
         // A machine stopped by a run error takes no further keys until Reset.
         if self.error.is_none() {
             match &mut self.machine {
@@ -1024,6 +1086,14 @@ impl SuperCalculator {
         if self.machine.is_none() || self.error.is_some() {
             return;
         }
+        let mut elapsed = self.last_run.map_or(Duration::ZERO, |t| now - t);
+        if cfg!(web) {
+            // A page in the background stands still, and does not catch up afterwards.
+            elapsed = elapsed.min(Duration::from_millis(250));
+        }
+        if let Some(Session::Graph(_) | Session::Vintage(_)) = &self.machine {
+            self.last_run = Some(now);
+        }
         match &mut self.machine {
             Some(Session::Plus(m)) => {
                 // Desktop command 1 polls every 15 ms, 36 times on second editions.
@@ -1050,13 +1120,9 @@ impl SuperCalculator {
             Some(Session::ClassPad(_)) | None => {}
             Some(Session::Live(live)) => self.error = live.error(),
             Some(Session::Graph(m)) => {
-                let elapsed = self.last_run.map_or(Duration::ZERO, |t| now - t);
-                self.last_run = Some(now);
                 m.run(elapsed.as_secs_f64());
             }
             Some(Session::Vintage(m)) => {
-                let elapsed = self.last_run.map_or(Duration::ZERO, |t| now - t);
-                self.last_run = Some(now);
                 m.run(elapsed.as_secs_f64());
             }
             Some(Session::Color(m)) => {
@@ -1214,6 +1280,7 @@ impl SuperCalculator {
             if pen != self.pen {
                 live.send(Input::Pen(pen));
                 self.pen = pen;
+                self.used = true;
             }
         }
         let mouse = key_at(pressed_at)
@@ -1262,7 +1329,8 @@ impl SuperCalculator {
         let starting = matches!(&self.machine, Some(Session::Live(live)) if !live.ready());
         if starting {
             painter.rect_filled(lcd, 0., LCD_BG);
-            if self.error.is_none() {
+            // A page shows a progress bar instead.
+            if cfg!(not(web)) && self.error.is_none() {
                 let font = FontId::proportional((lcd.width() * 0.07).clamp(11., 20.));
                 painter.text(
                     lcd.center(),
@@ -1308,6 +1376,18 @@ impl SuperCalculator {
                 }
             }
             painter.image(texture.id(), display, source, Color32::WHITE);
+        }
+
+        #[cfg(web)]
+        if let (Some(Session::Live(live)), None) = (&self.machine, &self.error) {
+            if let Some(done) = live.starting() {
+                // In the middle of an empty display, below what a starting one shows.
+                let size = Vec2::new(lcd.width() * 0.86, (lcd.height() * 0.12).clamp(20., 28.));
+                let bottom =
+                    lcd.center_bottom() - Vec2::new(0., size.y * 0.5 + lcd.height() * 0.03);
+                let center = if starting { lcd.center() } else { bottom };
+                self.progress_bar(ui, Rect::from_center_size(center, size), "Starting", done);
+            }
         }
 
         for (i, key) in model.keys().iter().enumerate() {
@@ -1379,6 +1459,10 @@ impl SuperCalculator {
 
 impl eframe::App for SuperCalculator {
     fn update(&mut self, ctx: &egui::Context, _: &mut eframe::Frame) {
+        #[cfg(web)]
+        if let Some(index) = self.only {
+            return self.tab(ctx, index);
+        }
         let p = theme::palette(&ctx.style().visuals);
         egui::CentralPanel::default()
             .frame(egui::Frame::NONE.fill(p.base))
@@ -1386,6 +1470,8 @@ impl eframe::App for SuperCalculator {
                 self.show_error(ui, "Could not open the calculator.");
                 self.catalog(ui);
             });
+        #[cfg(web)]
+        web::keep_faces(self.chooser.pending());
         // Closing the catalog closes and saves every calculator.
         let quit = ctx.input(|i| i.viewport().close_requested());
         let mut windows = std::mem::take(&mut self.windows);
@@ -1412,6 +1498,22 @@ impl eframe::App for SuperCalculator {
         if quit {
             self.wait_for_saves(None);
         }
+    }
+
+    /// Lets the page save the app when its tab is hidden.
+    #[cfg(web)]
+    fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> {
+        Some(self)
+    }
+
+    #[cfg(web)]
+    fn save(&mut self, _: &mut dyn eframe::Storage) {
+        self.save_all();
+    }
+
+    #[cfg(web)]
+    fn auto_save_interval(&self) -> Duration {
+        Duration::from_secs(5)
     }
 }
 
@@ -1447,6 +1549,9 @@ fn window_id(index: usize) -> egui::ViewportId {
 }
 
 impl SuperCalculator {
+    /// Height of the bar above a calculator.
+    const BAR: f32 = 40.;
+
     /// Wait until closed calculators are on disk: all of them, or one model.
     fn wait_for_saves(&mut self, only: Option<usize>) {
         for (index, thread) in std::mem::take(&mut self.saving) {
@@ -1462,12 +1567,20 @@ impl SuperCalculator {
 
     /// Open a model in its own window, or bring that window to the front.
     fn open_window(&mut self, ctx: &egui::Context, index: usize) {
-        if self.windows.iter().any(|w| w.selected == index) {
-            ctx.send_viewport_cmd_to(window_id(index), egui::ViewportCommand::Focus);
-            return;
+        // In a browser a calculator has its own tab or window.
+        #[cfg(web)]
+        {
+            self.error = web::open_tab(ctx, index).err();
         }
-        self.wait_for_saves(Some(index));
-        self.add_window(ctx, |calculator| calculator.launch(ctx, index));
+        #[cfg(not(web))]
+        {
+            if self.windows.iter().any(|w| w.selected == index) {
+                ctx.send_viewport_cmd_to(window_id(index), egui::ViewportCommand::Focus);
+                return;
+            }
+            self.wait_for_saves(Some(index));
+            self.add_window(ctx, |calculator| calculator.launch(ctx, index));
+        }
     }
 
     fn add_window(&mut self, ctx: &egui::Context, open: impl FnOnce(&mut Self)) {
@@ -1541,7 +1654,7 @@ impl SuperCalculator {
 
     /// Show this calculator in its own window. False once the user closes it.
     fn window(&mut self, ctx: &egui::Context) -> bool {
-        const BAR: f32 = 40.;
+        const BAR: f32 = SuperCalculator::BAR;
         let model = &MODELS[self.selected];
         let [w, h] = model.size();
         let id = window_id(self.selected);
@@ -1573,58 +1686,75 @@ impl SuperCalculator {
             None => window,
         };
         ctx.show_viewport_immediate(id, window, |ctx, _| {
-            let p = theme::palette(&ctx.style().visuals);
-            let fill = egui::Frame::NONE.fill(p.base);
-            egui::TopBottomPanel::top(egui::Id::new(id).with("bar"))
-                .exact_height(BAR)
-                .show_separator_line(false)
-                .frame(fill.inner_margin(egui::Margin::symmetric(8, 4)))
-                .show(ctx, |ui| {
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                        ui.menu_button("Reset", |ui| {
-                            let restart = ui.button("Restart").on_hover_text(
-                                "Keeps what the real calculator keeps when it is reset.",
-                            );
-                            if restart.clicked() {
-                                self.reset(ctx);
-                                ui.close_menu();
-                            }
-                            let erase = ui
-                                .button("Erase memory")
-                                .on_hover_text("Deletes everything stored and starts as new.");
-                            if erase.clicked() {
-                                self.erase(ctx);
-                                ui.close_menu();
-                            }
-                        });
-                        let name = if self.real_size { "Fit" } else { "Real size" };
-                        if ui.button(name).clicked() {
-                            self.real_size = !self.real_size;
-                            let size = size(self.real_size);
-                            ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(size));
+            let was = self.real_size;
+            egui::CentralPanel::default()
+                .frame(egui::Frame::NONE)
+                .show(ctx, |ui| self.contents(ui, real, points_per_mm));
+            if was != self.real_size {
+                let size = size(self.real_size);
+                ctx.send_viewport_cmd(egui::ViewportCommand::InnerSize(size));
+            }
+            !ctx.input(|i| i.viewport().close_requested())
+        })
+    }
+
+    /// Everything in a calculator's window.
+    fn contents(&mut self, ui: &mut egui::Ui, real: Vec2, points_per_mm: f32) {
+        let model = &MODELS[self.selected];
+        let id = window_id(self.selected);
+        let ctx = &ui.ctx().clone();
+        let area = ui.available_size() - Vec2::new(0., Self::BAR);
+        let p = theme::palette(&ctx.style().visuals);
+        let fill = egui::Frame::NONE.fill(p.base);
+        egui::TopBottomPanel::top(egui::Id::new(id).with("bar"))
+            .exact_height(Self::BAR)
+            .show_separator_line(false)
+            .frame(fill.inner_margin(egui::Margin::symmetric(8, 4)))
+            .show_inside(ui, |ui| {
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    ui.menu_button("Reset", |ui| {
+                        let restart = ui.button("Restart").on_hover_text(
+                            "Keeps what the real calculator keeps when it is reset.",
+                        );
+                        if restart.clicked() {
+                            self.reset(ctx);
+                            ui.close_menu();
                         }
-                        if self.real_size {
-                            ui.menu_button("Check", |ui| Self::check_size(ui, points_per_mm));
+                        let erase = ui
+                            .button("Erase memory")
+                            .on_hover_text("Deletes everything stored and starts as new.");
+                        if erase.clicked() {
+                            self.erase(ctx);
+                            ui.close_menu();
                         }
-                        ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
-                            let area = ctx.screen_rect().size() - Vec2::new(0., BAR);
-                            let scale = (area.x / real.x).min(area.y / real.y);
-                            let scale = if self.real_size { 1. } else { scale };
-                            let text = format!("{:.0}%", scale * 100.);
-                            let about = format!(
-                                "{text} of the real size. The real one is about {:.0} mm tall.",
-                                model.height_mm()
-                            );
-                            let small = |text: &str| RichText::new(text).size(12.).color(p.soft);
-                            ui.label(small(&text)).on_hover_text(about);
-                            if let Some((tag, about)) = chooser::skin(model) {
-                                ui.add(egui::Label::new(small(tag)).truncate())
-                                    .on_hover_text(about);
-                            }
-                        });
+                    });
+                    let name = if self.real_size { "Fit" } else { "Real size" };
+                    if ui.button(name).clicked() {
+                        self.real_size = !self.real_size;
+                    }
+                    if self.real_size {
+                        ui.menu_button("Check", |ui| Self::check_size(ui, points_per_mm));
+                    }
+                    ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                        let scale = (area.x / real.x).min(area.y / real.y);
+                        let scale = if self.real_size { 1. } else { scale };
+                        let text = format!("{:.0}%", scale * 100.);
+                        let about = format!(
+                            "{text} of the real size. The real one is about {:.0} mm tall.",
+                            model.height_mm()
+                        );
+                        let small = |text: &str| RichText::new(text).size(12.).color(p.soft);
+                        ui.label(small(&text)).on_hover_text(about);
+                        if let Some((tag, about)) = chooser::skin(model) {
+                            ui.add(egui::Label::new(small(tag)).truncate())
+                                .on_hover_text(about);
+                        }
                     });
                 });
-            egui::CentralPanel::default().frame(fill).show(ctx, |ui| {
+            });
+        egui::CentralPanel::default()
+            .frame(fill)
+            .show_inside(ui, |ui| {
                 self.show_error(ui, "The calculator stopped. Select Reset to try again.");
                 if !self.real_size {
                     self.panel(ui, Instant::now());
@@ -1644,21 +1774,122 @@ impl SuperCalculator {
                         });
                     });
             });
-            !ctx.input(|i| i.viewport().close_requested())
-        })
+    }
+}
+
+#[cfg(web)]
+impl SuperCalculator {
+    /// The whole page of a tab with one calculator.
+    fn tab(&mut self, ctx: &egui::Context, index: usize) {
+        if let Some(result) = web::ready() {
+            match result {
+                Ok(()) => self.launch(ctx, index),
+                Err(error) => self.error = Some(error),
+            }
+        }
+        web::keep_faces(Some(index));
+        let p = theme::palette(&ctx.style().visuals);
+        let model = &MODELS[index];
+        let points_per_mm = points_per_mm(ctx, ctx.pixels_per_point());
+        let [w, h] = model.size();
+        let real = Vec2::new(w, h) * (model.height_mm() * points_per_mm / h);
+        egui::CentralPanel::default()
+            .frame(egui::Frame::NONE.fill(p.base))
+            .show(ctx, |ui| {
+                if self.machine.is_some() {
+                    let was = self.real_size;
+                    self.contents(ui, real, points_per_mm);
+                    if was != self.real_size {
+                        let size = web::page_size(ctx, index, self.real_size);
+                        web::resize(size.x, size.y);
+                    }
+                    return;
+                }
+                self.show_error(ui, "Could not open the calculator.");
+                if self.error.is_none() {
+                    let size = Vec2::new(ui.available_width().min(320.), 28.);
+                    let bar = Rect::from_center_size(ui.max_rect().center(), size);
+                    let label = format!("Loading {}", chooser::title(model));
+                    self.progress_bar(ui, bar, &label, web::download_progress());
+                }
+            });
+        if let Some(wake) = self.wake {
+            ctx.request_repaint_after(wake);
+        }
+    }
+
+    /// A bar with the percentage and the time left, or a moving one when that is unknown.
+    fn progress_bar(&mut self, ui: &mut egui::Ui, rect: Rect, label: &str, done: Option<f32>) {
+        let (step, since) = self
+            .step
+            .take()
+            .filter(|(step, _)| step == label)
+            .unwrap_or_else(|| (label.to_owned(), Instant::now()));
+        let spent = since.elapsed().as_secs_f32();
+        self.step = Some((step, since));
+        let mut text = format!("{label}…");
+        if let Some(done) = done {
+            text = format!("{label} {:.0}%", done * 100.);
+            // The first moments say little about the rest.
+            if done > 0.05 && spent > 0.5 {
+                let left = (spent / done * (1. - done)).ceil().max(1.);
+                text += &format!(", about {left:.0} s left");
+            }
+        }
+        let p = theme::palette(ui.visuals());
+        ui.painter().rect_filled(rect, 4., p.layer);
+        let share = done.unwrap_or(ui.input(|i| (i.time * 0.6).fract()) as f32);
+        let filled = match done {
+            Some(_) => {
+                Rect::from_min_size(rect.min, Vec2::new(rect.width() * share, rect.height()))
+            }
+            // A block that moves from left to right.
+            None => {
+                let left = rect.left() + rect.width() * 0.75 * share;
+                Rect::from_min_size(
+                    Pos2::new(left, rect.top()),
+                    Vec2::new(rect.width() * 0.25, rect.height()),
+                )
+            }
+        };
+        ui.painter()
+            .rect_filled(filled, 4., p.accent.gamma_multiply(0.55));
+        let edge = egui::Stroke::new(1_f32, p.stroke);
+        ui.painter()
+            .rect_stroke(rect, 4., edge, egui::StrokeKind::Inside);
+        let font = FontId::proportional((rect.width() * 0.055).clamp(10., 14.));
+        ui.painter()
+            .text(rect.center(), Align2::CENTER_CENTER, text, font, p.text);
+        ui.ctx().request_repaint();
+    }
+
+    /// Save what was used since the last time. A closed tab gives no other chance.
+    pub fn save_all(&mut self) {
+        if !std::mem::take(&mut self.used) || self.error.is_some() {
+            return;
+        }
+        match (&mut self.machine, &self.keep) {
+            (Some(Session::Live(live)), _) => live.send(Input::Save),
+            (Some(session), Some(keep)) => keep.save(session),
+            _ => {}
+        }
     }
 }
 
 fn app_icon() -> std::sync::Arc<egui::IconData> {
     static ICON: std::sync::OnceLock<std::sync::Arc<egui::IconData>> = std::sync::OnceLock::new();
     ICON.get_or_init(|| {
-        eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png"))
+        decode_png(include_bytes!("../assets/icon.png"))
             .expect("valid app icon")
             .into()
     })
     .clone()
 }
 
+#[cfg(web)]
+fn main() {}
+
+#[cfg(not(web))]
 fn main() {
     let args: Vec<String> = env::args_os()
         .map(|arg| arg.to_string_lossy().into_owned())
@@ -1719,7 +1950,7 @@ fn main() {
     }
 }
 
-#[cfg(test)]
+#[cfg(any(test, feature = "check"))]
 mod verify;
 
 #[cfg(test)]
@@ -1788,6 +2019,29 @@ mod tests {
         }
     }
 
+    /// Makes the catalog pictures for the browser: cargo test web_thumbnails -- --ignored
+    #[test]
+    #[ignore = "writes target/web/thumbs"]
+    fn web_thumbnails() {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
+        let out = root.join("target/web/thumbs");
+        fs::create_dir_all(&out).unwrap();
+        let mut done = BTreeSet::new();
+        for model in MODELS.iter().filter(|m| done.insert(m.face_id())) {
+            let png = fs::read(root.join(format!("roms/{}/face.png", model.face_id()))).unwrap();
+            let mut image = face_image(model, &png).unwrap();
+            clear_corners(&mut image);
+            let small = thumbnail(&image);
+            let pixels = small.pixels.iter().flat_map(Color32::to_srgba_unmultiplied);
+            let [w, h] = small.size.map(|n| n as u32);
+            image::RgbaImage::from_raw(w, h, pixels.collect())
+                .unwrap()
+                .save(out.join(format!("{}.png", model.face_id())))
+                .unwrap();
+        }
+        println!("{} pictures", done.len());
+    }
+
     #[cfg(feature = "bundled")]
     #[test]
     fn bundled_faces_fit_egui_texture_limit() {
@@ -1795,7 +2049,7 @@ mod tests {
             if model.face.is_empty() {
                 continue;
             }
-            let face = face_image(model).unwrap();
+            let face = face_image(model, model.face).unwrap();
             assert!(
                 face.size[0] <= 2048 && face.size[1] <= 2048,
                 "{}",

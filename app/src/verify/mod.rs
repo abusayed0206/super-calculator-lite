@@ -562,10 +562,10 @@ impl Report {
     }
 }
 
-/// Runs everything that applies to one model.
-fn verify(id: &str) {
-    let index = MODELS.iter().position(|m| m.id == id).expect(id);
+/// Runs everything that applies to one model, and returns its memory use as well.
+fn examine(index: usize) -> (Report, [isize; 3]) {
     let model = &MODELS[index];
+    let id = model.id;
     let kind = Kind::of(model);
     let mut report = Report {
         passed: Vec::new(),
@@ -576,7 +576,6 @@ fn verify(id: &str) {
         let _ = (model.keys().len(), model.label(0));
     }
     let before = live();
-    let started = Instant::now();
     let mut memory = [0; 3];
     match Bench::open(index) {
         Err(e) => report.add("start", Err(e)),
@@ -644,12 +643,31 @@ fn verify(id: &str) {
             report.add("memory freed", result);
         }
     }
-    if matches!(
-        kind,
-        Kind::Color | Kind::Color100 | Kind::Mono | Kind::ClassPad | Kind::Evo
-    ) {
+    // These need a thread, which a browser has not.
+    if cfg!(not(web))
+        && matches!(
+            kind,
+            Kind::Color | Kind::Color100 | Kind::Mono | Kind::ClassPad | Kind::Evo
+        )
+    {
         live_checks(index, &mut report);
     }
+    (report, memory)
+}
+
+/// The result of one model as text: its id, the number of passed checks, and what failed.
+#[cfg(web)]
+pub fn summary(index: usize) -> String {
+    let (report, _) = examine(index);
+    let (id, passed) = (MODELS[index].id, report.passed.len());
+    format!("{id},{passed},{}", report.failed.join("; "))
+}
+
+#[cfg(not(web))]
+fn verify(id: &str) {
+    let index = MODELS.iter().position(|m| m.id == id).expect(id);
+    let started = Instant::now();
+    let (report, memory) = examine(index);
     let passed = report.failed.is_empty();
     let row = format!(
         "{id},{},{},{},{:.1},{},{}\n",
