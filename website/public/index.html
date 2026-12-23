@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Super Calculator: Casio, TI, HP and Sinclair emulator</title>
+<meta name="description" content="Run 338 classic and modern calculators from Casio, Texas Instruments, HP and Sinclair with their original software. Free, open source, for desktop and browser.">
+<link rel="canonical" href="https://supercalculator.sayed.app/">
+<meta name="theme-color" content="#c3d0b0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Super Calculator">
+<meta property="og:title" content="Super Calculator: 338 calculators, one app">
+<meta property="og:description" content="Casio, Texas Instruments, HP and Sinclair calculators from the 1970s to today, running their original software.">
+<meta property="og:url" content="https://supercalculator.sayed.app/">
+<meta property="og:image" content="https://supercalculator.sayed.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Super Calculator, with five calculators from its catalog">
+<meta property="og:video" content="https://supercalculator.sayed.app/video/promo-landscape.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1920">
+<meta property="og:video:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/barlow-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/video/fx-991ex.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="/style.css">
+<script src="/site.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://supercalculator.sayed.app/#site",
+      "url": "https://supercalculator.sayed.app/",
+      "name": "Super Calculator",
+      "inLanguage": "en"
+    },
+    {
+      "@type": ["SoftwareApplication", "SoftwareSourceCode"],
+      "@id": "https://supercalculator.sayed.app/#app",
+      "name": "Super Calculator",
+      "description": "Emulator for 338 calculators and versions from Casio, Texas Instruments, HP and Sinclair. It runs their original software. Contains no ROMs.",
+      "url": "https://supercalculator.sayed.app/",
+      "image": "https://supercalculator.sayed.app/og.png",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Windows, Linux",
+      "programmingLanguage": "Rust",
+      "codeRepository": "https://github.com/abusayed0206/super-calculator-lite",
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "author": { "@type": "Person", "name": "Abu Sayed", "url": "https://github.com/abusayed0206" }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Super Calculator in 57 seconds",
+      "description": "How one Casio fx-82 led to an app with 338 calculators. With English and Bangla captions.",
+      "thumbnailUrl": "https://supercalculator.sayed.app/video/promo-landscape.jpg",
+      "contentUrl": "https://supercalculator.sayed.app/video/promo-landscape.mp4",
+      "uploadDate": "2026-12-23T20:00:00+01:00",
+      "duration": "PT57S",
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top">
+  <a class="brand" href="/"><img src="/icon-192.png" width="36" height="36" alt="">Super&nbsp; Calculator</a>
+  <nav aria-label="Main">
+    <a href="#film">Film</a>
+    <a href="#range">Calculators</a>
+    <a href="#browser">Browser version</a>
+    <a href="#start">Get it</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Super Calculator</h1>
+    <p class="lead">338 calculators and versions from Casio, Texas Instruments, HP and Sinclair, from the 1970s to today. Each one runs its original software.</p>
+    <p class="actions">
+      <a class="key dark" href="https://github.com/abusayed0206/super-calculator-lite">Get it on GitHub</a>
+      <a class="key yellow" href="#film">Watch the film</a>
+    </p>
+  </div>
+  <figure class="demo">
+    <video id="model" class="m-ex" width="480" height="1010" poster="/video/fx-991ex.webp" src="/video/fx-991ex.mp4" muted loop playsinline preload="none" aria-label="Recording of the selected calculator in the app"></video>
+    <figcaption aria-live="polite"><b id="model-name">Casio fx-991EX</b> <span id="model-does">works out the integral of x² from 0 to 1</span></figcaption>
+  </figure>
+  <div class="pad" role="group" aria-label="Choose a calculator">
+    <button type="button" class="key" data-id="fx-991ex" data-size="480 1010" data-shape="ex" data-name="Casio fx-991EX" data-does="works out the integral of x² from 0 to 1" aria-pressed="true"><small>1/3</small>fx-991EX</button>
+    <button type="button" class="key" data-id="fx-991cw" data-size="480 1012" data-shape="cw" data-name="Casio fx-991CW" data-does="adds a half and a third" aria-pressed="false"><small>5/6</small>fx-991CW</button>
+    <button type="button" class="key" data-id="fx-991es-plus" data-size="480 992" data-shape="none" data-name="Casio fx-991ES PLUS" data-does="simplifies the square root of 8" aria-pressed="false"><small>2√2</small>fx-991ES</button>
+    <button type="button" class="key" data-id="fx-82es" data-size="480 1050" data-shape="es" data-name="Casio fx-82ES" data-does="adds 82 and 91" aria-pressed="false"><small>173</small>fx-82ES</button>
+    <button type="button" class="key" data-id="ti-84-evo" data-size="480 974" data-shape="ti" data-name="TI-84 Evo" data-does="draws a sine wave in colour" aria-pressed="false"><small>sin(X)</small>TI-84 Evo</button>
+    <button type="button" class="key" data-id="ti-84-plus" data-size="480 960" data-shape="ti" data-name="TI-84 Plus" data-does="draws a sine wave" aria-pressed="false"><small>sin(X)</small>TI-84 Plus</button>
+    <button type="button" class="key" data-id="ti-89-titanium" data-size="480 988" data-shape="ti" data-name="TI-89 Titanium" data-does="factors x² − 1" aria-pressed="false"><small>(x−1)(x+1)</small>TI-89</button>
+    <button type="button" class="key" data-id="sr-50" data-size="480 878" data-shape="ti" data-name="TI SR-50" data-does="takes the square root of 2" aria-pressed="false"><small>√2</small>SR-50</button>
+  </div>
+</section>
+
+<section class="film" id="film">
+  <h2>The film</h2>
+  <video id="promo" controls playsinline preload="none" poster="/video/promo-landscape.webp" aria-label="Super Calculator promo film, 57 seconds, with English and Bangla captions">
+    <source media="(orientation: portrait)" src="/video/promo-portrait.mp4" type="video/mp4">
+    <source src="/video/promo-landscape.mp4" type="video/mp4">
+    <a href="/video/promo-landscape.mp4">Download the film (MP4)</a>
+  </video>
+  <details>
+    <summary>Read the text of the film</summary>
+    <p>Around 2010, I had one calculator. A Casio fx-82. Then came the fx-991ES, the EX, and the CW. And now, in Germany, the DE CW. What I really wanted was a graphing one. And there were always more than I could buy. So I built Super Calculator. 338 calculators and versions, from the 1970s to today. These are not look-alikes. Each one runs its original software. A TI-84 plots a sine wave. A Casio solves an integral. And a TI-89 does algebra. On your desktop, open several at once. Or use them in a browser, with nothing to install. Close the tab, come back, and it picks up where you left off. It's open source. You bring the ROMs. Hundreds of calculators, in one place.</p>
+  </details>
+</section>
+
+<section class="real">
+  <div class="real-text">
+    <h2>Not look-alikes</h2>
+    <p>Super Calculator emulates the processor and hardware of each calculator. The menus, the rounding and the slow drawing of a graph all come from the software that shipped with it.</p>
+  </div>
+  <figure class="d-sine"><img src="/img/display-sine.webp" width="848" height="566" loading="lazy" alt="Display of a TI-84 Plus with a sine wave across the axes"><figcaption>TI-84 Plus</figcaption></figure>
+  <figure class="d-int"><img src="/img/display-integral.webp" width="1000" height="384" loading="lazy" alt="Display of a Casio fx-991EX: the integral of x squared from 0 to 1 is one third"><figcaption>Casio fx-991EX</figcaption></figure>
+  <figure class="d-fac"><img src="/img/display-factor.webp" width="960" height="600" loading="lazy" alt="Display of a TI-89 Titanium: factor(x^2−1) gives (x−1)(x+1)"><figcaption>TI-89 Titanium</figcaption></figure>
+</section>
+
+<section class="range" id="range">
+  <h2>How many are there?</h2>
+  <div class="lcd"><span class="ghost" aria-hidden="true">888</span><output id="count" class="digits">338</output><span class="lcd-label" id="count-label">calculators and versions</span></div>
+  <div class="pad makers" role="group" aria-label="Count by maker">
+    <button type="button" class="key" data-count="338" data-label="calculators and versions" aria-pressed="true">All</button>
+    <button type="button" class="key" data-count="205" data-label="Casio: 113 scientific, 83 graphing, 9 ClassPad" aria-pressed="false">Casio</button>
+    <button type="button" class="key" data-count="85" data-label="Texas Instruments: LED classics, graphing, TI-89" aria-pressed="false">TI</button>
+    <button type="button" class="key" data-count="47" data-label="HP: classics and graphing" aria-pressed="false">HP</button>
+    <button type="button" class="key" data-count="1" data-label="Sinclair Scientific" aria-pressed="false">Sinclair</button>
+  </div>
+  <a class="shot" href="/img/catalog.webp"><img src="/img/catalog-960.webp" srcset="/img/catalog-960.webp 960w, /img/catalog.webp 1920w" sizes="(min-width: 1240px) 1160px, 94vw" width="1920" height="1032" loading="lazy" alt="Catalog page of the app with the Casio ClassWiz EX and X calculators"></a>
+</section>
+
+<section class="years" aria-labelledby="years-title">
+  <h2 id="years-title" class="vh">From 1974 to today</h2>
+  <div class="then"><p class="led">1974</p><video data-lazy src="/video/sr-50.mp4" poster="/video/sr-50.webp" width="480" height="878" muted loop playsinline preload="none" aria-label="TI SR-50 showing the square root of 2 in red LED digits"></video><p>The TI SR-50 with its red LED digits.</p></div>
+  <div class="now"><p class="led">TODAY</p><video data-lazy src="/video/ti-84-evo.mp4" poster="/video/ti-84-evo.webp" width="480" height="974" muted loop playsinline preload="none" aria-label="TI-84 Evo drawing a sine wave in colour"></video><p>The TI-84 Evo with its colour screen.</p></div>
+</section>
+
+<section class="story">
+  <div class="story-text">
+    <h2>One <span class="nw">fx-82</span>, then more than I could buy</h2>
+    <p>I always wanted to buy a graphing calculator and find out how they work. I started with a Casio <span class="nw">fx-82</span> in 2010. After that came the <span class="nw">fx-991ES</span>, the <span class="nw">fx-991EX</span> and the <span class="nw">fx-991CW</span>. Now that I live in Germany, I use the <span class="nw">fx-991DE CW</span>.</p>
+    <p>There were always more calculators I wanted to try than I could buy. This app is my solution: all of them in one place.</p>
+  </div>
+  <ul class="lineup">
+    <li><img class="m-es" src="/video/fx-82es.webp" width="480" height="1050" loading="lazy" alt="Casio fx-82ES">fx-82</li>
+    <li><img src="/video/fx-991es-plus.webp" width="480" height="992" loading="lazy" alt="Casio fx-991ES PLUS">fx-991ES PLUS</li>
+    <li><img class="m-ex" src="/video/fx-991ex.webp" width="480" height="1010" loading="lazy" alt="Casio fx-991EX">fx-991EX</li>
+    <li><img class="m-cw" src="/video/fx-991cw.webp" width="480" height="1012" loading="lazy" alt="Casio fx-991CW">fx-991CW</li>
+  </ul>
+</section>
+
+<div class="wall" aria-hidden="true">
+  <img src="/img/wall0.webp" width="2543" height="240" loading="lazy" alt="">
+  <img src="/img/wall1.webp" width="2524" height="240" loading="lazy" alt="">
+  <img src="/img/wall2.webp" width="2510" height="240" loading="lazy" alt="">
+</div>
+
+<section class="browser" id="browser">
+  <div>
+    <h2>It runs in a browser too</h2>
+    <p>The same app, built for WebAssembly. The calculators run on your own computer, open in a tab or a window, and continue where you left off.</p>
+    <p><strong>My copy is online but private.</strong> It holds the ROMs, so it sits behind Cloudflare Access. The link shows a login page, and only I can get in.</p>
+    <p>You can run your own copy with your own ROMs. The guide shows how, including the login.</p>
+    <p class="actions">
+      <a class="key dark" href="https://github.com/abusayed0206/super-calculator-lite/blob/main/docs/web.md">Run your own</a>
+      <a class="key" href="https://calculators.sayed.app" rel="nofollow">calculators.sayed.app (login)</a>
+    </p>
+  </div>
+  <a class="shot" href="/img/web-catalog.webp"><img src="/img/web-catalog-960.webp" srcset="/img/web-catalog-960.webp 960w, /img/web-catalog.webp 1600w" sizes="(min-width: 900px) 56vw, 94vw" width="1600" height="860" loading="lazy" alt="The calculator catalog in a browser, with a switch between tab and window"></a>
+</section>
+
+<section class="start" id="start">
+  <div>
+    <h2>Get it running</h2>
+    <p>The code is free and open source. It contains no calculator software, so you need a ROM or OS image for each calculator you want to run.</p>
+    <ol>
+      <li><b>Download the code</b> from <a href="https://github.com/abusayed0206/super-calculator-lite">GitHub</a> and install <a href="https://rustup.rs">Rust</a>.</li>
+      <li><b>Add your own images.</b> <a href="https://github.com/abusayed0206/super-calculator-lite/blob/main/how-to/GET-STARTED.md">The guide</a> has a script that names each file and puts it in the right place.</li>
+      <li><b>Build and start the app:</b>
+        <pre tabindex="0"><code>cargo run --release -p super-calculator</code></pre></li>
+    </ol>
+  </div>
+  <div class="faq">
+    <h2>Questions</h2>
+    <details><summary>Why are there no ROMs?</summary><p>The software inside a calculator belongs to its maker. The project tells you which files it accepts and how to check them, but it does not include them or link to unofficial copies.</p></details>
+    <details><summary>Will my copy look like the pictures?</summary><p>Not yet. The pictures and films show the full version of the app. Lite draws plain keys instead of the photo skins. The displays and the results are the same.</p></details>
+    <details><summary>Is there a ready-made download?</summary><p>No. You build it from the code with one command, on Windows or Linux.</p></details>
+    <details><summary>Does it save my work?</summary><p>Yes. Closing a calculator saves its memory, and opening it again continues from there.</p></details>
+    <details><summary>Are there known problems?</summary><p>Casio graphing models can take up to about half a minute to start the first time. The multiplication key of a number pad does nothing. The project page lists the rest.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><a href="https://github.com/abusayed0206/super-calculator-lite">Code on GitHub</a> <a href="https://github.com/abusayed0206/super-calculator-lite/issues">Report a problem</a> <a href="https://github.com/abusayed0206/super-calculator-lite/blob/main/LICENSE">GPL-3.0 licence</a></p>
+  <p>An independent project by Abu Sayed, not affiliated with or endorsed by Casio, HP, Texas Instruments or Sinclair. Product names, logos and calculator designs belong to their owners.</p>
+  <p>Fonts: <a href="/fonts/DSEG-LICENSE.txt">DSEG</a> and <a href="/fonts/Barlow-LICENSE.txt">Barlow</a>, both under the SIL Open Font License.</p>
+</footer>
+</body>
+</html>
