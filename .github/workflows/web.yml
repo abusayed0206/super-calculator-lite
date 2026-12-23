@@ -2,7 +2,8 @@ name: Web
 
 on:
   push:
-    branches: [web]
+    branches: [main]
+    paths-ignore: ["docs/**", "**/*.md"]
   workflow_dispatch:
 
 permissions:
