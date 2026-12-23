@@ -1,59 +1,108 @@
+<div align="center">
+
+<img src="app/assets/icon.png" width="96" alt="">
+
 # Super Calculator Lite
 
-Desktop emulator for Casio, HP, Texas Instruments and Sinclair calculators,
-written in Rust with eframe. It emulates the processors and hardware of 338
-calculators and versions, and draws a working keypad and display.
+**Classic and modern calculators from Casio, HP, Texas Instruments and Sinclair, in one desktop app.**
 
-**This repository contains no calculator software.** The app needs a ROM or OS
-image for each calculator you want to use, and you have to supply it yourself.
-[how-to/SOURCES.md](how-to/SOURCES.md) explains where images come from and who
-owns them. [how-to/images.csv](how-to/images.csv) lists the exact files the app
-accepts.
+[![CI](https://github.com/abusayed0206/super-calculator-lite/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/abusayed0206/super-calculator-lite/actions/workflows/ci.yml)
+[![Licence: GPL-3.0-or-later](https://img.shields.io/badge/licence-GPL--3.0--or--later-blue)](LICENSE)
 
-This is an independent project. It is not affiliated with or endorsed by Casio,
-HP, Texas Instruments or Sinclair. Product names belong to their owners and are
-used only to say which calculators the app emulates.
+[My story](#my-story) · [Screenshots](#screenshots) · [Run it](#run-it) · [ROMs](#about-the-roms) · [Calculators](#supported-calculators) · [Credits](#credits)
 
-## Using it
+<img src="docs/media/casio-demo.gif" width="620" alt="The Casio fx-991EX solves the integral of x squared from 0 to 1, and the fx-991CW adds two fractions and simplifies the square root of 8">
 
-- Click a calculator to open it in its own window. Several can be open at once.
-- **Real size** shows it as large as the real one, and **Fit** returns to the size that
-  fits the screen. Some heights are estimates. **Check** corrects the scale with a bank card.
-- Closing a calculator or the app saves its memory, and opening it again continues from
-  there. See [memory](docs/memory.md#saved-between-runs).
-- **Reset** offers Restart, and Erase memory, which deletes the saved memory at once.
+</div>
 
-Known limits:
+Super Calculator emulates the processors and hardware of 338 calculators and
+versions, from the 1970s to today, with a working keypad and display. It is
+written in Rust with eframe.
+
+> [!IMPORTANT]
+> This repository contains no calculator software. The app needs a ROM or OS image
+> for each calculator, and you have to supply it yourself. See [About the ROMs](#about-the-roms).
+
+## My story
+
+I always wanted to buy a graphing calculator and find out how they work.
+
+I started with a Casio fx-82 in 2010/2011. After that came the fx-991ES, then the
+fx-991EX, and finally the fx-991CW. Now that I live in Germany, I use the
+fx-991DE CW.
+
+But there were always more calculators I wanted to try than I could buy. This app
+is my solution: all of them in one place, running their original software.
+
+## Screenshots
+
+These were recorded in the full version of the app, with its ROMs and skins. The
+Lite version does not show skins yet and draws plain keys instead.
+
+<div align="center">
+
+<img src="docs/media/ti-demo.gif" width="760" alt="A TI-84 Plus draws a sine graph, an SR-50A works out a sine and a square root, and a TI-89 Titanium factors x squared minus 1">
+
+*TI-84 Plus, SR-50A and TI-89 Titanium*
+
+</div>
+
+| fx-991EX | fx-991CW | TI-84 Plus | SR-50A | TI-89 Titanium |
+|:---:|:---:|:---:|:---:|:---:|
+| <img src="docs/media/fx-991ex-integral.png" width="150" alt="fx-991EX showing an integral with the result 1/3"> | <img src="docs/media/fx-991cw-exact-root.png" width="150" alt="fx-991CW showing the square root of 8 as 2 times the square root of 2"> | <img src="docs/media/ti-84-plus-graph.png" width="150" alt="TI-84 Plus showing a sine graph"> | <img src="docs/media/sr-50a-square-root.png" width="150" alt="SR-50A showing 1.414213562"> | <img src="docs/media/ti-89-titanium-factor.png" width="150" alt="TI-89 Titanium showing a factored expression"> |
+
+<details>
+<summary><b>The catalog</b></summary>
+<br>
+
+**Casio ClassWiz CW**
+
+<img src="docs/media/catalog-casio-cw.png" alt="Catalog page with the Casio ClassWiz CW calculators">
+
+**Casio ClassWiz EX and X**
+
+<img src="docs/media/catalog-casio-ex.png" alt="Catalog page with the Casio ClassWiz EX and X calculators">
+
+**Texas Instruments graphing**
+
+<img src="docs/media/catalog-ti-graphing.png" alt="Catalog page with the Texas Instruments graphing calculators">
+
+</details>
+
+## Features
+
+- **Several at once.** Each calculator opens in its own window.
+- **Remembers everything.** Closing a calculator or the app saves its memory, and
+  opening it again continues from there. See [memory](docs/memory.md#saved-between-runs).
+- **Real size.** Shows a calculator as large as the real one, and **Fit** returns to
+  the size that fits the screen. Some heights are estimates. **Check** corrects the
+  scale with a bank card.
+- **Reset.** Choose Restart, or Erase memory, which deletes the saved memory at once.
+
+<details>
+<summary><b>Known limits</b></summary>
 
 - Casio graphing models start slowly the first time, up to about half a minute.
 - The multiplication key of a number pad does nothing.
 - A crash loses what happened since the calculator was opened.
 - Restarting a ClassPad returns to its last saved state.
 
-## Repository layout
+</details>
 
-| Path | Contents |
-|---|---|
-| `app/` | Desktop app, catalog and panels |
-| `crates/` | Processor, machine and panel crates |
-| `how-to/` | [Where images come from](how-to/SOURCES.md), [instructions for AI agents](how-to/AGENTS.md) and [accepted files](how-to/images.csv) |
-| `roms/` | Empty. Put your own images here, see [roms/README.md](roms/README.md) |
-| `skins/` | Plain skins drawn for this project |
-| `docs/` | [Calculator tests](docs/verification.md) and [memory use](docs/memory.md) |
-| `.github/workflows/` | Checks |
+## Run it
 
-## Run
+You need [Rust](https://rustup.rs). On Linux, also install the Wayland and X11
+development packages listed in [ci.yml](.github/workflows/ci.yml).
 
-1. Put an image at the path that `how-to/images.csv` gives for it, such as
-   `roms/ti-84-plus/guest.bin`.
+1. Put an image at the path that [images.csv](how-to/images.csv) gives for it, such
+   as `roms/ti-84-plus/guest.bin`.
 2. Start the app from the repository folder and choose that calculator:
 
-```sh
-cargo run --release
-```
+   ```sh
+   cargo run --release
+   ```
 
-A calculator without an image shows an error that names the missing file. This
-version draws plain keys. It does not show the pictures in `skins/` yet.
+A calculator without an image shows an error that names the missing file.
 
 To open one image directly:
 
@@ -61,30 +110,49 @@ To open one image directly:
 cargo run --release -- --firmware <path to the image>
 ```
 
-On Linux, install the Wayland and X11 development packages listed in
-[ci.yml](.github/workflows/ci.yml).
+## About the ROMs
 
-## Tests
+I collected and tested the ROM files myself. They are in my private
+`super-calculator` repository and are not part of this one, because the software in
+them belongs to the calculator makers.
+
+To use your own images:
+
+| Guide | What it tells you |
+|---|---|
+| [SOURCES.md](how-to/SOURCES.md) | Where images come from and who owns them |
+| [images.csv](how-to/images.csv) | The exact files the app accepts, with size and SHA-256 |
+| [AGENTS.md](how-to/AGENTS.md) | Instructions for AI agents |
+| [roms/README.md](roms/README.md) | Where to put the files |
+
+## Supported calculators
+
+| Family | Entries |
+|---|---:|
+| Casio scientific | 113 |
+| Casio graphing | 85 |
+| Casio ClassPad | 9 |
+| Texas Instruments | 85 |
+| HP | 47 |
+| Sinclair | 1 |
+| **Total** | **340** |
+
+Counted from `MODELS` in `app/src/catalog.rs`. The total includes two monochrome
+models behind the `mono` feature; the default catalog has 338.
+
+## Inside the repository
+
+| Path | Contents |
+|---|---|
+| `app/` | Desktop app, catalog and panels |
+| `crates/` | Processor, machine and panel crates |
+| `how-to/` | Guides and the list of accepted files |
+| `roms/` | Empty, for your own images |
+| `skins/` | Plain skins drawn for this project |
+| `docs/` | [Calculator tests](docs/verification.md), [memory use](docs/memory.md) and the pictures on this page |
 
 The checks on GitHub cover the code that needs no image. The calculator tests in
 `app/src/verify` need the images, and fail without them.
-
-## Supported families
-
-Counted from the entries in `MODELS` in `app/src/catalog.rs`.
-
-| Family | Entries |
-|---|---|
-| Casio scientific | 113 |
-| Casio graphing | 85 |
-| ClassPad | 9 |
-| HP | 47 |
-| TI | 85 |
-| Sinclair | 1 |
-| Total | 340 |
-
-The total includes the two monochrome models behind the `mono` feature; the
-default catalog has 338.
 
 ## Contributing
 
@@ -92,15 +160,12 @@ Do not add ROMs, OS files, firmware or pictures taken from them, or links to
 unofficial copies of them. `.gitignore` leaves `roms/` out, and the checks on
 GitHub fail if a file appears there.
 
-## Licence
-
-GPL-3.0-or-later, see [LICENSE](LICENSE), because the processor in
-`crates/u8-cpu` is ported from a GPL program. `crates/ti-evo/vendor` is under the
-[MIT licence](crates/ti-evo/vendor/LICENSE).
-
-If something here belongs to you and should not be here, please open an issue.
-
 ## Credits
+
+This project builds on the work of many emulator authors.
+
+<details>
+<summary><b>Projects used and followed</b></summary>
 
 - `crates/u8-cpu` is ported from SimU8 (GPL-3.0-or-later). Parts of
   `crates/ex-machine` derive from SimU8 and follow CasioEmu and CasioEmuMsvc
@@ -115,3 +180,17 @@ If something here belongs to you and should not be here, please open an issue.
 - `crates/ti-evo/vendor` is ti84evo-emu by Conner (MIT).
 - `crates/mono`, enabled by the `mono` feature, links Unicorn (GPL-2.0) through
   `unicorn-engine`.
+
+</details>
+
+## Licence
+
+The code is GPL-3.0-or-later, see [LICENSE](LICENSE), because the processor in
+`crates/u8-cpu` is ported from a GPL program. `crates/ti-evo/vendor` is under the
+[MIT licence](crates/ti-evo/vendor/LICENSE).
+
+This is an independent project. It is not affiliated with or endorsed by Casio, HP,
+Texas Instruments or Sinclair. Product names, logos and the calculator designs in
+the screenshots belong to their owners and are shown only to say which calculators
+the app emulates. If something here belongs to you and should not be here, please
+open an issue.
