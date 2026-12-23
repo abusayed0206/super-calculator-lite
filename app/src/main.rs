@@ -18,6 +18,8 @@ mod theme;
 #[cfg(web)]
 mod web;
 use catalog::{Model, Profile, MODELS};
+#[cfg(all(not(web), any(faces, test)))]
+use eframe::icon_data::from_png_bytes as decode_png;
 use ex_machine::Machine;
 use live::{Input, Live};
 #[cfg(not(web))]
@@ -28,7 +30,7 @@ use std::{
     path::{Path, PathBuf},
 };
 #[cfg(web)]
-use web::fs;
+use web::{decode_png, fs};
 use web_time::{Duration, Instant};
 
 fn search_text(s: &str) -> String {
@@ -57,8 +59,7 @@ const DEFAULT_FIRMWARE: &str = "roms/fx-991ex/guest.bin";
 
 #[cfg(any(faces, test))]
 fn face_image(model: &Model, png: &[u8]) -> Result<ColorImage, String> {
-    let mut image = eframe::icon_data::from_png_bytes(png)
-        .map_err(|e| format!("Invalid {} face: {e}", model.name))?;
+    let mut image = decode_png(png).map_err(|e| format!("Invalid {} face: {e}", model.name))?;
     let panel_size = model.size().map(|n| n as usize);
     if matches!(
         (panel_size, image.width, image.height),
@@ -763,7 +764,7 @@ impl SuperCalculator {
     fn thumb(&self, ctx: &egui::Context, index: usize) -> Option<TextureHandle> {
         let path = format!("thumbs/{}.png", MODELS[index].face_id());
         web::picture(ctx, path, |png| {
-            let image = eframe::icon_data::from_png_bytes(png).map_err(|e| e.to_string())?;
+            let image = web::decode_png(png).map_err(|e| e.to_string())?;
             let size = [image.width as usize, image.height as usize];
             Ok(ColorImage::from_rgba_unmultiplied(size, &image.rgba))
         })
@@ -1838,6 +1839,7 @@ impl SuperCalculator {
     }
 }
 
+#[cfg(not(web))]
 fn app_icon() -> std::sync::Arc<egui::IconData> {
     static ICON: std::sync::OnceLock<std::sync::Arc<egui::IconData>> = std::sync::OnceLock::new();
     ICON.get_or_init(|| {

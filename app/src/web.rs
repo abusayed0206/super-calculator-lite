@@ -63,6 +63,15 @@ fn text(error: JsValue) -> String {
         .unwrap_or_else(|| format!("Unexpected error: {error:?}"))
 }
 
+pub fn decode_png(png: &[u8]) -> image::ImageResult<egui::IconData> {
+    let image = image::load_from_memory_with_format(png, image::ImageFormat::Png)?.into_rgba8();
+    Ok(egui::IconData {
+        width: image.width(),
+        height: image.height(),
+        rgba: image.into_raw(),
+    })
+}
+
 /// The parts of `std::fs` that the app uses, on the browser's storage.
 pub mod fs {
     use super::*;
