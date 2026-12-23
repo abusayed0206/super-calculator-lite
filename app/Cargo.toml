@@ -22,12 +22,22 @@ plus-machine = { path = "../crates/plus" }
 mono-panel = { path = "../crates/mono-panel", optional = true }
 color-machine = { path = "../crates/color" }
 state = { path = "../crates/state" }
+web-time = "1.1"
 mono-lcd = { path = "../crates/mono", optional = true }
 
 # Direct3D 12 is the native renderer on Windows; Linux uses OpenGL.
 [target.'cfg(windows)'.dependencies]
 eframe = { version = "0.31", default-features = false, features = ["wgpu"] }
 wgpu = { version = "24", default-features = false, features = ["dx12"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys = "0.3"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = ["console", "Document", "Element", "HtmlCanvasElement", "Window"] }
+# Used by dependencies, which need these features to get random numbers in a browser.
+getrandom_02 = { package = "getrandom", version = "0.2", features = ["js"] }
+getrandom_04 = { package = "getrandom", version = "0.4", features = ["wasm_js"] }
 
 [target.'cfg(not(windows))'.dependencies]
 eframe = { version = "0.31", default-features = false, features = ["glow", "x11", "wayland"] }

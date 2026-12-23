@@ -1,0 +1,67 @@
+name: Web
+
+on:
+  push:
+    branches: [web]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup target add wasm32-unknown-unknown
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            ~/.cargo/bin/wasm-bindgen
+            target
+          key: web-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}-${{ github.run_id }}
+          restore-keys: web-${{ runner.os }}-
+      - name: Build the app
+        env:
+          # Large machines are built on the stack.
+          RUSTFLAGS: -D warnings -C target-feature=+simd128,+bulk-memory -C link-arg=-zstack-size=16777216
+        run: cargo build --locked --release -p super-calculator --target wasm32-unknown-unknown
+      - name: Install wasm-bindgen
+        run: |
+          version=$(sed -n '/^name = "wasm-bindgen"$/{n;s/version = "\(.*\)"/\1/p}' Cargo.lock)
+          wasm-bindgen --version 2>/dev/null | grep -qF "$version" \
+            || cargo install wasm-bindgen-cli --version "$version" --locked --force
+      - name: Assemble the site
+        run: |
+          mkdir -p target/web
+          wasm-bindgen --target web --no-typescript --out-name app --out-dir target/web \
+            target/wasm32-unknown-unknown/release/super-calculator.wasm
+          cp app/web/{index.html,worker.js,_headers} app/assets/icon.png target/web/
+      - name: Install Linux packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pkg-config libwayland-dev \
+            libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev
+      - name: Make the catalog pictures
+        run: cargo test --locked --release -p super-calculator web_thumbnails -- --ignored
+      - run: ls -l target/web && du -sh target/web/thumbs
+      # The images are not in this repository, so the site is not complete yet.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web
+          path: target/web
+          include-hidden-files: true
+          retention-days: 7

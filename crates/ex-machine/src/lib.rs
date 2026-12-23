@@ -1,7 +1,7 @@
 // Standalone ClassWiz guest machine, cross-checked against CasioEmu (GPL-3.0).
 
 use std::collections::VecDeque;
-use std::time::{Duration, Instant};
+use web_time::{Duration, Instant};
 use u8_cpu::{Bus, Cpu};
 
 mod bcd;

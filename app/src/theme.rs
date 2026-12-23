@@ -71,7 +71,7 @@ pub fn strong(text: impl Into<String>, size: f32) -> RichText {
 }
 
 pub fn install(ctx: &egui::Context) {
-    #[cfg(windows)]
+    #[cfg(any(windows, web))]
     install_fonts(ctx);
     for (theme, p) in [(Theme::Dark, &DARK), (Theme::Light, &LIGHT)] {
         ctx.set_visuals_of(theme, visuals(theme, p));
@@ -93,16 +93,27 @@ pub fn install(ctx: &egui::Context) {
 
 /// Windows ships these fonts, so the app loads them instead of embedding copies.
 #[cfg(windows)]
+fn font(file: &str) -> Option<Vec<u8>> {
+    let folder = std::path::PathBuf::from(std::env::var_os("WINDIR")?).join("Fonts");
+    std::fs::read(folder.join(file)).ok()
+}
+
+/// Selawik has the measurements of Segoe UI and may be embedded.
+#[cfg(web)]
+fn font(file: &str) -> Option<Vec<u8>> {
+    Some(match file {
+        "segoeui.ttf" => include_bytes!("../assets/fonts/selawk.ttf").to_vec(),
+        _ => include_bytes!("../assets/fonts/selawksb.ttf").to_vec(),
+    })
+}
+
+#[cfg(any(windows, web))]
 fn install_fonts(ctx: &egui::Context) {
     use egui::{FontData, FontDefinitions};
-    let Some(folder) = std::env::var_os("WINDIR").map(|w| std::path::Path::new(&w).join("Fonts"))
-    else {
-        return;
-    };
     let mut fonts = FontDefinitions::default();
     let fallback = fonts.families[&FontFamily::Proportional].clone();
     let mut add = |file: &str, family: FontFamily| {
-        let Ok(bytes) = std::fs::read(folder.join(file)) else {
+        let Some(bytes) = font(file) else {
             return false;
         };
         fonts

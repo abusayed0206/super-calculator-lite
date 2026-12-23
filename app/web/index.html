@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Super Calculator</title>
+<link rel="icon" href="/icon.png">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #202020; color: #fff; font: 14px system-ui, sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; outline: none; touch-action: none; }
+  #status { position: fixed; inset: 0; display: grid; place-content: center; padding: 24px; text-align: center; }
+  @media (prefers-color-scheme: light) { html, body { background: #f3f3f3; color: #1b1b1b; } }
+</style>
+</head>
+<body>
+<canvas id="app"></canvas>
+<div id="status" role="status">Loading Super Calculator…</div>
+<script type="module">
+  const status = document.getElementById('status');
+  try {
+    const { default: init, start } = await import('./app.js');
+    await init();
+    await start();
+    status.remove();
+  } catch (e) {
+    status.textContent = `Super Calculator could not start: ${e?.message ?? e}`;
+    throw e;
+  }
+</script>
+</body>
+</html>

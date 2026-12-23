@@ -9,6 +9,9 @@ pub fn folder() -> Option<PathBuf> {
     if cfg!(test) {
         return None;
     }
+    if cfg!(web) {
+        return Some(PathBuf::new());
+    }
     env::var_os("LOCALAPPDATA")
         .or_else(|| env::var_os("XDG_CONFIG_HOME"))
         .map(PathBuf::from)
@@ -48,6 +51,15 @@ pub struct Keep {
 impl Keep {
     pub fn save(&self, session: &mut Session) {
         let data = self.fresh.save(session);
+        // The browser stores a file as a whole.
+        #[cfg(web)]
+        let _ = fs::write(&self.path, &data);
+        #[cfg(not(web))]
+        self.write(data);
+    }
+
+    #[cfg(not(web))]
+    fn write(&self, data: Vec<u8>) {
         // Write beside the old file, so that a crash cannot leave half a file.
         let new = self.path.with_extension("new");
         let folder = self.path.parent().unwrap_or(Path::new("."));

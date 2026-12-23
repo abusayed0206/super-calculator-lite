@@ -194,6 +194,12 @@ impl Chooser {
         }
     }
 
+    /// The model whose versions are shown.
+    #[cfg(web)]
+    pub(super) fn pending(&self) -> Option<usize> {
+        self.pending
+    }
+
     fn remember(&mut self, i: usize) {
         let g = self
             .groups
@@ -440,11 +446,14 @@ impl SuperCalculator {
             .clone();
         // Keys act on the page unless Tab has moved to a control.
         let free = ui.memory(|m| m.focused().is_none());
+        // In a browser an open calculator shares the page and gets the keys.
+        let own = cfg!(not(web)) || self.windows.is_empty();
+        let free = free && own;
         let (mut back, mut open, step) = ui.input(|input| {
             let pressed = |key| free && input.key_pressed(key);
             let step = i32::from(pressed(EKey::ArrowDown)) - i32::from(pressed(EKey::ArrowUp));
             (
-                input.key_pressed(EKey::Escape),
+                own && input.key_pressed(EKey::Escape),
                 pressed(EKey::Enter),
                 step as isize,
             )
@@ -592,8 +601,8 @@ impl SuperCalculator {
         let mut left = rect.left();
         if picture {
             let area = rect.with_max_x(left + 52.);
-            let thumb = self.faces.get(index).and_then(Option::as_ref);
-            paint_face(ui, thumb, m, area);
+            let thumb = self.thumb(ui.ctx(), index);
+            paint_face(ui, thumb.as_ref(), m, area);
             left = area.right() + 12.;
         }
         let right = rect.right() - if verified { 76. } else { 0. };
@@ -727,7 +736,7 @@ impl SuperCalculator {
                 });
             self.search_box(ui, width);
         }
-        #[cfg(not(feature = "bundled"))]
+        #[cfg(not(faces))]
         ui.collapsing("Open guest file", |ui| {
             ui.horizontal(|ui| {
                 let path = ui.add(
@@ -855,8 +864,8 @@ impl SuperCalculator {
         focus_ring(ui, &response);
         let inner = rect.shrink(12.);
         let picture = inner.with_max_y(inner.top() + FACE_HEIGHT);
-        let face = self.faces.get(i).and_then(Option::as_ref);
-        paint_face(ui, face, m, picture);
+        let face = self.thumb(ui.ctx(), i);
+        paint_face(ui, face.as_ref(), m, picture);
         let mut y = picture.bottom() + 8.;
         if skin(m).is_some_and(|(tag, _)| tag.starts_with("Recreated")) {
             let font = FontId::proportional(11.);
