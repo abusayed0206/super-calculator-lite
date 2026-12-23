@@ -1237,7 +1237,7 @@ impl SuperCalculator {
         let body = Rect::from_min_size(origin, Vec2::from(model.size()) * scale);
         // Register the exact panel rect for hit-testing/clipping;
         // press/release itself is tracked from raw pointer state below.
-        let _ = ui.interact(
+        let response = ui.interact(
             body,
             ui.id().with("calculator-panel"),
             Sense::click_and_drag(),
@@ -1254,11 +1254,9 @@ impl SuperCalculator {
         });
         if cfg!(web) {
             // Windows in a page can cover each other.
-            let layer = ui.layer_id();
-            let own = |pos: &Pos2| ui.ctx().layer_id_at(*pos) == Some(layer);
-            pressed_at = pressed_at.filter(own);
-            primary_active &= pressed_at.is_some();
-            pointer_pos = pointer_pos.filter(|pos| primary_active || own(pos));
+            primary_active &= response.is_pointer_button_down_on() || response.clicked();
+            pressed_at = pressed_at.filter(|_| primary_active);
+            pointer_pos = pointer_pos.filter(|_| primary_active || response.contains_pointer());
         }
         let key_at = |pos: Option<Pos2>| {
             pos.filter(|&pos| body.contains(pos) && avail.contains(pos))
@@ -1914,7 +1912,7 @@ fn main() {
     }
 }
 
-#[cfg(test)]
+#[cfg(any(test, feature = "check"))]
 mod verify;
 
 #[cfg(test)]

@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Checks</title>
+<pre id="out">Running…</pre>
+<script type="module">
+  // Runs the calculator checks in the browser. Needs a build with --features check.
+  // ?only=text limits it to ids that contain the text, ?jobs=n sets the number of workers.
+  import init, { models } from './app.js';
+  await init();
+  const q = new URLSearchParams(location.search);
+  const ids = models().map((id, i) => [i, id]);
+  const seen = new Set();
+  const queue = ids.filter(([, id]) => id.includes(q.get('only') ?? '') && !seen.has(id) && seen.add(id));
+  const total = queue.length;
+  const results = (window.results = []);
+  const code = `import init, { check } from '${location.origin}/app.js';
+    onmessage = async ({ data: [i, id] }) => {
+      const t = performance.now();
+      let r;
+      try {
+        await init();
+        const guest = new Uint8Array(await (await fetch('${location.origin}/roms/' + id + '/guest.bin')).arrayBuffer());
+        r = check(i, guest);
+      } catch (e) { r = id + ',0,crash: ' + e; }
+      postMessage({ result: r, seconds: (performance.now() - t) / 1000 });
+    };`;
+  const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+  function next() {
+    const job = queue.shift();
+    if (!job) return;
+    const worker = new Worker(url, { type: 'module' });
+    worker.onmessage = ({ data }) => {
+      if (!data.result) return;
+      worker.terminate();
+      const [id, passed, ...failed] = data.result.split(',');
+      results.push({ id, passed: +passed, failed: failed.join(','), seconds: data.seconds });
+      const bad = results.filter((r) => r.failed);
+      window.done = results.length === total;
+      out.textContent = `${results.length} of ${total}, ${bad.length} failed\n` + bad.map((r) => `${r.id}: ${r.failed}`).join('\n');
+      next();
+    };
+    worker.postMessage(job);
+  }
+  for (let i = 0; i < (q.get('jobs') ?? Math.max(1, navigator.hardwareConcurrency - 2)); i++) next();
+</script>

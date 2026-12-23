@@ -5,6 +5,8 @@ edition = "2021"
 
 [features]
 bundled = []
+# The calculator checks as a function of the browser build. See app/web/check.html.
+check = []
 mono = ["dep:mono-lcd", "dep:mono-panel", "mono-lcd/unicorn-engine"]
 
 [dependencies]

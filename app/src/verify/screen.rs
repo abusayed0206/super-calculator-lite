@@ -99,6 +99,9 @@ impl Screen {
 
     pub fn save(&self, name: &str) {
         let pixels: Vec<u8> = self.ink.iter().map(|&i| if i { 0 } else { 255 }).collect();
+        if cfg!(web) {
+            return;
+        }
         std::fs::create_dir_all(FOLDER).unwrap();
         let name = name.replace(['/', ' '], "_");
         image::GrayImage::from_raw(self.w as u32, self.h as u32, pixels)
@@ -110,6 +113,9 @@ impl Screen {
 
 /// Save a ClassPad display in its own colors.
 pub fn save_picture(name: &str, lcd: &[u8]) {
+    if cfg!(web) {
+        return;
+    }
     std::fs::create_dir_all(FOLDER).unwrap();
     let path = format!("{FOLDER}/{name}.png");
     if lcd.len() == 160 * 240 {

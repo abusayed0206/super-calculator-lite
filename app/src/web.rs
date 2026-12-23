@@ -424,6 +424,23 @@ pub fn run_calculator(index: usize, guest: Vec<u8>, saved: Option<Vec<u8>>, ring
     live::run(|| saves::open(index, saves::path(index)), &inbox, out);
 }
 
+/// Runs the automatic checks of one model in a worker.
+#[cfg(feature = "check")]
+#[wasm_bindgen]
+pub fn check(index: usize, guest: Vec<u8>) -> String {
+    report_panics();
+    WORKER.set(true);
+    DISK.with_borrow_mut(|d| d.insert(guest_path(index), guest));
+    verify::summary(index)
+}
+
+/// The ids of all models, in order.
+#[cfg(feature = "check")]
+#[wasm_bindgen]
+pub fn models() -> Vec<String> {
+    MODELS.iter().map(|m| m.id.to_owned()).collect()
+}
+
 #[wasm_bindgen]
 pub async fn start() -> Result<(), JsValue> {
     let files = js_sys::Array::from(&settings().await);
