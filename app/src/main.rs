@@ -675,6 +675,9 @@ struct SuperCalculator {
     real_size: bool,
     /// Something was pressed since it was last saved.
     used: bool,
+    /// What the progress bar shows, and since when.
+    #[cfg(web)]
+    step: Option<(String, Instant)>,
     /// The calculator of this browser tab. The catalog has none.
     #[cfg(web)]
     only: Option<usize>,
@@ -1326,7 +1329,8 @@ impl SuperCalculator {
         let starting = matches!(&self.machine, Some(Session::Live(live)) if !live.ready());
         if starting {
             painter.rect_filled(lcd, 0., LCD_BG);
-            if self.error.is_none() {
+            // A page shows a progress bar instead.
+            if cfg!(not(web)) && self.error.is_none() {
                 let font = FontId::proportional((lcd.width() * 0.07).clamp(11., 20.));
                 painter.text(
                     lcd.center(),
@@ -1372,6 +1376,18 @@ impl SuperCalculator {
                 }
             }
             painter.image(texture.id(), display, source, Color32::WHITE);
+        }
+
+        #[cfg(web)]
+        if let (Some(Session::Live(live)), None) = (&self.machine, &self.error) {
+            if let Some(done) = live.starting() {
+                // In the middle of an empty display, below what a starting one shows.
+                let size = Vec2::new(lcd.width() * 0.86, (lcd.height() * 0.12).clamp(20., 28.));
+                let bottom =
+                    lcd.center_bottom() - Vec2::new(0., size.y * 0.5 + lcd.height() * 0.03);
+                let center = if starting { lcd.center() } else { bottom };
+                self.progress_bar(ui, Rect::from_center_size(center, size), "Starting", done);
+            }
         }
 
         for (i, key) in model.keys().iter().enumerate() {
@@ -1786,14 +1802,60 @@ impl SuperCalculator {
                 }
                 self.show_error(ui, "Could not open the calculator.");
                 if self.error.is_none() {
-                    ui.centered_and_justified(|ui| {
-                        ui.label(format!("Opening {}…", chooser::title(model)))
-                    });
+                    let size = Vec2::new(ui.available_width().min(320.), 28.);
+                    let bar = Rect::from_center_size(ui.max_rect().center(), size);
+                    let label = format!("Loading {}", chooser::title(model));
+                    self.progress_bar(ui, bar, &label, web::download_progress());
                 }
             });
         if let Some(wake) = self.wake {
             ctx.request_repaint_after(wake);
         }
+    }
+
+    /// A bar with the percentage and the time left, or a moving one when that is unknown.
+    fn progress_bar(&mut self, ui: &mut egui::Ui, rect: Rect, label: &str, done: Option<f32>) {
+        let (step, since) = self
+            .step
+            .take()
+            .filter(|(step, _)| step == label)
+            .unwrap_or_else(|| (label.to_owned(), Instant::now()));
+        let spent = since.elapsed().as_secs_f32();
+        self.step = Some((step, since));
+        let mut text = format!("{label}…");
+        if let Some(done) = done {
+            text = format!("{label} {:.0}%", done * 100.);
+            // The first moments say little about the rest.
+            if done > 0.05 && spent > 0.5 {
+                let left = (spent / done * (1. - done)).ceil().max(1.);
+                text += &format!(", about {left:.0} s left");
+            }
+        }
+        let p = theme::palette(ui.visuals());
+        ui.painter().rect_filled(rect, 4., p.layer);
+        let share = done.unwrap_or(ui.input(|i| (i.time * 0.6).fract()) as f32);
+        let filled = match done {
+            Some(_) => {
+                Rect::from_min_size(rect.min, Vec2::new(rect.width() * share, rect.height()))
+            }
+            // A block that moves from left to right.
+            None => {
+                let left = rect.left() + rect.width() * 0.75 * share;
+                Rect::from_min_size(
+                    Pos2::new(left, rect.top()),
+                    Vec2::new(rect.width() * 0.25, rect.height()),
+                )
+            }
+        };
+        ui.painter()
+            .rect_filled(filled, 4., p.accent.gamma_multiply(0.55));
+        let edge = egui::Stroke::new(1_f32, p.stroke);
+        ui.painter()
+            .rect_stroke(rect, 4., edge, egui::StrokeKind::Inside);
+        let font = FontId::proportional((rect.width() * 0.055).clamp(10., 14.));
+        ui.painter()
+            .text(rect.center(), Align2::CENTER_CENTER, text, font, p.text);
+        ui.ctx().request_repaint();
     }
 
     /// Save what was used since the last time. A closed tab gives no other chance.

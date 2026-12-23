@@ -66,7 +66,24 @@ export async function download(path) {
     throw 'Could not load the calculator. Check the connection, or reload the page to sign in again.';
   }
   if (!response.ok) throw `Could not load ${path} (${response.status}).`;
-  return new Uint8Array(await response.arrayBuffer());
+  const parts = [];
+  received = 0;
+  expected = Number(response.headers.get('content-length')) || 0;
+  for (const reader = response.body.getReader(); ; ) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value);
+    received += value.length;
+  }
+  return new Uint8Array(await new Blob(parts).arrayBuffer());
+}
+
+let received = 0;
+let expected = 0;
+
+/** The share of the newest download that has arrived, or -1 when its size is unknown. */
+export function downloaded() {
+  return expected ? Math.min(received / expected, 1) : -1;
 }
 
 /** One tab per calculator: the name finds a tab that is already open. */

@@ -42,6 +42,9 @@ pub struct Shared {
     /// Inputs sent, and inputs the calculator has finished with.
     pub sent: u64,
     pub done: Option<u64>,
+    /// How far the start is, from 0 to 1.
+    #[cfg(web)]
+    pub progress: Option<f32>,
 }
 
 /// Why a calculator stopped running.
@@ -458,6 +461,8 @@ fn timed<M: Timed + ?Sized>(
         }
         let settled = started >= boot && keys.queue.is_empty() && idle >= 100 * MS;
         if out.due() {
+            #[cfg(web)]
+            out.progress(started as f32 / boot as f32);
             out.show(m.picture());
             if settled {
                 out.finish(*inputs);

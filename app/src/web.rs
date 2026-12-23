@@ -19,6 +19,7 @@ extern "C" {
     async fn settings() -> JsValue;
     #[wasm_bindgen(catch)]
     async fn download(path: &str) -> Result<JsValue, JsValue>;
+    fn downloaded() -> f32;
     fn leaving(save: &JsValue);
     fn show_tab(address: &str) -> bool;
     fn this_tab() -> String;
@@ -48,6 +49,7 @@ const PICTURE: u32 = 0;
 const DONE: u32 = 1;
 const ERROR: u32 = 2;
 const SAVED: u32 = 3;
+const PROGRESS: u32 = 5;
 
 thread_local! {
     /// Files of the open calculators, and the settings.
@@ -156,6 +158,11 @@ fn load(ctx: &egui::Context, index: usize) {
         READY.set(Some(result));
         ctx.request_repaint();
     });
+}
+
+/// How much of the image has arrived, if its size is known.
+pub fn download_progress() -> Option<f32> {
+    Some(downloaded()).filter(|&d| d >= 0.)
 }
 
 pub fn ready() -> Option<Result<(), String>> {
@@ -268,6 +275,7 @@ impl Live {
                 }
                 DONE => s.done = Some(u64::from(a)),
                 ERROR => s.error = Some(text(data)),
+                PROGRESS => s.progress = Some(a as f32 / 1000.),
                 SAVED => {
                     let saved = js_sys::Uint8Array::new(&data).to_vec();
                     DISK.with_borrow_mut(|d| d.insert(state_path(index), saved));
@@ -325,6 +333,15 @@ impl Live {
     pub fn ready(&self) -> bool {
         self.shared.borrow().ready
     }
+
+    /// While it starts: how far it is, if that is known.
+    pub fn starting(&self) -> Option<Option<f32>> {
+        let shared = self.shared.borrow();
+        match shared.progress {
+            None => (!shared.ready).then_some(None),
+            Some(done) => (done < 1.).then_some(Some(done)),
+        }
+    }
 }
 
 impl Drop for Live {
@@ -340,9 +357,19 @@ pub struct Output {
     last: Vec<u8>,
     next: Instant,
     done: Option<u64>,
+    progress: u32,
 }
 
 impl Output {
+    /// Report how far the start is, from 0 to 1.
+    pub fn progress(&mut self, share: f32) {
+        let thousandths = (share.min(1.) * 1000.) as u32;
+        if self.progress != thousandths {
+            self.progress = thousandths;
+            post(PROGRESS, &JsValue::NULL, thousandths, 0, 0);
+        }
+    }
+
     pub fn show(&mut self, (size, pixels, options): Picture) {
         if pixels == self.last {
             return;
@@ -419,6 +446,7 @@ pub fn run_calculator(index: usize, guest: Vec<u8>, saved: Option<Vec<u8>>, ring
         last: Vec::new(),
         next: Instant::now(),
         done: None,
+        progress: 0,
     };
     let inbox = Receiver(std::marker::PhantomData);
     live::run(|| saves::open(index, saves::path(index)), &inbox, out);
