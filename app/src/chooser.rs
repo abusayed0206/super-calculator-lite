@@ -714,6 +714,8 @@ impl SuperCalculator {
                 ui.label(strong(heading, size));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     self.search_box(ui, 260.);
+                    #[cfg(web)]
+                    web::window_switch(ui);
                 });
             });
         } else {
@@ -732,6 +734,8 @@ impl SuperCalculator {
                     }
                 });
             self.search_box(ui, width);
+            #[cfg(web)]
+            ui.horizontal(web::window_switch);
         }
         #[cfg(not(faces))]
         ui.collapsing("Open guest file", |ui| {

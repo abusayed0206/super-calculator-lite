@@ -5,7 +5,7 @@ does not have:
 
 | Desktop | Browser |
 |---|---|
-| Calculator windows | One tab per calculator, `/?open=<id>` |
+| Calculator windows | One tab or window per calculator, `/?open=<id>` |
 | Threads of the slow models | Web workers, which need the headers in `app/web/_headers` |
 | Images and faces in the app | Loaded from `/roms/` when a calculator is opened |
 | Saved memory on disk | IndexedDB of that browser |

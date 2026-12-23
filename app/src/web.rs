@@ -21,7 +21,9 @@ extern "C" {
     async fn download(path: &str) -> Result<JsValue, JsValue>;
     fn downloaded() -> f32;
     fn leaving(save: &JsValue);
-    fn show_tab(address: &str) -> bool;
+    fn show_tab(address: &str, width: f32, height: f32) -> bool;
+    fn room() -> Vec<f32>;
+    pub fn resize(width: f32, height: f32);
     fn this_tab() -> String;
 
     type Calculator;
@@ -178,11 +180,48 @@ fn address(index: usize) -> String {
     }
 }
 
-/// Open a model in its own tab, or go to that tab.
-pub fn open_tab(index: usize) -> Result<(), String> {
-    show_tab(&address(index))
+/// Whether calculators open in windows instead of tabs, kept between visits.
+pub fn in_windows(ctx: &egui::Context) -> bool {
+    ctx.data_mut(|d| *d.get_persisted_mut_or(egui::Id::new("open in windows"), false))
+}
+
+/// The switch between tabs and windows.
+pub fn window_switch(ui: &mut egui::Ui) {
+    let before = in_windows(ui.ctx());
+    let mut windows = before;
+    ui.selectable_value(&mut windows, true, "Window")
+        .on_hover_text("Open calculators in windows of their usual size.");
+    ui.selectable_value(&mut windows, false, "Tab")
+        .on_hover_text("Open calculators in browser tabs.");
+    if windows != before {
+        ui.data_mut(|d| d.insert_persisted(egui::Id::new("open in windows"), windows));
+    }
+}
+
+/// The same size as a new window has on the desktop.
+pub fn page_size(ctx: &egui::Context, index: usize, real_size: bool) -> Vec2 {
+    let model = &MODELS[index];
+    let [w, h] = model.size();
+    let points_per_mm = points_per_mm(ctx, ctx.pixels_per_point());
+    let real = Vec2::new(w, h) * (model.height_mm() * points_per_mm / h);
+    let screen = room();
+    let bar = SuperCalculator::BAR;
+    let space = Vec2::new(screen[0], screen[1]) - Vec2::new(40., 90. + bar);
+    window_size(real, space, real_size) + Vec2::new(0., bar)
+}
+
+/// Open a model in its own tab or window, or go to the one it has.
+pub fn open_tab(ctx: &egui::Context, index: usize) -> Result<(), String> {
+    let size = if in_windows(ctx) {
+        page_size(ctx, index, false)
+    } else {
+        Vec2::ZERO
+    };
+    show_tab(&address(index), size.x, size.y)
         .then_some(())
-        .ok_or_else(|| "The browser blocked the new tab. Allow pop-ups for this page.".into())
+        .ok_or_else(|| {
+            "The browser blocked the new tab or window. Allow pop-ups for this page.".into()
+        })
 }
 
 /// A picture from the server, once it is there.

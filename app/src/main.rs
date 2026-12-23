@@ -1567,10 +1567,10 @@ impl SuperCalculator {
 
     /// Open a model in its own window, or bring that window to the front.
     fn open_window(&mut self, ctx: &egui::Context, index: usize) {
-        // In a browser a calculator has its own tab.
+        // In a browser a calculator has its own tab or window.
         #[cfg(web)]
         {
-            self.error = web::open_tab(index).err();
+            self.error = web::open_tab(ctx, index).err();
         }
         #[cfg(not(web))]
         {
@@ -1797,7 +1797,12 @@ impl SuperCalculator {
             .frame(egui::Frame::NONE.fill(p.base))
             .show(ctx, |ui| {
                 if self.machine.is_some() {
+                    let was = self.real_size;
                     self.contents(ui, real, points_per_mm);
+                    if was != self.real_size {
+                        let size = web::page_size(ctx, index, self.real_size);
+                        web::resize(size.x, size.y);
+                    }
                     return;
                 }
                 self.show_error(ui, "Could not open the calculator.");

@@ -86,13 +86,29 @@ export function downloaded() {
   return expected ? Math.min(received / expected, 1) : -1;
 }
 
-/** One tab per calculator: the name finds a tab that is already open. */
-export function show_tab(address) {
-  // Without an address, an open tab is found but not loaded again.
-  const tab = window.open('', address);
+/** The space for windows on this screen. */
+export function room() {
+  return new Float32Array([screen.availWidth, screen.availHeight]);
+}
+
+/**
+ * One tab or window per calculator: the name finds one that is already open.
+ * With a size it is a window of its own, in the middle of the screen.
+ */
+export function show_tab(address, width, height) {
+  const left = Math.round((screen.availLeft ?? 0) + (screen.availWidth - width) / 2);
+  const top = Math.round((screen.availTop ?? 0) + Math.max(screen.availHeight - height - 60, 0) / 2);
+  const place = `popup,width=${Math.round(width)},height=${Math.round(height)},left=${left},top=${top}`;
+  // Without an address, an open one is found but not loaded again.
+  const tab = window.open('', address, width ? place : undefined);
   if (tab?.location.href === 'about:blank') tab.location = address;
   tab?.focus();
   return !!tab;
+}
+
+/** Browsers only do this in a window that the page opened. */
+export function resize(width, height) {
+  window.resizeTo(width + outerWidth - innerWidth, height + outerHeight - innerHeight);
 }
 
 export function this_tab() {
