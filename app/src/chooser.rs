@@ -200,6 +200,11 @@ impl Chooser {
         self.pending
     }
 
+    #[cfg(web)]
+    pub(super) fn set_pending(&mut self, model: Option<usize>) {
+        self.pending = model;
+    }
+
     fn remember(&mut self, i: usize) {
         let g = self
             .groups

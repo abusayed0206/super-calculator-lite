@@ -2,6 +2,7 @@
 
 const CLOSE = 4 << 28;
 const RING = 4096;
+const HIDDEN = RING + 1;
 
 let database;
 function files() {
@@ -117,8 +118,56 @@ export function this_tab() {
 
 /** Calls back when the page may be about to go away. */
 export function leaving(save) {
-  document.addEventListener('visibilitychange', () => document.hidden && save());
+  let lost = false;
+  const reload = () => writes.then(() => location.reload());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) save();
+    else if (lost) reload();
+  });
   addEventListener('pagehide', () => save());
+  // Phones drop the graphics of hidden tabs, and the app cannot draw again after that.
+  // A new page continues from the saved memory.
+  document.getElementById('app').addEventListener('webglcontextlost', () => {
+    lost = true;
+    if (document.hidden) return;
+    // Right after a start it would only happen again.
+    if (performance.now() < 5000) {
+      document.body.textContent = 'The browser stopped the graphics. Reload the page to continue.';
+      return;
+    }
+    save();
+    // Workers need a moment to hand over their memory.
+    setTimeout(reload, 1000);
+  });
+}
+
+// The version page is a step in the browser's history, so that Back leaves it and not the site.
+// A reloaded page also starts there.
+let moved = true;
+
+export function on_move(callback) {
+  addEventListener('popstate', () => {
+    moved = true;
+    callback();
+  });
+}
+
+/** Whether the user went back or forward since the last call. */
+export function has_moved() {
+  const result = moved;
+  moved = false;
+  return result;
+}
+
+/** The model whose versions the current step shows, or -1. */
+export function step() {
+  return history.state?.versions ?? -1;
+}
+
+export function set_step(versions) {
+  if (versions < 0) history.back();
+  else if (step() < 0) history.pushState({ versions }, '');
+  else history.replaceState({ versions }, '');
 }
 
 /** The page's side of a calculator that runs in a worker. */
@@ -127,7 +176,7 @@ export class Calculator {
     if (!globalThis.crossOriginIsolated) throw 'This browser cannot run this calculator in the background.';
     this.name = name;
     this.report = report;
-    this.ring = new Int32Array(new SharedArrayBuffer(4 * (RING + 1)));
+    this.ring = new Int32Array(new SharedArrayBuffer(4 * (RING + 2)));
     this.worker = new Worker('/worker.js', { type: 'module' });
     this.worker.onmessage = ({ data: [kind, data, a, b, flag] }) => {
       if (kind === 3) store(name, data);
@@ -136,6 +185,12 @@ export class Calculator {
     };
     this.worker.onerror = (e) => this.report?.(2, e.message || 'The calculator stopped.', 0, 0, 0);
     this.worker.postMessage([index, guest, saved, this.ring]);
+    this.seen = () => {
+      Atomics.store(this.ring, HIDDEN, Number(document.hidden));
+      Atomics.notify(this.ring, 0);
+    };
+    document.addEventListener('visibilitychange', this.seen);
+    this.seen();
   }
   send(input) {
     const at = Atomics.load(this.ring, 0);
@@ -152,6 +207,7 @@ export class Calculator {
   }
   end() {
     this.worker.terminate();
+    document.removeEventListener('visibilitychange', this.seen);
     this.report = undefined;
     if (this.done) {
       ending.delete(this.name);
@@ -171,6 +227,8 @@ export function connect(shared) {
 
 /** The next input, or -1 after `ms` without one. */
 export function receive(ms) {
+  // Hidden calculators nearly stop, because browsers end tabs that stay busy.
+  if (ms > 0 && Atomics.load(ring, HIDDEN)) ms = Math.max(ms, 250);
   if (Atomics.load(ring, 0) === read) Atomics.wait(ring, 0, read, ms);
   if (Atomics.load(ring, 0) === read) return -1;
   const input = Atomics.load(ring, 1 + (read & (RING - 1)));
