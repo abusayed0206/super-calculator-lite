@@ -21,6 +21,10 @@ extern "C" {
     async fn download(path: &str) -> Result<JsValue, JsValue>;
     fn downloaded() -> f32;
     fn leaving(save: &JsValue);
+    fn on_move(callback: &JsValue);
+    pub fn has_moved() -> bool;
+    fn step() -> i32;
+    fn set_step(versions: i32);
     fn show_tab(address: &str, width: f32, height: f32) -> bool;
     fn room() -> Vec<f32>;
     pub fn resize(width: f32, height: f32);
@@ -178,6 +182,15 @@ fn address(index: usize) -> String {
         0 => format!("/?open={id}"),
         n => format!("/?open={id}&n={n}"),
     }
+}
+
+/// The model whose versions this step of the browser's history shows.
+pub fn versions_step() -> Option<usize> {
+    usize::try_from(step()).ok().filter(|&i| i < MODELS.len())
+}
+
+pub fn set_versions_step(model: Option<usize>) {
+    set_step(model.map_or(-1, |i| i as i32));
 }
 
 /// Whether calculators open in windows instead of tabs, kept between visits.
@@ -539,6 +552,10 @@ pub async fn start() -> Result<(), JsValue> {
             Box::new(|cc| {
                 let ctx = &cc.egui_ctx;
                 theme::install(ctx);
+                let repaint = ctx.clone();
+                let moved = Closure::<dyn Fn()>::new(move || repaint.request_repaint());
+                on_move(moved.as_ref());
+                moved.forget();
                 let mut app = SuperCalculator::default();
                 app.only = (0..MODELS.len()).find(|&i| address(i) == this_tab());
                 if let Some(index) = app.only {

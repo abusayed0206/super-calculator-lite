@@ -1463,6 +1463,12 @@ impl eframe::App for SuperCalculator {
         if let Some(index) = self.only {
             return self.tab(ctx, index);
         }
+        #[cfg(web)]
+        if web::has_moved() {
+            self.chooser.set_pending(web::versions_step());
+        }
+        #[cfg(web)]
+        let before = self.chooser.pending();
         let p = theme::palette(&ctx.style().visuals);
         egui::CentralPanel::default()
             .frame(egui::Frame::NONE.fill(p.base))
@@ -1471,7 +1477,13 @@ impl eframe::App for SuperCalculator {
                 self.catalog(ui);
             });
         #[cfg(web)]
-        web::keep_faces(self.chooser.pending());
+        {
+            let pending = self.chooser.pending();
+            if pending != before {
+                web::set_versions_step(pending);
+            }
+            web::keep_faces(pending);
+        }
         // Closing the catalog closes and saves every calculator.
         let quit = ctx.input(|i| i.viewport().close_requested());
         let mut windows = std::mem::take(&mut self.windows);

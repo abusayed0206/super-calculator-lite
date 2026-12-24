@@ -117,8 +117,56 @@ export function this_tab() {
 
 /** Calls back when the page may be about to go away. */
 export function leaving(save) {
-  document.addEventListener('visibilitychange', () => document.hidden && save());
+  let lost = false;
+  const reload = () => writes.then(() => location.reload());
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) save();
+    else if (lost) reload();
+  });
   addEventListener('pagehide', () => save());
+  // Phones drop the graphics of hidden tabs, and the app cannot draw again after that.
+  // A new page continues from the saved memory.
+  document.getElementById('app').addEventListener('webglcontextlost', () => {
+    lost = true;
+    if (document.hidden) return;
+    // Right after a start it would only happen again.
+    if (performance.now() < 5000) {
+      document.body.textContent = 'The browser stopped the graphics. Reload the page to continue.';
+      return;
+    }
+    save();
+    // Workers need a moment to hand over their memory.
+    setTimeout(reload, 1000);
+  });
+}
+
+// The version page is a step in the browser's history, so that Back leaves it and not the site.
+// A reloaded page also starts there.
+let moved = true;
+
+export function on_move(callback) {
+  addEventListener('popstate', () => {
+    moved = true;
+    callback();
+  });
+}
+
+/** Whether the user went back or forward since the last call. */
+export function has_moved() {
+  const result = moved;
+  moved = false;
+  return result;
+}
+
+/** The model whose versions the current step shows, or -1. */
+export function step() {
+  return history.state?.versions ?? -1;
+}
+
+export function set_step(versions) {
+  if (versions < 0) history.back();
+  else if (step() < 0) history.pushState({ versions }, '');
+  else history.replaceState({ versions }, '');
 }
 
 /** The page's side of a calculator that runs in a worker. */
