@@ -2,7 +2,6 @@
 
 const CLOSE = 4 << 28;
 const RING = 4096;
-const HIDDEN = RING + 1;
 
 let database;
 function files() {
@@ -176,7 +175,7 @@ export class Calculator {
     if (!globalThis.crossOriginIsolated) throw 'This browser cannot run this calculator in the background.';
     this.name = name;
     this.report = report;
-    this.ring = new Int32Array(new SharedArrayBuffer(4 * (RING + 2)));
+    this.ring = new Int32Array(new SharedArrayBuffer(4 * (RING + 1)));
     this.worker = new Worker('/worker.js', { type: 'module' });
     this.worker.onmessage = ({ data: [kind, data, a, b, flag] }) => {
       if (kind === 3) store(name, data);
@@ -185,12 +184,6 @@ export class Calculator {
     };
     this.worker.onerror = (e) => this.report?.(2, e.message || 'The calculator stopped.', 0, 0, 0);
     this.worker.postMessage([index, guest, saved, this.ring]);
-    this.seen = () => {
-      Atomics.store(this.ring, HIDDEN, Number(document.hidden));
-      Atomics.notify(this.ring, 0);
-    };
-    document.addEventListener('visibilitychange', this.seen);
-    this.seen();
   }
   send(input) {
     const at = Atomics.load(this.ring, 0);
@@ -207,7 +200,6 @@ export class Calculator {
   }
   end() {
     this.worker.terminate();
-    document.removeEventListener('visibilitychange', this.seen);
     this.report = undefined;
     if (this.done) {
       ending.delete(this.name);
@@ -227,8 +219,6 @@ export function connect(shared) {
 
 /** The next input, or -1 after `ms` without one. */
 export function receive(ms) {
-  // Hidden calculators nearly stop, because browsers end tabs that stay busy.
-  if (ms > 0 && Atomics.load(ring, HIDDEN)) ms = Math.max(ms, 250);
   if (Atomics.load(ring, 0) === read) Atomics.wait(ring, 0, read, ms);
   if (Atomics.load(ring, 0) === read) return -1;
   const input = Atomics.load(ring, 1 + (read & (RING - 1)));
