@@ -11,7 +11,7 @@
 
 **[Website and film: super-calculator.sayed.app](https://super-calculator.sayed.app)**
 
-[My story](#my-story) · [Screenshots](#screenshots) · [In a browser](#in-a-browser) · [Run it](#run-it) · [ROMs](#about-the-roms) · [Calculators](#supported-calculators) · [Credits](#credits)
+[My story](#my-story) · [Screenshots](#screenshots) · [In a browser](#in-a-browser) · [Handheld](#as-a-handheld) · [Run it](#run-it) · [ROMs](#about-the-roms) · [Calculators](#supported-calculators) · [Credits](#credits)
 
 <img src="docs/media/casio-demo.gif" width="620" alt="The Casio fx-991EX solves the integral of x squared from 0 to 1, and the fx-991CW adds two fractions and simplifies the square root of 8">
 
@@ -94,6 +94,12 @@ private: it runs on Cloudflare behind a Cloudflare Access login that only lets m
 **You can run your own web version too**, with your own images.
 [docs/web.md](docs/web.md) explains how. Keep a copy that holds images behind a login,
 because the software in them belongs to the calculator makers.
+
+## As a handheld
+
+[Super Calculator ESP](https://github.com/abusayed0206/super-calculator-esp) puts 19 of these calculators on an
+ESP32-P4 board with a 7 inch touchscreen. It runs in an emulator of that chip, but
+has not run on a real board yet.
 
 ## Features
 
