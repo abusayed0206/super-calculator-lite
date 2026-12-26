@@ -14,6 +14,9 @@ Read this before you help with an image.
 - [how-to/SOURCES.md](how-to/SOURCES.md): where images come from, who owns them, and how to make some of them.
 - [roms/README.md](roms/README.md): the layout of the image folders.
 
+A separate repository, [super-calculator-esp](https://github.com/abusayed0206/super-calculator-esp),
+holds the firmware for a handheld with 19 of these calculators.
+
 ## Rules that matter most
 
 - Use only files the user already has. Never link to or fetch copies from

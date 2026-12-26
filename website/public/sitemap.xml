@@ -2,9 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://super-calculator.sayed.app/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://super-calculator.sayed.app/img/catalog.webp</image:loc></image:image>
     <image:image><image:loc>https://super-calculator.sayed.app/img/web-catalog.webp</image:loc></image:image>
+    <image:image><image:loc>https://super-calculator.sayed.app/img/handheld.webp</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>https://super-calculator.sayed.app/video/promo-landscape.jpg</video:thumbnail_loc>
       <video:title>Super Calculator in 57 seconds</video:title>
